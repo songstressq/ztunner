@@ -23,7 +23,7 @@ export const siteNotifications: SiteNotification[] = [
     id: "notification_invitation",
     title: "If you want Sunbringer...",
     message:
-      "You can use my ZZZ invitation link for a 50/50 chance to get Sunbringer added to Z-Tunner early (It'd be a great help 🤙).",
+      "You can use my ZZZ invitation link for a 50/50 chance of me getting Sunbringer and adding her to Z-Tunner early.",
     type: "info",
     duration: 20000,
     action: {

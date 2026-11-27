@@ -165,11 +165,6 @@ export default function BuildCreator() {
   const [agentModalOpen, setAgentModalOpen] = useState(false);
   const [engineModalOpen, setEngineModalOpen] = useState(false);
   const [activeSetSlot, setActiveSetSlot] = useState<number | null>(null);
-  const [importModalOpen, setImportModalOpen] = useState(false);
-  const [currentImportSlot, setCurrentImportSlot] = useState<number | null>(
-    null,
-  );
-  const [savedDisks, setSavedDisks] = useState<DriveDisc[]>([]);
   const [mindscapeModalOpen, setMindscapeModalOpen] = useState(false);
   const [tempMindscapes, setTempMindscapes] = useState<string[]>([]);
 
@@ -211,22 +206,6 @@ export default function BuildCreator() {
     setPromptState((prev) => ({ ...prev, isOpen: false }));
   };
 
-  useEffect(() => {
-    const saved = localStorage.getItem("diskInventory");
-    if (saved) {
-      try {
-        setSavedDisks(JSON.parse(saved));
-      } catch (error) {
-        console.error("Error loading saved disks:", error);
-      }
-    }
-  }, []);
-
-  const openImportModal = (slot: number) => {
-    setCurrentImportSlot(slot);
-    setImportModalOpen(true);
-  };
-
   const importDisk = (disk: DriveDisc) => {
     if (currentImportSlot === null) return;
 
@@ -262,13 +241,6 @@ export default function BuildCreator() {
   }
 
   const { isSidebarOpen } = useSidebar();
-
-  useEffect(() => {
-    if (isSidebarOpen && importModalOpen) {
-      setImportModalOpen(false);
-      setCurrentImportSlot(null);
-    }
-  }, [isSidebarOpen, importModalOpen]);
 
   function isRecommended(statName: string) {
     return selectedAgent.recommendedStats?.stats?.includes(statName);
@@ -1368,16 +1340,6 @@ export default function BuildCreator() {
                         />
                       )}
                     </div>
-                    <div className="drive-discs-importer">
-                      {/* <button onClick={() => openImportModal(disc.slot)}> IMPORT </button> */}
-                      <button
-                        disabled
-                        style={{ opacity: 0.5, cursor: "not-allowed" }}
-                        title="Importación de discos desactivada temporalmente"
-                      >
-                        IMPORT
-                      </button>
-                    </div>
                   </div>
                   <div className="drive-discs-selectors">
                     <label>Main Stat:</label>
@@ -1686,216 +1648,6 @@ export default function BuildCreator() {
             setActiveSetSlot(null);
           }}
         />
-
-        {/* IMPORT MODAL */}
-        {importModalOpen && currentImportSlot && (
-          <div className="modal-overlay">
-            <div
-              className="modal-content-wrapper"
-              style={{ border: `2px solid ${theme}` }}
-            >
-              <div className="modal-header">
-                <h3 className="modal-header-title" style={{ color: theme }}>
-                  Import Disk for Slot {currentImportSlot}
-                </h3>
-                <button
-                  onClick={() => {
-                    setImportModalOpen(false);
-                    setCurrentImportSlot(null);
-                  }}
-                  className="modal-header-button"
-                >
-                  ✕
-                </button>
-              </div>
-              {savedDisks.length === 0 ? (
-                <div className="modal-empy_state">
-                  <div className="modal-empy_state-icon">📀</div>
-                  <h4 className="modal-empy_state-text">
-                    No disks in inventory
-                  </h4>
-                  <p>
-                    Go to the Disk Creator page to create and save disks first!
-                  </p>
-                  <button
-                    onClick={() => {
-                      window.location.href = "/disks";
-                    }}
-                    className="modal-empy_state-button"
-                    style={{
-                      backgroundColor: theme,
-                    }}
-                  >
-                    Go to Disk Creator
-                  </button>
-                </div>
-              ) : (
-                <div className="modal-disc_importer-overlay">
-                  {savedDisks
-                    .filter((disk) => disk.slot === currentImportSlot)
-                    .map((disk) => (
-                      <div
-                        key={disk.id}
-                        onClick={() => importDisk(disk)}
-                        className="modal-disc_importer-card"
-                        style={{
-                          border: `2px solid ${theme}66`,
-                        }}
-                      >
-                        <div className="modal-disc_importer-card-header">
-                          <div className="modal-disc_importer-card-icon">
-                            {disk.setId && (
-                              <img
-                                src={`/resources/images/sets/${disk.setId}.png`}
-                                alt={disk.setId}
-                                className="modal-disc_importer-card-png"
-                              />
-                            )}
-                          </div>
-
-                          <div className="modal-disc_importer-card-info">
-                            <h4 className="modal-disc_importer-card-title">
-                              {disk.name || "Unnamed Disk"}
-                            </h4>
-
-                            <div className="modal-disc_importer-card-subtitle">
-                              {discSets.find((s) => s.id === disk.setId)
-                                ?.name || disk.setId}
-                            </div>
-                          </div>
-
-                          <div className="modal-disc_importer-card-slot_indicator">
-                            Slot {disk.slot}
-                          </div>
-                        </div>
-                        <div className="modal-disc_importer-summary">
-                          <span className="modal-disc_importer-summary-tag">
-                            {disk.main.type}
-                          </span>
-                          <span
-                            className="modal-disc_importer-summary-number"
-                            style={{ color: theme }}
-                          >
-                            {disk.main.type?.includes("%")
-                              ? (disk.main.value * 100).toFixed(1) + "%"
-                              : disk.main.value}
-                          </span>
-                        </div>
-                        <div>
-                          {disk.substats
-                            .filter((sub) => sub.type)
-                            .slice(0, 4)
-                            .map((sub, i) => (
-                              <div
-                                className="modal-disc_importer-stat_row"
-                                key={i}
-                                style={{
-                                  borderBottom:
-                                    i < 3 ? "1px solid #333" : "none",
-                                }}
-                              >
-                                <div style={{ flex: 1 }}>
-                                  <div className="modal-disc_importer-stat_row-label">
-                                    {sub.type}
-                                  </div>
-                                  <div className="modal-disc_importer-stat_row-inline-info">
-                                    {Array.from({ length: 5 }).map(
-                                      (_, rollIndex) => (
-                                        <div
-                                          key={rollIndex}
-                                          className="modal-disc_importer-stat_row-dot"
-                                          style={{
-                                            backgroundColor:
-                                              rollIndex < sub.rolls
-                                                ? rollIndex === 4
-                                                  ? "#FF9800"
-                                                  : theme
-                                                : "#333",
-                                            border:
-                                              rollIndex < sub.rolls
-                                                ? "1px solid transparent"
-                                                : "1px solid #555",
-                                          }}
-                                        />
-                                      ),
-                                    )}
-                                    <span className="modal-disc_importer-stat_row-tag">
-                                      +{sub.rolls}
-                                    </span>
-                                  </div>
-                                </div>
-                                <span className="modal-disc_importer-stat_row-value">
-                                  {sub.type?.includes("%")
-                                    ? (sub.value * 100).toFixed(2) + "%"
-                                    : sub.value}
-                                </span>
-                              </div>
-                            ))}
-                          <div className="modal-disc_importer-stat_row-summary">
-                            <span style={{ color: "#ccc", fontSize: "11px" }}>
-                              📊 Disk Summary
-                            </span>
-                            <span
-                              className="modal-disc_importer-stat_row-roll-badge"
-                              style={{
-                                color:
-                                  disk.substats.reduce(
-                                    (sum, s) => sum + s.rolls,
-                                    0,
-                                  ) === 5
-                                    ? "#94ee97"
-                                    : "#f5e285",
-                                border:
-                                  disk.substats.reduce(
-                                    (sum, s) => sum + s.rolls,
-                                    0,
-                                  ) === 5
-                                    ? "1px solid #94ee97"
-                                    : "1px solid #f5e285",
-                              }}
-                            >
-                              {disk.substats.reduce(
-                                (sum, s) => sum + s.rolls,
-                                0,
-                              )}
-                              /5
-                            </span>
-                          </div>
-                        </div>
-                        <div
-                          className="modal-disc_importer-stat_row-footer-text"
-                          style={{
-                            color: theme,
-                          }}
-                        >
-                          Click to Import →
-                        </div>
-                      </div>
-                    ))}
-                  {savedDisks.filter((disk) => disk.slot === currentImportSlot)
-                    .length === 0 && (
-                    <div className="modal-disc_importer-overlay-message">
-                      <p>No disks saved for Slot {currentImportSlot}.</p>
-                    </div>
-                  )}
-                </div>
-              )}
-              {/*<div className="modal-disc_importer-stat_row-footer">
-                <button
-                  onClick={() => {
-                    window.location.href = "/disks";
-                  }}
-                  className="modal-disc_importer-stat_row-action-button"
-                  style={{
-                    border: `1px solid ${theme}`,
-                  }}
-                >
-                  ➕ Create New Disk in Disk Creator
-                </button>
-              </div>*/}
-            </div>
-          </div>
-        )}
 
         <CustomBaseStatsModal
           isOpen={customStatsModalOpen}

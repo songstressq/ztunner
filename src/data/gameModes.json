@@ -179,29 +179,29 @@
           "effects": [
             {
               "id": "game_mode_sd_room1_effect_a",
-              "label": "Shiyu Defense: Airspace Sentinel",
-              "description": "Attack specialty Agents' ATK increases by 35%, and Wind DMG increases by 20%. ...",
-              "shortDescription": "Attack Agents' ATK is increased by 35%, and their Wind DMG is increased by 20%.",
+              "label": "Shiyu Defense: Conqueror",
+              "description": "Attack specialty Agents' Wind DMG increases by 30% and CRIT DMG increases by 40%. ...",
+              "shortDescription": "Attack Agents' Wind DMG is increased by 30%, and their CRIT DMG is increased by 40%.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "atkPercentRaw": 0.35 },
+              "perStack": { "critDmg": 0.4 },
               "damageBonuses": [
                 {
                   "type": "element",
                   "element": "wind",
-                  "value": 0.2
+                  "value": 0.3
                 }
               ],
               "condition": { "requiresSpecialty": "Attack" }
             },
             {
               "id": "game_mode_sd_room1_effect_b",
-              "label": "Shiyu Defense: Airspace Sentinel",
-              "description": "... When an Agent's Ultimate hits and enemy, the enemy's Wind RES reduces by 15% for 30s; repeated triggers reset the duration. ...",
-              "shortDescription": "All squad members' DMG ignores 15% of the target's Wind RES.",
+              "label": "Shiyu Defense: Conqueror",
+              "description": "... After an Agent uses EX Special Attack, attacks ignore 20% of the enemy's Wind RES on hit for 15s; repeated triggers reset the duration. ...",
+              "shortDescription": "All squad members' DMG ignores 20% of the target's Wind RES.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "windResShred": 0.15 }
+              "perStack": { "windResShred": 0.2 }
             }
           ]
         },
@@ -211,22 +211,22 @@
           "effects": [
             {
               "id": "game_mode_sd_room2_effect_a",
-              "label": "Shiyu Defense: Miasmic - Doppelganger - The Defector",
-              "description": "Agents with the Anomaly specialty that deal Attribute Anomaly DMG and trigger a CRIT increase the whole squad's ATK by 10% and Attribtue Anomaly DMG by 20% for 15s; repeated triggers reset the duration. ...",
-              "shortDescription": "Anomaly Agents' ATK is increased by 10%, and their Anomaly DMG is increased by 20% for 15s.",
+              "label": "Shiyu Defense: Miasmic - Terror Raptor",
+              "description": "Armorer specialty Agents' DEF increases by 15%, and Sharp DMG increases by 15%. ...",
+              "shortDescription": "Armorer Agents' DEF is increased by 15%, and their Sharp DMG is increased by 15%.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "atkPercentRaw": 0.1, "anomalyDmgBonus": 0.2 },
-              "condition": { "requiresSpecialty": "Anomaly" }
+              "perStack": { "defPercentRaw": 0.15, "sharpDmgBonus": 0.15 },
+              "condition": { "requiresSpecialty": "Armorer" }
             },
             {
               "id": "game_mode_sd_room2_effect_b",
-              "label": "Shiyu Defense: Miasmic - Doppelganger - The Defector",
-              "description": "... When and Agent inflicts an enemy with Fire Anomlay, the target's Fire RES is reduced by 10% for 15s; repeated triggers reset the duration. ...",
-              "shortDescription": "The target's Fire RES is reduced by 10% for 15s.",
+              "label": "Shiyu Defense: Miasmic - Terror Raptor",
+              "description": "... When and Agent's attack hits an enemy, it ignores 10% of the enemy's Fire RES and Electric RES. ...",
+              "shortDescription": "All squad members' DMG ignores 10% of the target's Fire RES and Electric RES",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "fireResShred": 0.1 }
+              "perStack": { "fireResShred": 0.1, "electricResShed": 0.1 }
             }
           ]
         },
@@ -236,33 +236,21 @@
           "effects": [
             {
               "id": "game_mode_sd_room3_effect_a",
-              "label": "Shiyu Defense: Haytor",
-              "description": "Agents' Sheer DMG increases by 35%. ...",
-              "shortDescription": "All squad members' Sheer DMG is increased by 35%.",
+              "label": "Shiyu Defense: Miasmic - Thracian",
+              "description": "Agents' Anomaly Proficiency increases by 30%. After Stunning an enemy, their Stun recovery rate decreases by 10% for 15; repeated triggers reset the duration. ...",
+              "shortDescription": "All squad members' Anomaly Proficiency is increased by 30.",
               "source": "gameMode",
               "target": "team",
-              "damageBonuses": [{ "type": "sheerDmg", "value": 0.35 }]
+              "perStack": { "anomalyProficiency": 30 }
             },
             {
               "id": "game_mode_sd_room3_effect_b",
-              "label": "Shiyu Defense: Haytor",
-              "description": "After a Rupture specialty Agent uses their Ultimate, their Fire DMG and Ice DMG increases by 50% for 15s; repeated triggers reset the duration. ...",
-              "shortDescription": "Rupture Agents' Fire DMG and Ice DMG is increased by 50% for 15s.",
+              "label": "Shiyu Defense: Miasmic - Thracian",
+              "description": "... While in Ether Veil, Agent ATK increases by 15%, and attacks ignore 20% of the enemy's Ether RES. ...",
+              "shortDescription": "All squad members' ATK is increased by 15%, and their DMG ignores 20% of the target's Ether RES.",
               "source": "gameMode",
               "target": "team",
-              "damageBonuses": [
-                {
-                  "type": "element",
-                  "element": "fire",
-                  "value": 0.5
-                },
-                {
-                  "type": "element",
-                  "element": "ice",
-                  "value": 0.5
-                }
-              ],
-              "condition": { "requiresSpecialty": "Rupture" }
+              "perStack": { "atkPercentRaw": 0.15, "etherResShred": 0.2 }
             }
           ]
         }

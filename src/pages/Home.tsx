@@ -177,7 +177,9 @@ const Home = () => {
         <div className="agents-block home_content-changelog">
           <div className="agents-wrapper" style={dominantEmptyStyle}>
             <div>
-              <h2 className="home_content-title_h2">Z-TUNNER Latest Updates</h2>
+              <h2 className="home_content-title_h2">
+                <span className="title_dot">⏺</span> Z-TUNNER Latest Updates
+              </h2>
               <div
                 className="home_divider"
                 style={{ backgroundColor: dominantTheme }}
@@ -210,7 +212,9 @@ const Home = () => {
         <div className="agents-block home_content-trailer">
           <div className="agents-wrapper" style={dominantEmptyStyle}>
             <div>
-              <h2 className="home_content-title_h2">ZZZ Latest Video</h2>
+              <h2 className="home_content-title_h2">
+                <span className="title_dot">⏺</span> ZZZ Latest Video
+              </h2>
               <div
                 className="home_divider"
                 style={{ backgroundColor: dominantTheme }}
@@ -219,7 +223,7 @@ const Home = () => {
               <iframe
                 className="home_content-trailer_video"
                 width="100%"
-                src="https://www.youtube-nocookie.com/embed/AkWvzeXDUxY?hl=en"
+                src="https://www.youtube-nocookie.com/embed/Fx_l095rGZU?hl=en&rel=0&modestbranding=1"
                 title="YouTube video player"
                 loading="lazy"
                 frameBorder="0"
@@ -233,24 +237,25 @@ const Home = () => {
           <div className="agents-wrapper" style={dominantEmptyStyle}>
             <div>
               <h2 className="home_content-title_h2">
-                Z-TUNNER UPCOMING FEATURES
+                <span className="title_dot">⏺</span> Z-TUNNER UPCOMING FEATURES
               </h2>
               <div
                 className="home_divider"
                 style={{ backgroundColor: dominantTheme }}
               />
               <div className="home_content-features_grid">
+                {" "}
                 <div className="home_content-features_card">
-                  <h3>🅾 Drive Disc Inventory (Paused)</h3>
+                  <h3>🅾 Custom Rotations & DMG Spread Chart</h3>
                   <p>
-                    Create and name drive discs for easier organization and
-                    reuse when creating and managing your agents' builds.
-                    <br /> ✱ Currently on hold, as Custom Base Stats makes
-                    creating builds easier.
+                    Implement custom rotations that simulate an actual in-game
+                    combat sequence to make build comparisons easier. Include a
+                    damage chart to visualize how it is distributed across a
+                    rotation, with a per-skill breakdown.
                   </p>
                   <div className="home_content-progress_bar">
-                    {renderProgressBar(80)}
-                    <span>80%</span>
+                    {renderProgressBar(0)}
+                    <span>0%</span>
                   </div>
                 </div>
                 <div className="home_content-features_card">
@@ -271,12 +276,10 @@ const Home = () => {
                     Implement Abloom DMG calculations in the Damage Calculator,
                     including its additional Anomaly-related DMG and other
                     multipliers/mechanics that interact with it.
-                    <br /> ✱ Currently noted for a future update, since EVERYONE
-                    NOW GETS ABLOOM.
                   </p>
                   <div className="home_content-progress_bar">
                     {renderProgressBar(0)}
-                    <span>0%</span>
+                    <span>0% </span>
                   </div>{" "}
                 </div>{" "}
               </div>

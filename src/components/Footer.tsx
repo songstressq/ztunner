@@ -84,7 +84,7 @@ const Footer: React.FC<FooterProps> = ({
             >
               <path d="M18 8H5v6a5 5 0 0 0 5 5h3a5 5 0 0 0 5-5v-1h1a4 4 0 0 0 0-8h-1V4H5v2h13v2zm0 2h1a2 2 0 0 1 0 4h-1v-4zM8 21h10v-2H8v2z" />
             </svg>
-            <span>Buy Me a Coffee</span>
+            <span>Donate</span>
           </a>
         </div>
       </div>
