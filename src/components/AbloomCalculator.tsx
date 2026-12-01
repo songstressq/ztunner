@@ -1,0 +1,745 @@
+import { useEffect, useMemo } from "react";
+import type { Agent, UnifiedStats } from "@/types/Agent";
+import type { Enemy } from "@/types/Enemy";
+import type { DamageSkill } from "@/types/DamageSkill";
+import type { CollectedBonuses } from "@/utils/damageBonusCollector";
+import type { AnomalyBonuses } from "@/utils/anomalyBonusCollector";
+import { collectDamageBonuses } from "@/utils/damageBonusCollector";
+import { collectAnomalyBonuses } from "@/utils/anomalyBonusCollector";
+import {
+  calculateAbloomDamage,
+  type DefenseBreakdown,
+} from "@/utils/anomalyCalculator";
+import { ANOMALY_DEFINITIONS } from "@/types/Anomaly";
+import { ingameEffectsRegistry } from "@/data/ingameEffectsRegistry";
+import { agents } from "@/data/agents";
+import { formatAnomalyType } from "@/utils/statFormatters";
+import NeonSelect from "@/components/NeonSelect";
+import AbloomBonusesPanel from "@/components/AbloomBonusesPanel";
+import type { CalculatorUIState } from "@/context/SessionContext";
+
+export const ABLOOM_HIT_NAME = "Abloom Multiplier";
+const DEFAULT_ABLOOM_LEVEL = 11;
+const GLYPHS = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
+
+interface Props {
+  agent: Agent;
+  unifiedStats: UnifiedStats;
+  selectedEnemy: Enemy | null;
+  stunMultiplier: number;
+  getDefenseBreakdown: (
+    damageType: string,
+    penRatio: number,
+    penFlat: number,
+  ) => DefenseBreakdown;
+  teamSlotsInfo?: Array<{
+    slotIndex: number;
+    agentName: string;
+    attribute?: string;
+    stats?: UnifiedStats;
+    activeEffects?: Record<string, { enabled: boolean; stacks: number }>;
+    agent?: Agent;
+  }>;
+  currentSlotIndex: number;
+  damageBonuses?: CollectedBonuses;
+  anomalyBonuses: AnomalyBonuses;
+  teamEffects?: Record<string, any>;
+  calculatorState: CalculatorUIState;
+  onCalculatorStateChange: (
+    updater: (prev: CalculatorUIState) => CalculatorUIState,
+  ) => void;
+  theme?: string;
+}
+
+const collectAbloomSkills = (agent: Agent): DamageSkill[] => {
+  const s: any = (agent as any).skills;
+  if (!s) return [];
+  const all: DamageSkill[] = [
+    ...(s.basicAttacks || []),
+    ...(s.dashAttacks || []),
+    ...(s.dodgeCounters || []),
+    ...(s.specialAttacks || []),
+    ...(s.exSkills || []),
+    ...(s.ultimate || []),
+    ...(s.chainAttacks || []),
+    ...(s.quickAssists || []),
+    ...(s.perfectAssists || []),
+    ...(s.assistFollowup || []),
+    ...(s.mindscapeAbilities || []),
+  ];
+  return all.filter((sk) => sk.hits?.some((h) => h.name === ABLOOM_HIT_NAME));
+};
+
+const getMultiplier = (skill: DamageSkill | undefined, level: number) => {
+  if (!skill) return 0;
+  const levelData =
+    skill.levels.find((l) => l.level === level) ?? skill.levels[0];
+  const idx = skill.hits.findIndex((h) => h.name === ABLOOM_HIT_NAME);
+  if (!levelData || idx < 0) return 0;
+  const v = Number(levelData.multipliers[idx]);
+  return Number.isFinite(v) ? v / 100 : 0;
+};
+
+const capitalize = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+const getPossessive = (name: string) => {
+  const clean = name.trim();
+  return clean.charAt(clean.length - 1).toLowerCase() === "s"
+    ? `${clean}'`
+    : `${clean}'s`;
+};
+
+const formatNumber = (n: number) => Math.round(n).toLocaleString("en-US");
+
+export default function AbloomCalculator({
+  agent,
+  unifiedStats,
+  selectedEnemy,
+  stunMultiplier,
+  getDefenseBreakdown,
+  teamSlotsInfo = [],
+  currentSlotIndex,
+  damageBonuses,
+  anomalyBonuses,
+  teamEffects,
+  calculatorState,
+  onCalculatorStateChange,
+  theme: propTheme,
+}: Props) {
+  const theme = propTheme || agent.themeColor || "#7EFFDB";
+
+  const abloomSelectedAttribute = calculatorState.abloomSelectedAttribute ?? "";
+  const abloomSkillId = calculatorState.abloomSkillId ?? null;
+  const abloomCoreId = calculatorState.abloomCoreId ?? null;
+  const abloomSkillLevel =
+    calculatorState.abloomSkillLevel ?? DEFAULT_ABLOOM_LEVEL;
+
+  const patchState = (patch: Partial<CalculatorUIState>) =>
+    onCalculatorStateChange((prev) => ({ ...prev, ...patch }));
+
+  // ── Skills / Cores con Abloom ──────────────────────────────
+  const abloomEntries = useMemo(() => collectAbloomSkills(agent), [agent]);
+  const leveledSkills = useMemo(
+    () => abloomEntries.filter((s) => s.levels.length > 1),
+    [abloomEntries],
+  );
+  const coreSkills = useMemo(
+    () => abloomEntries.filter((s) => s.levels.length <= 1),
+    [abloomEntries],
+  );
+
+  // Selección por defecto (skill primero, si no core)
+  useEffect(() => {
+    if (abloomSkillId || abloomCoreId) return;
+    if (leveledSkills.length > 0) {
+      patchState({ abloomSkillId: leveledSkills[0].id });
+    } else if (coreSkills.length > 0) {
+      patchState({ abloomCoreId: coreSkills[0].id });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [leveledSkills, coreSkills, abloomSkillId, abloomCoreId]);
+
+  const selectedSkill = leveledSkills.find((s) => s.id === abloomSkillId);
+  const selectedCore = coreSkills.find((s) => s.id === abloomCoreId);
+  const activeSource = selectedSkill ?? selectedCore;
+
+  const availableLevels = selectedSkill
+    ? selectedSkill.levels.map((l) => l.level)
+    : [];
+  const maxLevel = Math.max(...availableLevels, 1);
+  const effectiveLevel =
+    availableLevels.length === 0
+      ? 1
+      : availableLevels.includes(abloomSkillLevel)
+        ? abloomSkillLevel
+        : availableLevels.reduce((prev, curr) =>
+            Math.abs(curr - abloomSkillLevel) <
+            Math.abs(prev - abloomSkillLevel)
+              ? curr
+              : prev,
+          );
+  const dynamicLevels = Array.from({ length: maxLevel }, (_, i) => i + 1);
+
+  // Multiplicador leído del JSON (decimal) + flat de abloomMultiplier
+  const baseMultiplier = selectedSkill
+    ? getMultiplier(selectedSkill, effectiveLevel)
+    : getMultiplier(selectedCore, selectedCore?.levels[0]?.level ?? 1);
+  const multiplierFlat =
+    baseMultiplier > 0 ? (damageBonuses?.abloomMultiplier ?? 0) : 0;
+  const totalMultiplier = baseMultiplier + multiplierFlat;
+
+  // ── Opciones del select de anomalía (todos los slots) ──────
+  const anomalyOptions = useMemo(() => {
+    const options: Array<{ value: string; label: string }> = [
+      { value: "none", label: "None" },
+    ];
+    teamSlotsInfo.forEach((slot) => {
+      if (!slot || slot.agentName === "Empty") return;
+      const slotAgent =
+        slot.agent ??
+        agents.find(
+          (a) => a.displayName === slot.agentName || a.name === slot.agentName,
+        );
+      const attr =
+        slotAgent?.anomalyAttribute?.type ?? slot.attribute?.toLowerCase();
+      if (!attr) return;
+      const def = ANOMALY_DEFINITIONS[attr];
+      if (!def) return; // excluye lumiflux / unknown
+      options.push({
+        value: `${slot.slotIndex}:${attr}`,
+        label: `Slot ${slot.slotIndex + 1}: ${slot.agentName} (${formatAnomalyType(def.anomalyType)})`,
+      });
+    });
+    return options;
+  }, [teamSlotsInfo]);
+
+  // ── Stats y bonuses del dueño del atributo ─────────────────
+  const ownerData = useMemo(() => {
+    if (!abloomSelectedAttribute) return null;
+    const [slotStr, attr] = abloomSelectedAttribute.split(":");
+    const slotIndex = Number(slotStr);
+    const def = ANOMALY_DEFINITIONS[attr];
+    if (Number.isNaN(slotIndex) || !def) return null;
+
+    const element = (def.parentAttribute ?? attr) as string;
+    const isSelf = slotIndex === currentSlotIndex;
+
+    let stats = unifiedStats;
+    let dmgB: CollectedBonuses | undefined = damageBonuses;
+    let anomB: AnomalyBonuses | undefined = anomalyBonuses;
+    let ownerName = agent.displayName || agent.name;
+
+    if (!isSelf) {
+      const info = teamSlotsInfo.find((s) => s.slotIndex === slotIndex);
+      if (!info?.stats || !info.activeEffects || !info.agent) return null;
+
+      stats = info.stats;
+      ownerName = info.agentName;
+
+      const active = info.activeEffects as Record<string, any>;
+      const effs = Object.keys(active)
+        .filter((id) => active[id]?.enabled)
+        .map((id) => ingameEffectsRegistry[id])
+        .filter(Boolean);
+
+      const skillLevels: Record<string, number> = {};
+      const overclockLevels: Record<string, number> = {};
+      Object.entries(active).forEach(([id, st]) => {
+        if (!st?.enabled) return;
+        if (st.skillLevel !== undefined) skillLevels[id] = st.skillLevel;
+        if (st.overclockLevel !== undefined)
+          overclockLevels[id] = st.overclockLevel;
+      });
+      if (teamEffects) {
+        Object.entries(teamEffects).forEach(([id, st]: [string, any]) => {
+          if (!st?.enabled || st.ownerAgentId !== info.agent!.id) return;
+          if (st.skillLevel !== undefined) skillLevels[id] = st.skillLevel;
+          if (st.overclockLevel !== undefined)
+            overclockLevels[id] = st.overclockLevel;
+        });
+      }
+
+      anomB = collectAnomalyBonuses(
+        effs,
+        active,
+        stats,
+        stats,
+        {},
+        {},
+        info.agent.id,
+        attr as any,
+        info.agent.specialty,
+      );
+      dmgB = collectDamageBonuses(
+        effs,
+        active,
+        skillLevels,
+        overclockLevels,
+        stats,
+        {},
+        teamEffects,
+        info.agent.id,
+        info.agent.specialty,
+      );
+    }
+
+    if (!dmgB || !anomB) return null;
+
+    const dmgBonus =
+      (dmgB.global || 0) +
+      (dmgB.elements?.[element] || 0) +
+      ((stats.attributeDmgBonus as any)?.[element] || 0);
+
+    const anomalyDmgBonus =
+      (anomB.anomalyDmgBonus || 0) +
+      (anomB.perAnomalyType?.[def.anomalyType]?.dmgBonus || 0);
+
+    return { stats, element, def, attr, dmgBonus, anomalyDmgBonus, ownerName };
+  }, [
+    abloomSelectedAttribute,
+    currentSlotIndex,
+    unifiedStats,
+    damageBonuses,
+    anomalyBonuses,
+    teamSlotsInfo,
+    teamEffects,
+    agent,
+  ]);
+
+  // ── Los hooks terminan aquí. Sin Abloom => no se renderiza ─
+  if (abloomEntries.length === 0) return null;
+  if (!selectedEnemy) return null;
+
+  // Bonuses propios de Abloom: vienen del agente que ejecuta la skill
+  const abloomDmgBonus = damageBonuses?.abloomDmgBonus ?? 0;
+  const baseAnomalyCrit = damageBonuses?.anomalyCritDmgTotal ?? 0;
+  const abloomCrit = damageBonuses?.abloomCritDmgTotal ?? 0;
+  const canCrit = baseAnomalyCrit > 0; // sin Phoenix Core no hay crit de Anomalía
+  const critTotal = canCrit ? baseAnomalyCrit + abloomCrit : 0;
+
+  const defense = ownerData
+    ? getDefenseBreakdown(
+        ownerData.element,
+        ownerData.stats.penRatio || 0,
+        ownerData.stats.pen || 0,
+      )
+    : null;
+
+  const calc =
+    ownerData && defense && activeSource && totalMultiplier > 0
+      ? calculateAbloomDamage({
+          multiplier: totalMultiplier,
+          stats: ownerData.stats,
+          dmgBonus: ownerData.dmgBonus,
+          anomalyDmgBonus: ownerData.anomalyDmgBonus,
+          abloomDmgBonus,
+          stunMultiplier,
+          defense,
+          critDmg: critTotal,
+        })
+      : null;
+
+  const hasAbloomBonus = !!calc && calc.abloomMod !== 1;
+  const hasStun = stunMultiplier > 0;
+
+  const v = {
+    atk: ownerData?.stats.atk ?? 0,
+    ap: ownerData?.stats.anomalyProficiency ?? 0,
+    base: calc?.baseDamage ?? 0,
+    withAP: calc?.withAP ?? 0,
+    withBuff: calc?.withBuffLevel ?? 0,
+    dmgBonus: ownerData?.dmgBonus ?? 0,
+    anomBonus: ownerData?.anomalyDmgBonus ?? 0,
+    afterDmg: calc?.afterDmg ?? 0,
+    afterAnom: calc?.afterAnom ?? 0,
+    afterAbloom: calc?.afterAbloom ?? 0,
+    afterStun: calc?.damageAfterStun ?? 0,
+    afterDef: calc?.damageAfterDef ?? 0,
+    real: calc?.realDamage ?? 0,
+    crit: calc?.realCritDamage ?? 0,
+    effectiveDef: defense?.effectiveDef ?? 0,
+    defMult: defense?.defMultiplier ?? 0,
+    resMult: defense?.resMultiplier ?? 0,
+  };
+
+  const iconElement = capitalize(
+    ownerData?.element ?? agent.attribute.toLowerCase(),
+  );
+
+  // Numeración dinámica de pasos (después del ④ fijo)
+  let step = 4;
+  const nextStep = () => GLYPHS[step++];
+
+  const anomalyValueLabel = (() => {
+    const found = anomalyOptions.find(
+      (o) => o.value === abloomSelectedAttribute,
+    );
+    return found && abloomSelectedAttribute !== ""
+      ? found.label
+      : "Select anomaly...";
+  })();
+
+  const multiplierDetail =
+    multiplierFlat > 0
+      ? `${(baseMultiplier * 100).toFixed(1)}% + ${(multiplierFlat * 100).toFixed(1)}%`
+      : `${(baseMultiplier * 100).toFixed(1)}%`;
+
+  return (
+    <>
+      <div className="anomaly_summary-main_wrapper">
+        <div className="anomaly-grid-header">
+          <div className="anomaly-title-with-icon">
+            <img
+              src={`/resources/images/icons/attributes/${iconElement}.png`}
+              alt={iconElement}
+              className="anomaly-attribute-icon"
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
+            />
+            <span className="anomaly-title-text">
+              {getPossessive(agent.displayName || agent.name)} Abloom DMG
+            </span>
+          </div>
+        </div>
+
+        {/* Previous Anomaly Attribute */}
+        <div className="disorder-selector-wrapper">
+          <div className="disorder-selector-header">
+            <label>Previous Anomaly Attribute:</label>
+          </div>
+          <div className="disorder-selector-neon">
+            <NeonSelect
+              value={anomalyValueLabel}
+              options={anomalyOptions}
+              onChange={(value: string) => {
+                if (!value) return;
+                patchState({
+                  abloomSelectedAttribute: value === "none" ? "" : value,
+                });
+              }}
+              theme={theme}
+              variant="enemy"
+            />
+          </div>
+        </div>
+
+        {/* Abloom Skill (con niveles) */}
+        {leveledSkills.length > 0 && (
+          <div className="disorder-selector-wrapper">
+            <div className="disorder-selector-header">
+              <label>Abloom Skill:</label>
+            </div>
+            <div className="disorder-selector-neon">
+              <NeonSelect
+                value={selectedSkill?.name || "Select a skill..."}
+                options={leveledSkills.map((s) => ({
+                  value: s.id,
+                  label: s.name,
+                }))}
+                onChange={(value: string) =>
+                  patchState({ abloomSkillId: value, abloomCoreId: null })
+                }
+                theme={theme}
+                variant="enemy"
+              />
+            </div>
+
+            {selectedSkill && (
+              <div
+                className="skill_selector-level_setter"
+                style={{ marginTop: 12 }}
+              >
+                <label className="skill_selector-header">
+                  Abloom Skill Level:
+                </label>
+                <div className="skill_selector-buttons_container">
+                  {dynamicLevels.map((level) => {
+                    const isAvailable = availableLevels.includes(level);
+                    const isSelected = effectiveLevel === level;
+                    const isActive =
+                      isSelected || (isAvailable && level < effectiveLevel);
+                    return (
+                      <button
+                        key={level}
+                        type="button"
+                        onClick={() => {
+                          if (isAvailable)
+                            patchState({ abloomSkillLevel: level });
+                        }}
+                        disabled={!isAvailable}
+                        className="skill_selector-level_buttons"
+                        style={{
+                          background: isActive
+                            ? `linear-gradient(135deg, ${theme}, ${theme}aa)`
+                            : isAvailable
+                              ? "#414141"
+                              : "#222",
+                          color: isActive
+                            ? "#ffffffee"
+                            : isAvailable
+                              ? "#c4c3c3"
+                              : "#666",
+                          cursor: isAvailable ? "pointer" : "not-allowed",
+                          fontWeight: isActive ? "bold" : "normal",
+                          boxShadow: isActive
+                            ? `0 0 20px ${theme}55, inset 0 0 20px ${theme}33`
+                            : "none",
+                          borderColor: isActive ? theme : "#444",
+                        }}
+                      >
+                        {level}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Abloom Core (fijo) */}
+        {coreSkills.length > 0 && (
+          <div className="disorder-selector-wrapper">
+            <div className="disorder-selector-header">
+              <label>Abloom Passive:</label>
+            </div>
+            <div className="disorder-selector-neon">
+              <NeonSelect
+                value={selectedCore?.name || "Select a core ability..."}
+                options={coreSkills.map((s) => ({
+                  value: s.id,
+                  label: s.name,
+                }))}
+                onChange={(value: string) =>
+                  patchState({ abloomCoreId: value, abloomSkillId: null })
+                }
+                theme={theme}
+                variant="enemy"
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Multiplier */}
+        <div className="skill_selector-description">
+          <p className="luminize-description-text">
+            Multiplier: {(baseMultiplier * 100).toFixed(1)}%{" "}
+            {selectedSkill ? `(Lv. ${effectiveLevel})` : "(fixed)"}
+            {multiplierFlat > 0 && (
+              <span style={{ color: theme }}>
+                {" "}
+                + {(multiplierFlat * 100).toFixed(1)}% →{" "}
+                {(totalMultiplier * 100).toFixed(1)}%
+              </span>
+            )}
+          </p>
+        </div>
+
+        {/* Grid de cálculo (placeholder en 0 si no hay anomalía) */}
+        <div className="anomaly-grid">
+          <div className="anomaly-grid-header-row">
+            <div className="anomaly-header-cell step">#</div>
+            <div className="anomaly-header-cell calculation">Calculation</div>
+            <div className="anomaly-header-cell before">Before</div>
+            <div className="anomaly-header-cell arrow">→</div>
+            <div className="anomaly-header-cell after">After</div>
+          </div>
+
+          {/* ① Base */}
+          <div className="anomaly-grid-row">
+            <div className="anomaly-row-cell step">①</div>
+            <div className="anomaly-row-cell calculation">
+              <span className="calc-label">Base Abloom DMG</span>
+              <span className="calc-detail">ATK × {multiplierDetail}</span>
+            </div>
+            <div className="anomaly-row-cell before">{formatNumber(v.atk)}</div>
+            <div className="anomaly-row-cell arrow">×</div>
+            <div className="anomaly-row-cell after highlight-value">
+              {formatNumber(v.base)}
+            </div>
+          </div>
+
+          {/* ② AP */}
+          <div className="anomaly-grid-row">
+            <div className="anomaly-row-cell step">②</div>
+            <div className="anomaly-row-cell calculation">
+              <span className="calc-label">AP Multiplier</span>
+              <span className="calc-detail">{Math.round(v.ap)} AP × 0.01</span>
+            </div>
+            <div className="anomaly-row-cell before">
+              {formatNumber(v.base)}
+            </div>
+            <div className="anomaly-row-cell arrow">×</div>
+            <div className="anomaly-row-cell after highlight-ap">
+              {(v.ap / 100).toFixed(2)}
+            </div>
+          </div>
+
+          {/* ③ After AP */}
+          <div className="anomaly-grid-row highlight-row">
+            <div className="anomaly-row-cell step">③</div>
+            <div className="anomaly-row-cell calculation">
+              <span className="calc-label">After AP</span>
+              <span className="calc-detail">Base × AP</span>
+            </div>
+            <div className="anomaly-row-cell before">
+              {formatNumber(v.base)}
+            </div>
+            <div className="anomaly-row-cell arrow">=</div>
+            <div className="anomaly-row-cell after highlight-value">
+              {formatNumber(v.withAP)}
+            </div>
+          </div>
+
+          {/* ④ Buff Level */}
+          <div className="anomaly-grid-row">
+            <div className="anomaly-row-cell step">④</div>
+            <div className="anomaly-row-cell calculation">
+              <span className="calc-label">Buff Level</span>
+              <span className="calc-detail">Lv.60 Multiplier</span>
+            </div>
+            <div className="anomaly-row-cell before">
+              {formatNumber(v.withAP)}
+            </div>
+            <div className="anomaly-row-cell arrow">×</div>
+            <div className="anomaly-row-cell after highlight-ap">
+              {formatNumber(v.withBuff)} (2.00)
+            </div>
+          </div>
+
+          {/* DMG% Mod */}
+          <div className="anomaly-grid-row">
+            <div className="anomaly-row-cell step">{nextStep()}</div>
+            <div className="anomaly-row-cell calculation">
+              <span className="calc-label">DMG% Mod</span>
+              <span className="calc-detail">
+                +{(v.dmgBonus * 100).toFixed(1)}%
+              </span>
+            </div>
+            <div className="anomaly-row-cell before">
+              {formatNumber(v.withBuff)}
+            </div>
+            <div className="anomaly-row-cell arrow">×</div>
+            <div className="anomaly-row-cell after highlight-bonus">
+              {formatNumber(v.afterDmg)}
+            </div>
+          </div>
+
+          {/* Anomaly Bonus */}
+          <div className="anomaly-grid-row">
+            <div className="anomaly-row-cell step">{nextStep()}</div>
+            <div className="anomaly-row-cell calculation">
+              <span className="calc-label">Anomaly Bonus</span>
+              <span className="calc-detail">
+                +{(v.anomBonus * 100).toFixed(1)}%
+              </span>
+            </div>
+            <div className="anomaly-row-cell before">
+              {formatNumber(v.afterDmg)}
+            </div>
+            <div className="anomaly-row-cell arrow">×</div>
+            <div className="anomaly-row-cell after highlight-bonus">
+              {formatNumber(v.afterAnom)}
+            </div>
+          </div>
+
+          {/* Abloom Bonus (solo si existe) */}
+          {hasAbloomBonus && (
+            <div className="anomaly-grid-row">
+              <div className="anomaly-row-cell step">{nextStep()}</div>
+              <div className="anomaly-row-cell calculation">
+                <span className="calc-label">Abloom Bonus</span>
+                <span className="calc-detail">
+                  +{(abloomDmgBonus * 100).toFixed(1)}%
+                </span>
+              </div>
+              <div className="anomaly-row-cell before">
+                {formatNumber(v.afterAnom)}
+              </div>
+              <div className="anomaly-row-cell arrow">×</div>
+              <div className="anomaly-row-cell after highlight-bonus">
+                {formatNumber(v.afterAbloom)}
+              </div>
+            </div>
+          )}
+
+          {/* Stun */}
+          {hasStun && (
+            <div className="anomaly-grid-row stun-row">
+              <div className="anomaly-row-cell step">{nextStep()}</div>
+              <div className="anomaly-row-cell calculation">
+                <span className="calc-label">Stun</span>
+                <span className="calc-detail">+{stunMultiplier}%</span>
+              </div>
+              <div className="anomaly-row-cell before">
+                {formatNumber(v.afterAbloom)}
+              </div>
+              <div className="anomaly-row-cell arrow">×</div>
+              <div className="anomaly-row-cell after highlight-stun">
+                {formatNumber(v.afterStun)}
+              </div>
+            </div>
+          )}
+
+          {/* Enemy DEF */}
+          <div className="anomaly-grid-row">
+            <div className="anomaly-row-cell step">{nextStep()}</div>
+            <div className="anomaly-row-cell calculation">
+              <span className="calc-label">Enemy DEF</span>
+              <span className="calc-detail">
+                794 / (794 + {formatNumber(v.effectiveDef)})
+              </span>
+            </div>
+            <div className="anomaly-row-cell before">
+              {formatNumber(v.afterStun)}
+            </div>
+            <div className="anomaly-row-cell arrow">×</div>
+            <div className="anomaly-row-cell after highlight-ap">
+              {formatNumber(v.afterDef)} ({v.defMult.toFixed(4)}×)
+            </div>
+          </div>
+
+          {/* Enemy RES */}
+          <div className="anomaly-grid-row">
+            <div className="anomaly-row-cell step">{nextStep()}</div>
+            <div className="anomaly-row-cell calculation">
+              <span className="calc-label">Enemy RES</span>
+              <span className="calc-detail">
+                {defense ? ((1 - v.resMult) * 100).toFixed(1) : "0.0"}% RES
+              </span>
+            </div>
+            <div className="anomaly-row-cell before">
+              {formatNumber(v.afterDef)}
+            </div>
+            <div className="anomaly-row-cell arrow">×</div>
+            <div className="anomaly-row-cell after highlight-bonus">
+              {formatNumber(v.real)} ({v.resMult.toFixed(3)}×)
+            </div>
+          </div>
+
+          {/* Total */}
+          <div className="anomaly-grid-total-row">
+            <div className="anomaly-row-cell step">☑</div>
+            <div className="anomaly-row-cell calculation">
+              <span className="total-label">Final Abloom DMG</span>
+              <span className="total-target">
+                vs {selectedEnemy.name}
+                {ownerData ? ` · ${ownerData.ownerName}'s stats` : ""}
+              </span>
+            </div>
+            <div className="anomaly-row-cell before" />
+            <div className="anomaly-row-cell arrow">=</div>
+            <div className="anomaly-row-cell after total-value">
+              {formatNumber(v.real)}
+            </div>
+          </div>
+
+          {/* CRIT: solo si existe anomalyCritDmgBonus base (> 0) */}
+          {canCrit && (
+            <div className="anomaly-grid-total-row">
+              <div className="anomaly-row-cell step">▤</div>
+              <div className="anomaly-row-cell calculation">
+                <span className="total-label">Final Abloom CRIT DMG</span>
+                <span className="total-target">
+                  Anomaly CRIT DMG: {(baseAnomalyCrit * 100).toFixed(0)}%
+                  {abloomCrit > 0 &&
+                    ` + Abloom: ${(abloomCrit * 100).toFixed(0)}%`}{" "}
+                  = {(critTotal * 100).toFixed(0)}%
+                </span>
+              </div>
+              <div className="anomaly-row-cell before" />
+              <div className="anomaly-row-cell arrow">=</div>
+              <div className="anomaly-row-cell after crit-value">
+                {formatNumber(v.crit)}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Abloom DMG Bonuses Panel */}
+      <AbloomBonusesPanel bonuses={damageBonuses} />
+    </>
+  );
+}

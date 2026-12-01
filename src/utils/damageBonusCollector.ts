@@ -18,7 +18,10 @@ export interface BonusSource {
     | "skillTypeElementalSheer"
     | "critDamageElementalBonus"
     | "elementSheerDmg"
-    | "sheerDmg";
+    | "sheerDmg"
+    | "abloomDmgBonus"
+    | "abloomMultiplier"
+    | "abloomCritDmg";
   value: number;
   element?: string;
   skillType?: string;
@@ -56,6 +59,9 @@ export interface CollectedBonuses {
   assaultCritDmgOwner?: { agentId: string; displayName: string };
   anomalyCritDmgTotal?: number;
   anomalyCritDmgOwner?: { agentId: string; displayName: string };
+  abloomDmgBonus: number;
+  abloomMultiplier: number;
+  abloomCritDmgTotal: number;
   sharpDmgBonus: number;
   elementSharpDmgBonus: Record<string, number>;
   skillTypeElementalSharp: Record<string, Record<string, number>>;
@@ -155,6 +161,58 @@ function calculateConditionalBonus(
     : total;
 }
 
+function collectAbloomBonuses(
+  effect: any,
+  stacks: number,
+  bonuses: CollectedBonuses,
+  owner: { ownerAgentId?: string; ownerDisplayName?: string },
+  overclockLevels: Record<string, number>,
+) {
+  const list: DamageBonus[] = [];
+  if (effect.damageBonuses) list.push(...effect.damageBonuses);
+
+  if (effect.wEngineOverclock?.levels) {
+    const lvl = overclockLevels[effect.id] || 1;
+    const current =
+      effect.wEngineOverclock.levels.find((l: any) => l.level === lvl) ||
+      effect.wEngineOverclock.levels[0];
+    if (current?.damageBonuses) list.push(...current.damageBonuses);
+  }
+
+  const abloomOnlyCrit = effect.condition?.appliesToAbloomOnly === true;
+
+  for (const bonus of list) {
+    const totalValue = (bonus.value || 0) * stacks;
+    if (!totalValue) continue;
+
+    let type: BonusSource["type"];
+    if (bonus.type === "abloomDmgBonus") {
+      bonuses.abloomDmgBonus += totalValue;
+      type = "abloomDmgBonus";
+    } else if (bonus.type === "abloomMultiplier") {
+      bonuses.abloomMultiplier += totalValue;
+      type = "abloomMultiplier";
+    } else if (bonus.type === "anomalyCritDmgBonus" && abloomOnlyCrit) {
+      bonuses.abloomCritDmgTotal += totalValue;
+      type = "abloomCritDmg";
+    } else {
+      continue;
+    }
+
+    bonuses.sources.push({
+      id: effect.id,
+      name: effect.label,
+      type,
+      value: totalValue,
+      stacks,
+      source: effect.source || "unknown",
+      sourceId: effect.sourceId || effect.id,
+      ownerAgentId: owner.ownerAgentId,
+      ownerDisplayName: owner.ownerDisplayName,
+    });
+  }
+}
+
 export function collectDamageBonuses(
   effects: IngameEffect[],
   activeEffects: Record<string, { enabled: boolean; stacks: number }>,
@@ -203,6 +261,9 @@ export function collectDamageBonuses(
     hitStatExclusive: {},
     elementStatBonuses: {},
     sheerDmgFlat: 0,
+    abloomDmgBonus: 0,
+    abloomMultiplier: 0,
+    abloomCritDmgTotal: 0,
     sharpDmgBonus: 0,
     elementSharpDmgBonus: {},
     skillTypeElementalSharp: {},
@@ -257,16 +318,23 @@ export function collectDamageBonuses(
     }
 
     if ((effect as any).anomalyCritDmgBase) {
-      bonuses.anomalyCritDmgTotal =
-        (bonuses.anomalyCritDmgTotal || 0) +
-        (effect as any).anomalyCritDmgBase * stacks;
-      if (!bonuses.anomalyCritDmgOwner) {
-        bonuses.anomalyCritDmgOwner = {
-          agentId: owner.ownerAgentId || "",
-          displayName: owner.ownerDisplayName || "",
-        };
+      if (effect.condition?.appliesToAbloomOnly) {
+        bonuses.abloomCritDmgTotal +=
+          (effect as any).anomalyCritDmgBase * stacks;
+      } else {
+        bonuses.anomalyCritDmgTotal =
+          (bonuses.anomalyCritDmgTotal || 0) +
+          (effect as any).anomalyCritDmgBase * stacks;
+        if (!bonuses.anomalyCritDmgOwner) {
+          bonuses.anomalyCritDmgOwner = {
+            agentId: owner.ownerAgentId || "",
+            displayName: owner.ownerDisplayName || "",
+          };
+        }
       }
     }
+
+    collectAbloomBonuses(effect, stacks, bonuses, owner, overclockLevels);
 
     let effectInitialStats = initialStats;
     if (
@@ -698,6 +766,7 @@ export function collectDamageBonuses(
             }
             break;
           case "anomalyCritDmgBonus":
+            if (effect.condition?.appliesToAbloomOnly) break;
             bonuses.anomalyCritDmgTotal =
               (bonuses.anomalyCritDmgTotal || 0) + totalValue;
             if (!bonuses.anomalyCritDmgOwner) {

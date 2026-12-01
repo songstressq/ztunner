@@ -224,15 +224,15 @@ interface DamageBonusLike {
 }
 
 const SKILL_TYPE_DISPLAY: Record<string, string> = {
-  basic: "Basic",
-  dash: "Dash",
+  basic: "Basic Attack",
+  dash: "Dash Attack",
   counter: "Dodge Counter",
   quickAssist: "Quick Assist",
   perfectAssist: "Defensive Assist",
   followup: "Assist Follow-Up",
-  special: "Special",
-  ex: "EX Special",
-  chain: "Chain",
+  special: "Special Attack",
+  ex: "EX Special Attack",
+  chain: "Chain Attack",
   ultimate: "Ultimate",
   mindscape: "Mindscape",
 };
@@ -336,6 +336,13 @@ export function formatDamageBonusLabel(
     case "vortexMultiplier":
     case "vortexMultiplierBonus":
       return "Vortex Multiplier";
+
+    case "abloomDmgBonus":
+      return "Abloom DMG Bonus";
+    case "abloomMultiplier":
+      return "Abloom Multiplier";
+    case "anomalyCritDmgBonus":
+      return "Anomaly CRIT DMG";
 
     case "refringeCoefficient":
       return "Refringe Coefficient";

@@ -4,6 +4,7 @@ import TypingAnimation from "../components/TypingAnimation";
 import { useSession } from "@/context/SessionContext";
 import { agents } from "@/data/agents";
 import Footer from "@/components/Footer";
+import LatestYouTubeVideo from "../components/LatestYouTubeVideo";
 
 const Home = () => {
   const { homeSession } = useSession();
@@ -219,17 +220,7 @@ const Home = () => {
                 className="home_divider"
                 style={{ backgroundColor: dominantTheme }}
               />
-
-              <iframe
-                className="home_content-trailer_video"
-                width="100%"
-                src="https://www.youtube-nocookie.com/embed/Fx_l095rGZU?hl=en&rel=0&modestbranding=1"
-                title="YouTube video player"
-                loading="lazy"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
+              <LatestYouTubeVideo />
             </div>
           </div>
         </div>

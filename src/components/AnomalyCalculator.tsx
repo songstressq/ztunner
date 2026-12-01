@@ -21,6 +21,7 @@ import {
   defaultCalculatorState,
   type CalculatorUIState,
 } from "@/context/SessionContext";
+import AbloomCalculator from "./AbloomCalculator";
 
 interface Props {
   agent: Agent;
@@ -78,6 +79,11 @@ interface Props {
     }
   >;
   damageBonuses?: CollectedBonuses;
+  getDefenseBreakdown?: (
+    damageType: string,
+    penRatio: number,
+    penFlat: number,
+  ) => { effectiveDef: number; defMultiplier: number; resMultiplier: number };
   onResultChange?: (results: { anomaly: any; disorder: any }) => void;
   slotAnomalyResults?: Record<number, any>;
   calculatorState: CalculatorUIState;
@@ -101,6 +107,7 @@ export default function AnomalyCalculator({
   activeEffects,
   teamEffects,
   damageBonuses,
+  getDefenseBreakdown,
   onResultChange,
   slotAnomalyResults,
   calculatorState,
@@ -2210,6 +2217,25 @@ export default function AnomalyCalculator({
         isWindAgent={isWindAgent}
         refringeCoefficient={unifiedStats._refringeCoefficient || 0}
       />
+
+      {/* ⭐ Abloom DMG + Abloom DMG Bonuses Panel (se ocultan si el agente no tiene Abloom) */}
+      {getDefenseBreakdown && (
+        <AbloomCalculator
+          agent={agent}
+          unifiedStats={unifiedStats}
+          selectedEnemy={selectedEnemy}
+          stunMultiplier={stunMultiplier}
+          getDefenseBreakdown={getDefenseBreakdown}
+          teamSlotsInfo={teamSlotsInfo}
+          currentSlotIndex={currentSlotIndex}
+          damageBonuses={damageBonuses}
+          anomalyBonuses={anomalyBonuses}
+          teamEffects={teamEffects}
+          calculatorState={calculatorState}
+          onCalculatorStateChange={onCalculatorStateChange}
+          theme={agent.themeColor}
+        />
+      )}
 
       {/* ⭐ ALICE — Polarized Assault */}
       {agent.id === "alice" && (

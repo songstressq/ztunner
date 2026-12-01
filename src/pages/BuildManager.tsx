@@ -6,7 +6,6 @@ import { wEngines } from "@/data/wengines";
 import discSets from "@/data/discSets.json";
 import { calculateUnifiedStats } from "@/utils/statScaling";
 import { getActiveSets } from "@/utils/setDetection";
-import DiagonalMarquee from "@/components/DiagonalMarquee";
 import {
   loadAllBuilds,
   deleteBuild,

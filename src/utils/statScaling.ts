@@ -4,8 +4,6 @@ import type { DriveDisc } from "@/types/DriveDisc";
 import type { CustomBaseStats } from "@/types/SavedBuild";
 import discSets from "@/data/discSets.json";
 import { getActiveSets } from "@/utils/setDetection";
-import { effectToModifier } from "@/utils/effectsToModifiers";
-import { applyModifiers } from "@/utils/applyModifiers";
 import { ingameEffectsRegistry } from "@/data/ingameEffectsRegistry";
 
 const ELEMENT_KEYS = {

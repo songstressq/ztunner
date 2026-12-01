@@ -81,7 +81,9 @@ export interface DamageBonus {
     | "sharpDmg"
     | "elementSharpDmg"
     | "skillTypeElementalSharp"
-    | "anomalyCritDmgBonus";
+    | "anomalyCritDmgBonus"
+    | "abloomDmgBonus"
+    | "abloomMultiplier";
   value: number;
   element?:
     | "fire"
@@ -187,6 +189,7 @@ export interface Condition {
   appliesToDisorderOnly?: boolean;
   appliesToVortexOnly?: boolean;
   appliesToLuminize?: boolean;
+  appliesToAbloomOnly?: boolean;
   requiresDisorderAttribute?: AttributeType;
 }
 
