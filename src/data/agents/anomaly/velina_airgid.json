@@ -95,7 +95,7 @@
       "damageBonuses": [{ "type": "vortexMultiplierBonus", "value": 1.5 }]
     },
     {
-      "id": "velina_airgrid-core-tea_party_etiquette",
+      "id": "velina_airgid-core-tea_party_etiquette",
       "source": "core",
       "sourceId": "velina_airgid-core",
       "label": "Tea Party Etiquette (Additional Ability)",
@@ -476,7 +476,7 @@
     ],
     "mindscapeAbilities": [
       {
-        "id": "velina_airgrid-core-condensed_cyclone",
+        "id": "velina_airgid-core-condensed_cyclone",
         "name": "Condensed Cyclone (Core Passive)",
         "description": "When Velina triggers /bVortex//b, she summons a Condensed Cyclone that deals Wind DMG. When the Condensed Cyclone dissipates, it triggers an explosion. If the explosion hits an enemy afflicted with a Wind Anomaly, it deals one instance of /bAbloom//b DMG.",
         "skillType": "core",
@@ -502,7 +502,7 @@
         ]
       },
       {
-        "id": "velina_airgrid-core-sweeping_cyclone",
+        "id": "velina_airgid-core-sweeping_cyclone",
         "name": "Sweeping Cyclone (Core Passive)",
         "description": "When Velina uses /bEX Special Attack//b: Wind Shear - Eye of the Storm or triggers /bVortex//b while consuming 2 points of Windbite, she summons a /bSweeping Cyclone//b to continuously deal Wind DMG that is capable of triggering the Chromatic Tint effect. When /bSweeping Cyclone//b attacks hit enemies, the enemy's Wind Anomaly Buildup RES and the corresponding Attribute Anomaly Buildup RES from Chromatic Tint are reduced. When /bSweeping Cyclone//b dissipates, it triggers an explosion. If the explosion hits an enemy suffering a Wind Anomaly, it deals one instance of /bAbloom//b DMG.",
         "skillType": "core",
@@ -534,6 +534,24 @@
           { "level": 14, "multipliers": [85.8, 213.2] },
           { "level": 15, "multipliers": [89.4, 222.1] },
           { "level": 16, "multipliers": [93, 231] }
+        ]
+      },
+      {
+        "id": "velina_airgid-core-tea_party_etiquette",
+        "name": "Tea Party Etiquette (Additional Ability)",
+        "description": "... When the heavy attack from an Ultimate hits an enemy suffering a Wind Attribute Anomaly, it triggers an instance of Abloom DMG against the target: resolves one additional instance of Attribute Anomaly DMG, fixed at 680% of Wind Attribute Anomaly DMG. ...",
+        "skillType": "core",
+        "statBase": "atk",
+        "hits": [
+          { "name": "Ether Abloom Multiplier", "damageType": "ether" },
+          { "name": "Electric Abloom Multiplier", "damageType": "electric" },
+          { "name": "Fire Abloom Multiplier", "damageType": "fire" },
+          { "name": "Physical Abloom Multiplier", "damageType": "physical" },
+          { "name": "Ice Abloom Multiplier", "damageType": "ice" },
+          { "name": "Wind Abloom Multiplier", "damageType": "wind" }
+        ],
+        "levels": [
+          { "level": 1, "multipliers": [0.0, 0.0, 0.0, 0.0, 0.0, 680.0] }
         ]
       }
     ]

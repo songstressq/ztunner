@@ -160,7 +160,9 @@ export interface ConditionalEffect {
     | "element"
     | "skillType"
     | "anomalyDmgBonus"
-    | "anomalyTypeDmg";
+    | "anomalyTypeDmg"
+    | "abloomDmgBonus"
+    | "abloomMultiplier";
   damageBonusElement?:
     | "fire"
     | "ice"

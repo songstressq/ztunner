@@ -71,12 +71,12 @@ export const agents: Agent[] = [
   anby as Agent, //✅
   anton as Agent, //✅
   harumasa as Agent, //✅
-  aria as Agent, //✅
+  aria as Agent, //✅ //NEEDS ABLOOM
   astra as Agent, //✅
   banyue as Agent, //✅
   ben as Agent, //✅
   billy as Agent, //✅
-  burnice as Agent, //✅
+  burnice as Agent, //✅ //ABLOOM DONE
   caesar as Agent, //✅
   cissia as Agent, //✅
   corin as Agent, //✅
@@ -84,7 +84,7 @@ export const agents: Agent[] = [
   dialyn as Agent, //✅
   ellen as Agent, //✅
   evelyn as Agent, //✅
-  grace as Agent, //✅
+  grace as Agent, //✅ //ABLOOM DONE
   miyabi as Agent, //✅
   hugo as Agent, //✅
   jane as Agent, //✅
@@ -94,7 +94,7 @@ export const agents: Agent[] = [
   lighter as Agent, //✅
   lucia as Agent, //✅
   lucy as Agent, //✅
-  nangong_yu as Agent, //✅
+  nangong_yu as Agent, //✅ //ABLOOM DONE
   lycaon as Agent, //✅
   nekomata as Agent, //✅
   nicole as Agent, //✅
@@ -102,8 +102,8 @@ export const agents: Agent[] = [
   orphie as Agent, //✅
   pan as Agent, //✅
   piper as Agent, //✅
-  phoenix as Agent,
-  promeia as Agent, //✅
+  phoenix as Agent, //ABLOOM DONE
+  promeia as Agent, //✅ //ABLOOM DONE
   pulchra as Agent, //✅
   pyrois as Agent, //✅
   qingyi as Agent, //✅
@@ -122,8 +122,8 @@ export const agents: Agent[] = [
   trigger as Agent, //✅
   yanagi as Agent, //✅
   yuzuha as Agent, //✅
-  velina as Agent, //✅
-  vivian as Agent, //✅
+  velina as Agent, //✅ //FALTA ABLOOM DE Core Passive: Breeze in Bloom
+  vivian as Agent, //✅ //NEEDS ABLOOM
   ye_shunguang as Agent, //✅
   yidhari as Agent, //✅
   yixuan as Agent, //✅

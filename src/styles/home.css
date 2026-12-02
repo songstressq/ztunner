@@ -3003,6 +3003,15 @@
   padding-bottom: 0;
 }
 
+.abloom_selector-header {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: var(--home-13px);
+  margin-bottom: var(--home-9px);
+  margin-top: var(--padding-4px);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
 .disorder-selector-neon {
   width: 100%;
 }
@@ -3022,12 +3031,12 @@
 
 .disorder_slider_selector label {
   display: block;
-  font-size: var(--home-16px);
+  font-size: var(--home-13px);
   padding-left: var(--padding-5px);
   color: rgba(255, 255, 255, 0.75);
   letter-spacing: 0.85px;
   text-transform: uppercase;
-  margin-bottom: var(--padding-12px);
+  margin-bottom: var(--padding-6px);
 }
 
 .disorder_slider_selector .slider-container {

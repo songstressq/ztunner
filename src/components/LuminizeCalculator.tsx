@@ -482,6 +482,7 @@ export default function LuminizeCalculator({
       const effect = ingameEffectsRegistry[effectId];
       if (!effect) return;
       const stacks = state.stacks || 1;
+      if (effect.condition?.appliesToAbloomOnly) return;
       if (effect.flat?.defShred) shredTotal += effect.flat.defShred * stacks;
       if (effect.perStack?.defShred)
         shredTotal += effect.perStack.defShred * stacks;
@@ -629,6 +630,7 @@ export default function LuminizeCalculator({
         const effect = ingameEffectsRegistry[effectId];
         if (!effect) return;
         const stacks = state.stacks || 1;
+        if (effect.condition?.appliesToAbloomOnly) return;
         if (effect.flat?.defShred)
           defShredTotal += effect.flat.defShred * stacks;
         if (effect.perStack?.defShred)

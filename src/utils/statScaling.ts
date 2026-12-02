@@ -2000,6 +2000,7 @@ export function calculateUnifiedStats(
         }
         break;
       case "defShred":
+        if (effect.condition?.appliesToAbloomOnly) break;
         if (!base._defShredBonus) base._defShredBonus = 0;
         base._defShredBonus += finalValue;
         break;

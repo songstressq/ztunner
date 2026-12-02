@@ -1448,6 +1448,9 @@ const DamageSimulator = () => {
                     def: initialStats.def,
                     energyRegen: initialStats.energyRegen,
                     anomalyProficiency: initialStats.anomalyProficiency,
+                    anomalyMastery: initialStats.anomalyMastery,
+                    impact: initialStats.impact,
+                    critRate: initialStats.critRate * 100,
                   }}
                   theme={agent?.themeColor}
                   onAnomalyResultChange={handleAnomalyResultChange}

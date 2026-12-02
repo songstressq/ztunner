@@ -26,6 +26,9 @@ const PERCENT_STATS = new Set<string>([
   "defShred",
   "refringeCoefficient",
   "luminizeMultiplierBonus",
+  "abloomDmgBonus",
+  "abloomMultiplier",
+  "abloomCritDmgTotal",
   "fireResShred",
   "iceResShred",
   "electricResShred",
@@ -149,6 +152,8 @@ const STAT_NAMES: Record<string, string> = {
 
   refringeCoefficient: "Refringe Coefficient",
   luminizeMultiplierBonus: "Luminize Multiplier",
+  abloomDmgBonus: "Abloom DMG Bonus",
+  abloomMultiplier: "Abloom Multiplier",
   assaultCritDmgBonus: "Assault CRIT DMG",
   assaultCritDmgTotal: "Assault CRIT DMG",
   dmgBonus: "DMG Bonus",

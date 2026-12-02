@@ -29,6 +29,7 @@ import {
 import MaimCalculator from "@/components/MaimCalculator";
 import { InfoTooltip } from "@/components/InfoTooltip";
 import StunBonusesPanel from "@/components/StunBonusesPanel";
+import { isAbloomHitName } from "@/utils/abloomHits";
 
 interface SkillCalculatorProps {
   agent: Agent;
@@ -64,6 +65,9 @@ interface SkillCalculatorProps {
     def?: number;
     energyRegen?: number;
     anomalyProficiency?: number;
+    anomalyMastery?: number;
+    impact?: number;
+    critRate?: number;
   };
   theme?: string;
   onAnomalyResultChange?: (result: any) => void;
@@ -123,18 +127,15 @@ const ALC_TABLE: Record<number, number> = {
 const SPECIAL_HIT_NAMES = new Set<string>([
   "Luminize Multiplier",
   "Maim Multiplier",
-  "Abloom Multiplier",
 ]);
 
 const isSpecialMarkerHit = (hit: any): boolean =>
-  SPECIAL_HIT_NAMES.has(hit?.name ?? "");
+  SPECIAL_HIT_NAMES.has(hit?.name ?? "") || isAbloomHitName(hit?.name);
 
-// Skills cuyo único propósito es definir un Abloom (pasivas core):
-// se ocultan del selector normal y solo aparecen en el AbloomCalculator.
 const isAbloomOnlySkill = (skill: any): boolean =>
   Array.isArray(skill?.hits) &&
   skill.hits.length > 0 &&
-  skill.hits.every((h: any) => h?.name === "Abloom Multiplier");
+  skill.hits.every((h: any) => isAbloomHitName(h?.name));
 
 export default function SkillCalculator({
   agent,
@@ -1116,12 +1117,11 @@ export default function SkillCalculator({
     return Math.round(damage);
   };
 
-  // Desglose DEF / RES (misma matemática que calculateRealDamage con
-  // isAnomaly = true, isAnomalyDefShredOnly = true). Lo usa el AbloomCalculator.
   const getDefenseBreakdown = (
     damageType: string,
     penRatio: number,
     penFlat: number,
+    additionalDefShred: number = 0,
   ) => {
     if (!selectedEnemy) {
       return { effectiveDef: 0, defMultiplier: 1, resMultiplier: 1 };
@@ -1130,7 +1130,8 @@ export default function SkillCalculator({
     const defShred = Math.min(
       calculateTotalDefShred(allActiveEffects, true) +
         wEngineDefShred +
-        skillTypeDefShred,
+        skillTypeDefShred +
+        additionalDefShred,
       1,
     );
     const effectiveDef = Math.max(

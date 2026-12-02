@@ -256,7 +256,7 @@ const InfoAndSettings = () => {
           </div>
         </div>
 
-        {/* NUEVO: SECCIÓN CHANGELOG */}
+        {/* SECCIÓN CHANGELOG */}
         <div className="agents-block changelog_div">
           <div className="agents-wrapper" style={dominantEmptyStyle}>
             <div>
@@ -267,6 +267,17 @@ const InfoAndSettings = () => {
               />
 
               <div className="changelog_grid">
+                {/* v1.2.1*/}
+                <div className="home_content_changelog_item">
+                  <span>v1.2.1 — Stun DMG Multiplier Bonuses</span>
+                  <h3>● Added - Stun DMG Multiplier Bonuses</h3>
+                  <p>
+                    Added in-game toggles to the Damage Calculator that grant
+                    Stun DMG Multiplier% to the squad, making build creation for
+                    Stunners a bit more meaningful. After all, the original name
+                    of this app was ZTunner, without the -.
+                  </p>
+                </div>
                 {/* v1.2.0*/}
                 <div className="home_content_changelog_item">
                   <span>v1.2.0 — Custom Base Stats</span>
@@ -419,7 +430,7 @@ const InfoAndSettings = () => {
           </div>
         </div>
 
-        {/* NUEVO: SECCIÓN PRIVACY POLICY */}
+        {/* SECCIÓN PRIVACY POLICY */}
         <div className="agents-block policy_div">
           <div className="agents-wrapper" style={dominantEmptyStyle}>
             <h1 className="home_content-title_h1">Privacy Policy</h1>

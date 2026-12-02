@@ -21,7 +21,8 @@ export interface BonusSource {
     | "sheerDmg"
     | "abloomDmgBonus"
     | "abloomMultiplier"
-    | "abloomCritDmg";
+    | "abloomCritDmg"
+    | "abloomDefShred";
   value: number;
   element?: string;
   skillType?: string;
@@ -62,6 +63,7 @@ export interface CollectedBonuses {
   abloomDmgBonus: number;
   abloomMultiplier: number;
   abloomCritDmgTotal: number;
+  abloomDefShred: number;
   sharpDmgBonus: number;
   elementSharpDmgBonus: Record<string, number>;
   skillTypeElementalSharp: Record<string, Record<string, number>>;
@@ -168,18 +170,29 @@ function collectAbloomBonuses(
   owner: { ownerAgentId?: string; ownerDisplayName?: string },
   overclockLevels: Record<string, number>,
 ) {
+  const baseSource = {
+    id: effect.id,
+    name: effect.label,
+    stacks,
+    source: effect.source || "unknown",
+    sourceId: effect.sourceId || effect.id,
+    ownerAgentId: owner.ownerAgentId,
+    ownerDisplayName: owner.ownerDisplayName,
+  };
+
+  const abloomOnly = effect.condition?.appliesToAbloomOnly === true;
+
   const list: DamageBonus[] = [];
   if (effect.damageBonuses) list.push(...effect.damageBonuses);
 
+  let currentLevel: any = null;
   if (effect.wEngineOverclock?.levels) {
     const lvl = overclockLevels[effect.id] || 1;
-    const current =
+    currentLevel =
       effect.wEngineOverclock.levels.find((l: any) => l.level === lvl) ||
       effect.wEngineOverclock.levels[0];
-    if (current?.damageBonuses) list.push(...current.damageBonuses);
+    if (currentLevel?.damageBonuses) list.push(...currentLevel.damageBonuses);
   }
-
-  const abloomOnlyCrit = effect.condition?.appliesToAbloomOnly === true;
 
   for (const bonus of list) {
     const totalValue = (bonus.value || 0) * stacks;
@@ -192,24 +205,32 @@ function collectAbloomBonuses(
     } else if (bonus.type === "abloomMultiplier") {
       bonuses.abloomMultiplier += totalValue;
       type = "abloomMultiplier";
-    } else if (bonus.type === "anomalyCritDmgBonus" && abloomOnlyCrit) {
+    } else if (bonus.type === "anomalyCritDmgBonus" && abloomOnly) {
       bonuses.abloomCritDmgTotal += totalValue;
       type = "abloomCritDmg";
     } else {
       continue;
     }
 
-    bonuses.sources.push({
-      id: effect.id,
-      name: effect.label,
-      type,
-      value: totalValue,
-      stacks,
-      source: effect.source || "unknown",
-      sourceId: effect.sourceId || effect.id,
-      ownerAgentId: owner.ownerAgentId,
-      ownerDisplayName: owner.ownerDisplayName,
-    });
+    bonuses.sources.push({ ...baseSource, type, value: totalValue });
+  }
+
+  if (abloomOnly) {
+    let defShred = 0;
+    defShred += (effect.flat?.defShred || 0) * stacks;
+    defShred += (effect.perStack?.defShred || 0) * stacks;
+    if (currentLevel) {
+      defShred += (currentLevel.stats?.defShred || 0) * stacks;
+      defShred += currentLevel.baseStats?.defShred || 0;
+    }
+    if (defShred > 0) {
+      bonuses.abloomDefShred += defShred;
+      bonuses.sources.push({
+        ...baseSource,
+        type: "abloomDefShred",
+        value: defShred,
+      });
+    }
   }
 }
 
@@ -264,6 +285,7 @@ export function collectDamageBonuses(
     abloomDmgBonus: 0,
     abloomMultiplier: 0,
     abloomCritDmgTotal: 0,
+    abloomDefShred: 0,
     sharpDmgBonus: 0,
     elementSharpDmgBonus: {},
     skillTypeElementalSharp: {},
@@ -374,14 +396,39 @@ export function collectDamageBonuses(
         (damageBonus as any).anomalyType =
           effect.conditional.damageBonusAnomalyType;
       }
-      processDamageBonus(
-        effect,
-        damageBonus,
-        conditionalBonus,
-        stacks,
-        bonuses,
-        owner,
-      );
+      if (
+        damageBonus.type === "abloomDmgBonus" ||
+        damageBonus.type === "abloomMultiplier"
+      ) {
+        const totalValue = conditionalBonus * stacks;
+        if (totalValue !== 0) {
+          if (damageBonus.type === "abloomDmgBonus") {
+            bonuses.abloomDmgBonus += totalValue;
+          } else {
+            bonuses.abloomMultiplier += totalValue;
+          }
+          bonuses.sources.push({
+            id: effect.id,
+            name: effect.label,
+            type: damageBonus.type,
+            value: totalValue,
+            stacks,
+            source: effect.source || "unknown",
+            sourceId: effect.sourceId || effect.id,
+            ownerAgentId: owner.ownerAgentId,
+            ownerDisplayName: owner.ownerDisplayName,
+          });
+        }
+      } else {
+        processDamageBonus(
+          effect,
+          damageBonus,
+          conditionalBonus,
+          stacks,
+          bonuses,
+          owner,
+        );
+      }
     }
 
     let damageBonusesToProcess: DamageBonus[] = [];

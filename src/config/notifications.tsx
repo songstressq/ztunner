@@ -6,7 +6,7 @@ export interface SiteNotification extends NotifyOptions {
 
 export const siteNotifications: SiteNotification[] = [
   {
-    id: "notification_discord_2",
+    id: "notification_discord_3",
     title: "Join the Z-Tunner Discord!",
     message:
       "If you have any feedback about Z-Tunner, feel free to share it on the server!",
@@ -20,16 +20,12 @@ export const siteNotifications: SiteNotification[] = [
     theme: "#8891f0",
   },
   {
-    id: "notification_invitation",
-    title: "If you want Sunbringer...",
+    id: "notification_abloom_dmg",
+    title: "ADDED: Abloom DMG Calculator",
     message:
-      "You can use my ZZZ invitation link for a 50/50 chance of me getting Sunbringer and adding her to Z-Tunner early.",
+      "The Damage Calculator now supports Abloom DMG. More details about this, Sunbringer and Robin on #announcements on the Discord server.",
     type: "info",
     duration: 20000,
-    action: {
-      label: "PRE-REGISTER",
-      href: "https://hoyo.link/tW2iGahe8?s_c=GUMPA9VM2K&utm_share=return",
-    },
     delay: 3000,
   },
   // {

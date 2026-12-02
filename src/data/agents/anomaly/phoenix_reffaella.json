@@ -152,10 +152,10 @@
     },
     {
       "id": "phoenix_reffaella-mindscape_6_2-notes_from_confinement",
-      "source": "core",
+      "source": "mindscape",
       "sourceId": "phoenix_reffaella-mindscape_6",
       "label": "Notes From Confinement (Mindscape Cinema N°6)",
-      "description": "Phoenix ignores 15% of the targets' All-Attribute RES. When Phoenix uses EX Special Attack: Dazzling Flare, she gains 1 point of Ascension. Abloom effects triggered",
+      "description": "Phoenix ignores 15% of the targets' All-Attribute RES. When Phoenix uses EX Special Attack: Dazzling Flare, she gains 1 point of Ascension. Abloom effects triggered.",
       "shortDescription": "Phoenix's Abloom DMG ignores 40% of the target's DEF.",
       "target": "self",
       "flat": {

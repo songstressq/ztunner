@@ -83,6 +83,7 @@ interface Props {
     damageType: string,
     penRatio: number,
     penFlat: number,
+    additionalDefShred?: number,
   ) => { effectiveDef: number; defMultiplier: number; resMultiplier: number };
   onResultChange?: (results: { anomaly: any; disorder: any }) => void;
   slotAnomalyResults?: Record<number, any>;
@@ -1400,6 +1401,8 @@ export default function AnomalyCalculator({
         return;
       }
       const stacks = state.stacks || 1;
+      if (effect.condition?.appliesToAbloomOnly) return;
+
       if (effect.flat?.defShred) {
         defShredTotal += effect.flat.defShred * stacks;
       }

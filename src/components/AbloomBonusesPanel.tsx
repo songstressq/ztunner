@@ -57,6 +57,7 @@ export default function AbloomBonusesPanel({ bonuses, className = "" }: Props) {
     abloomDmg: true,
     abloomMultiplier: true,
     abloomCrit: true,
+    abloomDefShred: true,
   });
 
   const toggle = (section: string) =>
@@ -66,13 +67,18 @@ export default function AbloomBonusesPanel({ bonuses, className = "" }: Props) {
   const dmgSources = sources.filter((s) => s.type === "abloomDmgBonus");
   const multSources = sources.filter((s) => s.type === "abloomMultiplier");
   const critSources = sources.filter((s) => s.type === "abloomCritDmg");
+  const defSources = sources.filter((s) => s.type === "abloomDefShred");
 
   const totalDmg = bonuses?.abloomDmgBonus ?? 0;
   const totalMult = bonuses?.abloomMultiplier ?? 0;
   const totalCrit = bonuses?.abloomCritDmgTotal ?? 0;
+  const totalDef = bonuses?.abloomDefShred ?? 0;
 
   const hasAny =
-    dmgSources.length > 0 || multSources.length > 0 || critSources.length > 0;
+    dmgSources.length > 0 ||
+    multSources.length > 0 ||
+    critSources.length > 0 ||
+    defSources.length > 0;
 
   const renderSources = (list: BonusSource[]) => (
     <div className="damage_panel-item_summary">
@@ -149,6 +155,15 @@ export default function AbloomBonusesPanel({ bonuses, className = "" }: Props) {
         </div>
       )}
 
+      {totalDef > 0 && (
+        <div className="damage_panel-header_container">
+          <span className="damage_panel-header_text">
+            Total Abloom DEF Shred:
+          </span>
+          <span className="damage_panel-header_tag">+{pct(totalDef)}</span>
+        </div>
+      )}
+
       {renderSection("abloomDmg", "Abloom DMG Bonuses", totalDmg, dmgSources)}
       {renderSection(
         "abloomMultiplier",
@@ -161,6 +176,12 @@ export default function AbloomBonusesPanel({ bonuses, className = "" }: Props) {
         "Abloom CRIT DMG Bonuses",
         totalCrit,
         critSources,
+      )}
+      {renderSection(
+        "abloomDefShred",
+        "Abloom DEF Shred Bonuses",
+        totalDef,
+        defSources,
       )}
 
       {!hasAny && (

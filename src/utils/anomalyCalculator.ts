@@ -139,7 +139,6 @@ export function calculateAnomalyDamage({
     );
   }
 
-  // Phoenix
   let realAnomalyCritDamage = 0;
   let anomalyCritDmgTotal = 0;
   let anomalyCritDmgOwner: { agentId: string; displayName: string } | undefined;
@@ -382,7 +381,6 @@ export function calculateVortexDamage({
     true,
   );
 
-  // Phoenix
   let realAnomalyCritDamage = 0;
   let anomalyCritDmgTotal = 0;
   let anomalyCritDmgOwner: { agentId: string; displayName: string } | undefined;
@@ -593,11 +591,8 @@ export interface AbloomCalculationResult {
   withBuffLevel: number;
   dmgMod: number;
   buffMod: number;
-  abloomMod: number;
-  stunMod: number;
   afterDmg: number;
   afterAnom: number;
-  afterAbloom: number;
   damageAfterStun: number;
   damageAfterDef: number;
   realDamage: number;
@@ -612,7 +607,8 @@ export interface AbloomCalculationResult {
  * multiplier: decimal, ya con el flat de abloomMultiplier sumado (445% => 4.45)
  * dmgBonus: Attribute DMG + Global DMG del dueño del atributo
  * anomalyDmgBonus: Anomaly DMG + bonus del tipo de anomalía del dueño
- * abloomDmgBonus: bonus propio de Abloom (factor separado)
+ * abloomDmgBonus: se SUMA al bucket de Anomaly DMG
+ *                 (buffMod = 1 + anomalyDmgBonus + abloomDmgBonus)
  * defense: desglose DEF/RES (calculado en SkillCalculator con el PEN del dueño)
  * critDmg: Anomaly CRIT DMG total de la instancia (0 si no puede critear)
  */
@@ -640,14 +636,12 @@ export function calculateAbloomDamage({
   const withBuffLevel = withAP * BUFF_LEVEL_MULTIPLIER;
 
   const dmgMod = 1 + dmgBonus;
-  const buffMod = 1 + anomalyDmgBonus;
-  const abloomMod = 1 + abloomDmgBonus;
+  const buffMod = 1 + anomalyDmgBonus + abloomDmgBonus;
   const stunMod = 1 + stunMultiplier / 100;
 
   const afterDmg = withBuffLevel * dmgMod;
   const afterAnom = afterDmg * buffMod;
-  const afterAbloom = afterAnom * abloomMod;
-  const damageAfterStun = afterAbloom * stunMod;
+  const damageAfterStun = afterAnom * stunMod;
 
   const damageAfterDef = damageAfterStun * defense.defMultiplier;
   const realDamage = damageAfterDef * defense.resMultiplier;
@@ -659,11 +653,8 @@ export function calculateAbloomDamage({
     withBuffLevel,
     dmgMod,
     buffMod,
-    abloomMod,
-    stunMod,
     afterDmg,
     afterAnom,
-    afterAbloom,
     damageAfterStun,
     damageAfterDef,
     realDamage,
