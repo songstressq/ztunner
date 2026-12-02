@@ -14,12 +14,10 @@ import type { SavedBuild } from "@/types/SavedBuild";
 import IngameEffectsPanel from "@/components/IngameEffectsPanel";
 import { ingameEffectsRegistry } from "@/data/ingameEffectsRegistry";
 import "../styles/home.css";
-import DamageCalculatorPanel from "@/components/DamageCalculator";
 import type { DamageSkill } from "@/types/DamageSkill";
 import SkillCalculator from "@/components/SkillCalculator";
 import type { UnifiedStats } from "@/types/UnifiedStats";
 import { useSession } from "@/context/SessionContext";
-import DiagonalMarquee from "@/components/DiagonalMarquee";
 import NeonSelect from "@/components/NeonSelect";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import {
@@ -1450,6 +1448,9 @@ const DamageSimulator = () => {
                     def: initialStats.def,
                     energyRegen: initialStats.energyRegen,
                     anomalyProficiency: initialStats.anomalyProficiency,
+                    anomalyMastery: initialStats.anomalyMastery,
+                    impact: initialStats.impact,
+                    critRate: initialStats.critRate * 100,
                   }}
                   theme={agent?.themeColor}
                   onAnomalyResultChange={handleAnomalyResultChange}

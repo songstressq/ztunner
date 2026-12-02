@@ -98,6 +98,7 @@ export function collectDefenseBonuses(
     skillType?: string,
   ) => {
     if (value === 0) return;
+    if (type === "defShred" && effect.condition?.appliesToAbloomOnly) return;
     const owner = getEffectOwner(effect, currentAgentId);
     const source: DefenseBonusSource = {
       id: effect.id,

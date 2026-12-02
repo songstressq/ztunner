@@ -10,9 +10,6 @@ import type { DriveDisc, StatKey } from "@/types/DriveDisc";
 import discSets from "@/data/discSets.json";
 import { getActiveSets } from "@/utils/setDetection";
 import ModalSelector from "@/components/ModalSelector";
-//import "../styles/modal.css";
-//import "../styles/marquee.css";
-//import DiagonalMarquee from "@/components/DiagonalMarquee";
 import NeonSelect from "@/components/NeonSelect";
 import type { SavedBuild, CustomBaseStats } from "@/types/SavedBuild";
 import {
@@ -563,11 +560,6 @@ export default function BuildCreator() {
       style={{ ...emptyObjectsStyle, "--theme": theme }}
     >
       <div className="build-creator-container">
-        {/* MARQUEE 
-        <DiagonalMarquee
-          text={selectedAgent.displayName}
-          selectedAgent={selectedAgent}
-        />*/}
         {/* --- AGENT CARD --- */}
         <div className="block agent-card-block">
           <div className="agent-card-wrapper" style={emptyObjectsStyle}>

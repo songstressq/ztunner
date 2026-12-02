@@ -139,7 +139,6 @@ export function calculateAnomalyDamage({
     );
   }
 
-  // Phoenix
   let realAnomalyCritDamage = 0;
   let anomalyCritDmgTotal = 0;
   let anomalyCritDmgOwner: { agentId: string; displayName: string } | undefined;
@@ -382,7 +381,6 @@ export function calculateVortexDamage({
     true,
   );
 
-  // Phoenix
   let realAnomalyCritDamage = 0;
   let anomalyCritDmgTotal = 0;
   let anomalyCritDmgOwner: { agentId: string; displayName: string } | undefined;
@@ -578,5 +576,89 @@ export function calculatePolarizedAssaultDamage({
     disorderDamage,
     disorderRealDamage,
     triggersDisorder,
+  };
+}
+
+export interface DefenseBreakdown {
+  effectiveDef: number;
+  defMultiplier: number;
+  resMultiplier: number;
+}
+
+export interface AbloomCalculationResult {
+  baseDamage: number;
+  withAP: number;
+  withBuffLevel: number;
+  dmgMod: number;
+  buffMod: number;
+  afterDmg: number;
+  afterAnom: number;
+  damageAfterStun: number;
+  damageAfterDef: number;
+  realDamage: number;
+  realCritDamage: number;
+  critDmg: number;
+}
+
+/**
+ * Abloom: instancia de daño de Anomalía con multiplicador fijo.
+ * Sin redondeos intermedios (el redondeo se hace al mostrar).
+ *
+ * multiplier: decimal, ya con el flat de abloomMultiplier sumado (445% => 4.45)
+ * dmgBonus: Attribute DMG + Global DMG del dueño del atributo
+ * anomalyDmgBonus: Anomaly DMG + bonus del tipo de anomalía del dueño
+ * abloomDmgBonus: se SUMA al bucket de Anomaly DMG
+ *                 (buffMod = 1 + anomalyDmgBonus + abloomDmgBonus)
+ * defense: desglose DEF/RES (calculado en SkillCalculator con el PEN del dueño)
+ * critDmg: Anomaly CRIT DMG total de la instancia (0 si no puede critear)
+ */
+export function calculateAbloomDamage({
+  multiplier,
+  stats,
+  dmgBonus,
+  anomalyDmgBonus,
+  abloomDmgBonus = 0,
+  stunMultiplier,
+  defense,
+  critDmg = 0,
+}: {
+  multiplier: number;
+  stats: UnifiedStats;
+  dmgBonus: number;
+  anomalyDmgBonus: number;
+  abloomDmgBonus?: number;
+  stunMultiplier: number;
+  defense: DefenseBreakdown;
+  critDmg?: number;
+}): AbloomCalculationResult {
+  const baseDamage = stats.atk * multiplier;
+  const withAP = baseDamage * (stats.anomalyProficiency / 100);
+  const withBuffLevel = withAP * BUFF_LEVEL_MULTIPLIER;
+
+  const dmgMod = 1 + dmgBonus;
+  const buffMod = 1 + anomalyDmgBonus + abloomDmgBonus;
+  const stunMod = 1 + stunMultiplier / 100;
+
+  const afterDmg = withBuffLevel * dmgMod;
+  const afterAnom = afterDmg * buffMod;
+  const damageAfterStun = afterAnom * stunMod;
+
+  const damageAfterDef = damageAfterStun * defense.defMultiplier;
+  const realDamage = damageAfterDef * defense.resMultiplier;
+  const realCritDamage = realDamage * (1 + critDmg);
+
+  return {
+    baseDamage,
+    withAP,
+    withBuffLevel,
+    dmgMod,
+    buffMod,
+    afterDmg,
+    afterAnom,
+    damageAfterStun,
+    damageAfterDef,
+    realDamage,
+    realCritDamage,
+    critDmg,
   };
 }

@@ -4,6 +4,7 @@ import TypingAnimation from "../components/TypingAnimation";
 import { useSession } from "@/context/SessionContext";
 import { agents } from "@/data/agents";
 import Footer from "@/components/Footer";
+import LatestYouTubeVideo from "../components/LatestYouTubeVideo";
 
 const Home = () => {
   const { homeSession } = useSession();
@@ -183,7 +184,17 @@ const Home = () => {
               <div
                 className="home_divider"
                 style={{ backgroundColor: dominantTheme }}
-              />
+              />{" "}
+              <div className="home_content_changelog_item">
+                <span>v1.3.0 — Abloom DMG</span>
+                <h3>● Added - Abloom DMG Calculator</h3>
+                <p>
+                  Added a dedicated Abloom DMG Calculator for Agents that
+                  utilize this mechanic, including Agent-specific trigger
+                  conditions, element-specific damage multipliers, in-game buffs
+                  affecting Abloom DMG, and a detailed breakdown of its formula.
+                </p>
+              </div>
               <div className="home_content_changelog_item">
                 <span>v1.2.2 — Anomaly CRIT</span>
 
@@ -194,16 +205,6 @@ const Home = () => {
                   in the Damage Calculator. All Anomaly types are supported,
                   including Assault, Burn, Corruption, Shock, Windswept, and
                   Luminize.
-                </p>
-              </div>
-              <div className="home_content_changelog_item">
-                <span>v1.2.1 — Stun DMG Multiplier Bonuses</span>
-                <h3>● Added - Stun DMG Multiplier Bonuses</h3>
-                <p>
-                  Added in-game toggles to the Damage Calculator that grant Stun
-                  DMG Multiplier% to the squad, making build creation for
-                  Stunners a bit more meaningful. After all, the original name
-                  of this app was ZTunner, without the -.
                 </p>
               </div>
             </div>
@@ -219,17 +220,7 @@ const Home = () => {
                 className="home_divider"
                 style={{ backgroundColor: dominantTheme }}
               />
-
-              <iframe
-                className="home_content-trailer_video"
-                width="100%"
-                src="https://www.youtube-nocookie.com/embed/Fx_l095rGZU?hl=en&rel=0&modestbranding=1"
-                title="YouTube video player"
-                loading="lazy"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
+              <LatestYouTubeVideo />
             </div>
           </div>
         </div>
@@ -278,8 +269,8 @@ const Home = () => {
                     multipliers/mechanics that interact with it.
                   </p>
                   <div className="home_content-progress_bar">
-                    {renderProgressBar(0)}
-                    <span>0% </span>
+                    {renderProgressBar(85)}
+                    <span>85% </span>
                   </div>{" "}
                 </div>{" "}
               </div>

@@ -546,6 +546,25 @@
         ]
       }
     ],
-    "mindscapeAbilities": []
+    "mindscapeAbilities": [
+      {
+        "id": "grace_howard-special_attack-pulse",
+        "name": "Pulse (Special Attack) [Potential Vision]",
+        "description": "Activating an Ultimate grants 25 stacks of Pulse (max 25 stacks). When gaining Zap, consumes 1 stack of Pulse. After consuming Pulse to obtain 8 stacks of Zap, the next grenade throw includes an additional Pulse Grenade. If it hits an enemy suffering Ether, Electric, Fire, Physical, Ice, or Wind Anomaly, it triggers Abloom: deals an additional instance of DMG equal to 560%/280%/700%/50%/70%/28% of the original Anomaly's DMG. While in the Pulse state, Special Attack: Obstruction Removal - Cycle is unlocked.",
+        "skillType": "core",
+        "statBase": "atk",
+        "hits": [
+          { "name": "Ether Abloom Multiplier", "damageType": "ether" },
+          { "name": "Electric Abloom Multiplier", "damageType": "electric" },
+          { "name": "Fire Abloom Multiplier", "damageType": "fire" },
+          { "name": "Physical Abloom Multiplier", "damageType": "physical" },
+          { "name": "Ice Abloom Multiplier", "damageType": "ice" },
+          { "name": "Wind Abloom Multiplier", "damageType": "wind" }
+        ],
+        "levels": [
+          { "level": 1, "multipliers": [560.0, 280.0, 700.0, 50.0, 70.0, 28.0] }
+        ]
+      }
+    ]
   }
 }

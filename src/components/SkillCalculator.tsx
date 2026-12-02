@@ -26,13 +26,10 @@ import {
   defaultCalculatorState,
   type CalculatorUIState,
 } from "@/context/SessionContext";
-import {
-  calculateSheerDamage,
-  isSheerDamage,
-} from "@/utils/sheerDamageCalculator";
 import MaimCalculator from "@/components/MaimCalculator";
 import { InfoTooltip } from "@/components/InfoTooltip";
 import StunBonusesPanel from "@/components/StunBonusesPanel";
+import { isAbloomHitName } from "@/utils/abloomHits";
 
 interface SkillCalculatorProps {
   agent: Agent;
@@ -68,6 +65,9 @@ interface SkillCalculatorProps {
     def?: number;
     energyRegen?: number;
     anomalyProficiency?: number;
+    anomalyMastery?: number;
+    impact?: number;
+    critRate?: number;
   };
   theme?: string;
   onAnomalyResultChange?: (result: any) => void;
@@ -130,7 +130,12 @@ const SPECIAL_HIT_NAMES = new Set<string>([
 ]);
 
 const isSpecialMarkerHit = (hit: any): boolean =>
-  SPECIAL_HIT_NAMES.has(hit?.name ?? "");
+  SPECIAL_HIT_NAMES.has(hit?.name ?? "") || isAbloomHitName(hit?.name);
+
+const isAbloomOnlySkill = (skill: any): boolean =>
+  Array.isArray(skill?.hits) &&
+  skill.hits.length > 0 &&
+  skill.hits.every((h: any) => isAbloomHitName(h?.name));
 
 export default function SkillCalculator({
   agent,
@@ -654,7 +659,7 @@ export default function SkillCalculator({
     ...(agent.skills?.assistFollowup || []),
     ...(agent.skills?.specialAttacks || []),
     ...(agent.skills?.mindscapeAbilities || []),
-  ];
+  ].filter((skill) => !isAbloomOnlySkill(skill));
 
   if (allAvailableSkills.length === 0) {
     return null;
@@ -1110,6 +1115,70 @@ export default function SkillCalculator({
     }
 
     return Math.round(damage);
+  };
+
+  const getDefenseBreakdown = (
+    damageType: string,
+    penRatio: number,
+    penFlat: number,
+    additionalDefShred: number = 0,
+  ) => {
+    if (!selectedEnemy) {
+      return { effectiveDef: 0, defMultiplier: 1, resMultiplier: 1 };
+    }
+
+    const defShred = Math.min(
+      calculateTotalDefShred(allActiveEffects, true) +
+        wEngineDefShred +
+        skillTypeDefShred +
+        additionalDefShred,
+      1,
+    );
+    const effectiveDef = Math.max(
+      0,
+      selectedEnemy.stats.def * (1 - defShred) * (1 - penRatio) - penFlat,
+    );
+    const alc = ALC_TABLE[agent.level || 60] || 794;
+    const defMultiplier = alc / (alc + effectiveDef);
+
+    const parentAttr =
+      ANOMALY_DEFINITIONS[damageType]?.parentAttribute ??
+      ANOMALY_DEFINITIONS[damageType.toLowerCase()]?.parentAttribute ??
+      damageType;
+
+    let baseResistance = 0;
+    switch (parentAttr.toLowerCase()) {
+      case "fire":
+        baseResistance = selectedEnemy.stats.fireResistance;
+        break;
+      case "ice":
+        baseResistance = selectedEnemy.stats.iceResistance;
+        break;
+      case "electric":
+        baseResistance = selectedEnemy.stats.electricResistance;
+        break;
+      case "physical":
+        baseResistance = selectedEnemy.stats.physicalResistance;
+        break;
+      case "ether":
+        baseResistance = selectedEnemy.stats.etherResistance;
+        break;
+      case "wind":
+        baseResistance = selectedEnemy.stats.windResistance ?? 0;
+        break;
+    }
+
+    const totalResShred = getTotalResShred(
+      damageType,
+      "abloom",
+      "anomaly",
+      true,
+      false,
+      false,
+    );
+    const resMultiplier = 1 - (baseResistance - totalResShred);
+
+    return { effectiveDef, defMultiplier, resMultiplier };
   };
 
   const calculateDamage = (): DamageResult | null => {
@@ -2490,10 +2559,13 @@ export default function SkillCalculator({
                   options: Array<{ value: string; label: string }>;
                 }> = [];
                 const addGroup = (groupLabel: string, skills: any[]) => {
-                  if (skills && skills.length > 0) {
+                  const visible = (skills || []).filter(
+                    (skill) => !isAbloomOnlySkill(skill),
+                  );
+                  if (visible.length > 0) {
                     groups.push({
                       label: groupLabel,
-                      options: skills.map((skill) => ({
+                      options: visible.map((skill) => ({
                         value: skill.id,
                         label: skill.name,
                       })),
@@ -3290,6 +3362,7 @@ export default function SkillCalculator({
               calculateRealDamage={calculateRealDamage}
               teamSlotsInfo={teamSlotsInfo}
               slotStatsMap={slotStatsMap}
+              getDefenseBreakdown={getDefenseBreakdown}
               currentSlotIndex={currentSlotIndex}
               allEffects={allEffects}
               activeEffects={activeEffects}

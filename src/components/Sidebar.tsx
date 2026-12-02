@@ -126,21 +126,6 @@ const Sidebar = () => {
             </Link>
           </li>
 
-          {/*
-        <li className="sidebar-item">
-          <Link
-            to="/zzz-disc-inventory"
-            className="sidebar-link"
-            onClick={() => handleLinkClick("/zzz-disc-inventory")}
-          >
-            <img
-              src="/resources/images/sidebar/disks.png"
-              className="item-icon"
-            />
-            <span className="item-text">Disc Inventory</span>
-          </Link>
-        </li>
-*/}
           <li className="sidebar-item">
             <Link
               to="/guides"

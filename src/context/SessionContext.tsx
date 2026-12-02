@@ -71,6 +71,10 @@ export interface CalculatorUIState {
   maimSelectedSkillId: string | null;
   maimSkillLevel: number;
   maimMindscape1Active: boolean;
+  abloomSelectedAttribute: string;
+  abloomSkillId: string | null;
+  abloomCoreId: string | null;
+  abloomSkillLevel: number;
 }
 
 export const defaultCalculatorState: CalculatorUIState = {
@@ -101,6 +105,10 @@ export const defaultCalculatorState: CalculatorUIState = {
   maimSelectedSkillId: null,
   maimSkillLevel: 11,
   maimMindscape1Active: false,
+  abloomSelectedAttribute: "",
+  abloomSkillId: null,
+  abloomCoreId: null,
+  abloomSkillLevel: 11,
 };
 
 interface HomeSession {
@@ -196,9 +204,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         parsed.slotCalculatorStates = defaultHomeSession.slotCalculatorStates;
       }
       for (let i = 0; i < 3; i++) {
-        if (!parsed.slotCalculatorStates[i]) {
-          parsed.slotCalculatorStates[i] = { ...defaultCalculatorState };
-        }
+        parsed.slotCalculatorStates[i] = {
+          ...defaultCalculatorState,
+          ...(parsed.slotCalculatorStates[i] || {}),
+        };
         if (!parsed.slotCalculatorStates[i].fluxedAttributes) {
           parsed.slotCalculatorStates[i].fluxedAttributes = [null, null, null];
         }

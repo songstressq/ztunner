@@ -64,6 +64,17 @@
 
   "ingameEffects": [
     {
+      "id": "phoenix_reffaella-basic_attack-purifying_flame",
+      "source": "basic_attack",
+      "sourceId": "phoenix_reffaella-basic_attack",
+      "label": "Purifying Flame (Basic Attack)",
+      "description": "With enough Pyre, consume 90 Pyre and hold Basic Attack to activate:\n\nPhoenix throws her weapon, dealing massive Fire DMG to enemies in an area ahead. When the Finishing Move hits an enemy affected by Ice Anomaly, Ether Anomaly, Electric Anomaly, Fire Anomaly, Physical Anomaly, or Wind Anomaly, it triggers 1 instance of Abloom, dealing Anomaly DMG of the corresponding attribute with a fixed multiplier.\n\nWhen this instance of Abloom triggers a critical hit, its CRIT DMG is increased by an additional 40%. Character is invulnerable while using this skill.",
+      "shortDescription": "Phoenix's Abloom CRIT DMG is increased by 40%.",
+      "target": "self",
+      "condition": { "appliesToAbloomOnly": true },
+      "damageBonuses": [{ "type": "anomalyCritDmgBonus", "value": 0.4 }]
+    },
+    {
       "id": "phoenix_reffaella-core-nirvana",
       "source": "core",
       "sourceId": "phoenix_reffaella-core",
@@ -123,7 +134,7 @@
       "infoOnly": true
     },
     {
-      "id": "phoenix_reffaella-mindscape_6-notes_from_confinement",
+      "id": "phoenix_reffaella-mindscape_6_1-notes_from_confinement",
       "source": "mindscape",
       "sourceId": "phoenix_reffaella-mindscape_6",
       "label": "Notes From Confinement (Mindscape Cinema N°6)",
@@ -138,6 +149,19 @@
         "physicalResShred": 0.15,
         "windResShred": 0.15
       }
+    },
+    {
+      "id": "phoenix_reffaella-mindscape_6_2-notes_from_confinement",
+      "source": "mindscape",
+      "sourceId": "phoenix_reffaella-mindscape_6",
+      "label": "Notes From Confinement (Mindscape Cinema N°6)",
+      "description": "Phoenix ignores 15% of the targets' All-Attribute RES. When Phoenix uses EX Special Attack: Dazzling Flare, she gains 1 point of Ascension. Abloom effects triggered.",
+      "shortDescription": "Phoenix's Abloom DMG ignores 40% of the target's DEF.",
+      "target": "self",
+      "flat": {
+        "defShred": 0.4
+      },
+      "condition": { "appliesToAbloomOnly": true }
     }
   ],
 
@@ -193,24 +217,27 @@
         "description": "With enough /bPyre//b, consume 90 /bPyre//b and hold [BASIC] to activate:\n\nPhoenix throws her weapon, dealing massive Fire DMG to enemies in an area ahead.\n\nWhen the Finishing Move hits an enemy affected by Ice Anomaly Ether Anomaly, Electric Anomaly, Fire Anomaly, Physical Anomaly, or Wind Anomaly, it triggers 1 instance of /bAbloom//b, dealing Anomaly DMG of the corresponding attribute with a fixed multiplier.\n\nWhen this instance of /bAbloom//b triggers a critical hit, its CRIT DMG is increased by an additional 40%. Character is invulnerable while using this skill.",
         "skillType": "basic",
         "statBase": "atk",
-        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "hits": [
+          { "name": "DMG Multiplier", "damageType": "fire" },
+          { "name": "Abloom Multiplier", "damageType": "fire" }
+        ],
         "levels": [
-          { "level": 1, "multipliers": ["547.3"] },
-          { "level": 2, "multipliers": ["597.1"] },
-          { "level": 3, "multipliers": ["646.9"] },
-          { "level": 4, "multipliers": ["696.7"] },
-          { "level": 5, "multipliers": ["746.5"] },
-          { "level": 6, "multipliers": ["796.3"] },
-          { "level": 7, "multipliers": ["846.1"] },
-          { "level": 8, "multipliers": ["895.9"] },
-          { "level": 9, "multipliers": ["945.7"] },
-          { "level": 10, "multipliers": ["995.5"] },
-          { "level": 11, "multipliers": ["1045.3"] },
-          { "level": 12, "multipliers": ["1095.1"] },
-          { "level": 13, "multipliers": ["1144.9"] },
-          { "level": 14, "multipliers": ["1194.7"] },
-          { "level": 15, "multipliers": ["1244.5"] },
-          { "level": 16, "multipliers": ["1294.3"] }
+          { "level": 1, "multipliers": ["547.3", "225"] },
+          { "level": 2, "multipliers": ["597.1", "245"] },
+          { "level": 3, "multipliers": ["646.9", "265"] },
+          { "level": 4, "multipliers": ["696.7", "285"] },
+          { "level": 5, "multipliers": ["746.5", "305"] },
+          { "level": 6, "multipliers": ["796.3", "325"] },
+          { "level": 7, "multipliers": ["846.1", "345"] },
+          { "level": 8, "multipliers": ["895.9", "365"] },
+          { "level": 9, "multipliers": ["945.7", "385"] },
+          { "level": 10, "multipliers": ["995.5", "405"] },
+          { "level": 11, "multipliers": ["1045.3", "425"] },
+          { "level": 12, "multipliers": ["1095.1", "445"] },
+          { "level": 13, "multipliers": ["1144.9", "465"] },
+          { "level": 14, "multipliers": ["1194.7", "485"] },
+          { "level": 15, "multipliers": ["1244.5", "505"] },
+          { "level": 16, "multipliers": ["1294.3", "525"] }
         ]
       },
 
@@ -586,28 +613,26 @@
         "skillType": "ultimate",
         "statBase": "atk",
         "hits": [
-          {
-            "name": "DMG Multiplier",
-            "damageType": "fire"
-          }
+          { "name": "DMG Multiplier", "damageType": "fire" },
+          { "name": "Abloom Multiplier", "damageType": "fire" }
         ],
         "levels": [
-          { "level": 1, "multipliers": ["95.5"] },
-          { "level": 2, "multipliers": ["104.2"] },
-          { "level": 3, "multipliers": ["112.9"] },
-          { "level": 4, "multipliers": ["121.6"] },
-          { "level": 5, "multipliers": ["130.3"] },
-          { "level": 6, "multipliers": ["139.0"] },
-          { "level": 7, "multipliers": ["147.7"] },
-          { "level": 8, "multipliers": ["156.4"] },
-          { "level": 9, "multipliers": ["165.1"] },
-          { "level": 10, "multipliers": ["173.8"] },
-          { "level": 11, "multipliers": ["182.5"] },
-          { "level": 12, "multipliers": ["191.2"] },
-          { "level": 13, "multipliers": ["199.9"] },
-          { "level": 14, "multipliers": ["208.6"] },
-          { "level": 15, "multipliers": ["217.3"] },
-          { "level": 16, "multipliers": ["226.0"] }
+          { "level": 1, "multipliers": ["95.5", "300.0"] },
+          { "level": 2, "multipliers": ["104.2", "302.7"] },
+          { "level": 3, "multipliers": ["112.9", "305.4"] },
+          { "level": 4, "multipliers": ["121.6", "308.1"] },
+          { "level": 5, "multipliers": ["130.3", "310.8"] },
+          { "level": 6, "multipliers": ["139.0", "313.5"] },
+          { "level": 7, "multipliers": ["147.7", "316.2"] },
+          { "level": 8, "multipliers": ["156.4", "318.9"] },
+          { "level": 9, "multipliers": ["165.1", "321.6"] },
+          { "level": 10, "multipliers": ["173.8", "324.3"] },
+          { "level": 11, "multipliers": ["182.5", "327.0"] },
+          { "level": 12, "multipliers": ["191.2", "329.7"] },
+          { "level": 13, "multipliers": ["199.9", "332.4"] },
+          { "level": 14, "multipliers": ["208.6", "335.1"] },
+          { "level": 15, "multipliers": ["217.3", "337.8"] },
+          { "level": 16, "multipliers": ["226.0", "340.5"] }
         ]
       }
     ],
@@ -616,7 +641,7 @@
       {
         "id": "phoenix_reffaella-core-searing_corrosion",
         "name": "Sear State - Additional DMG (Core Passive)",
-        "description": "Enemies in the Sear state take Fire DMG equal to 50% of Phoenix's ATK every 8s. This DMG is considered EX Special Attack DMG..",
+        "description": "Enemies in the Sear state take Fire DMG equal to 50% of Phoenix's ATK every 8s. This DMG is considered EX Special Attack DMG.",
         "skillType": "ex",
         "statBase": "atk",
         "hits": [
@@ -626,6 +651,15 @@
           }
         ],
         "levels": [{ "level": 1, "multipliers": [50] }]
+      },
+      {
+        "id": "phoenix_reffaella-mindscape-lifes_end_and_the_heartless_wonderland",
+        "name": "Life's End and the Heartless Wonderland (Mindscape Cinema N°4)",
+        "description": "When the Finishing Move of Soul-Searching Blaze or Basic Attack: Purifying Flame hits an enemy affected by an Attribute Anomaly, it triggers 1 additional instance of Abloom, resolving the corresponding Attribute Anomaly DMG at a fixed 600% multiplier.",
+        "skillType": "mindscape",
+        "statBase": "atk",
+        "hits": [{ "name": "Abloom Multiplier", "damageType": "fire" }],
+        "levels": [{ "level": 1, "multipliers": [600] }]
       }
     ]
   }

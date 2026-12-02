@@ -61,6 +61,38 @@
       }
     },
     {
+      "id": "promeia-core-thief_of_flames_2",
+      "source": "core",
+      "sourceId": "promeia-core",
+      "label": "Thief of Flames (Core Passive)",
+      "description": "If Promeia's initial Anomaly Mastery exceeds 150, each additional point increases her Anomaly Proficiency by 1.5 and increases the whole squad's Abloom DMG by 0.35%. ...",
+      "shortDescription": "All squad members' Abloom DMG is increased based on Promeia's initial Anomaly Mastery.",
+      "target": "team",
+      "conditional": {
+        "type": "initialStatBasedDamageBonus",
+        "basedOn": "anomalyMastery",
+        "threshold": 150,
+        "perUnit": 1,
+        "damageBonusType": "abloomDmgBonus",
+        "skillLevels": [
+          { "level": 1, "perUnitBonus": 0.0035, "maxBonus": 99999 }
+        ]
+      }
+    },
+    {
+      "id": "promeia-core-vessel_of_ice",
+      "source": "core",
+      "sourceId": "promeia-core",
+      "label": "Vessel of Ice (Additional Ability)",
+      "description": "... When Promeia's EX Special Attack hits an enemy, it inflicts Presumption of Guilt. When any squad member triggers Abloom on a target with Presumption of Guilt, it ignores 40% of the target's DEF. Presumption of Guilt lasts 30s, and repeated triggers refresh the duration.",
+      "shortDescription": "All squad members' Abloom DMG ignores 40% of the target's DEF.",
+      "target": "team",
+      "flat": {
+        "defShred": 0.4
+      },
+      "condition": { "appliesToAbloomOnly": true }
+    },
+    {
       "id": "promeia-mindscape_1-innocent_idealism",
       "source": "mindscape",
       "sourceId": "promeia-mindscape_1",
@@ -430,24 +462,27 @@
         "description": "When a [CHAIN] is triggered, select the character to activate:\n\nThrows flying blades and hangs upside down above the enemy, unleashing a flurry of attacks and ending with a finishing move, dealing massive Ice DMG.\n\nWhen the heavy attack hits an enemy afflicted with Ice Anomaly, Ether Anomaly, Electric Anomaly, Fire Anomaly, Physical Anomaly, or Wind Anomaly, it triggers /bAbloom//b once, dealing 100% Attribute Anomaly DMG of the corresponding attribute. After using this skill, it can be immediately followed up with the 5th hit of /bBasic Attack: Sweeping Edge//b. Character is invulnerable while using this skill.",
         "skillType": "chain",
         "statBase": "atk",
-        "hits": [{ "name": "DMG Multiplier", "damageType": "ice" }],
+        "hits": [
+          { "name": "DMG Multiplier", "damageType": "ice" },
+          { "name": "Abloom Multiplier", "damageType": "ice" }
+        ],
         "levels": [
-          { "level": 1, "multipliers": [830.8] },
-          { "level": 2, "multipliers": [906.4] },
-          { "level": 3, "multipliers": [982] },
-          { "level": 4, "multipliers": [1057.6] },
-          { "level": 5, "multipliers": [1133.2] },
-          { "level": 6, "multipliers": [1208.8] },
-          { "level": 7, "multipliers": [1284.4] },
-          { "level": 8, "multipliers": [1360] },
-          { "level": 9, "multipliers": [1435.6] },
-          { "level": 10, "multipliers": [1511.2] },
-          { "level": 11, "multipliers": [1586.8] },
-          { "level": 12, "multipliers": [1662.4] },
-          { "level": 13, "multipliers": [1738] },
-          { "level": 14, "multipliers": [1813.6] },
-          { "level": 15, "multipliers": [1889.2] },
-          { "level": 16, "multipliers": [1964.8] }
+          { "level": 1, "multipliers": [830.8, 100.0] },
+          { "level": 2, "multipliers": [906.4, 100.0] },
+          { "level": 3, "multipliers": [982.0, 100.0] },
+          { "level": 4, "multipliers": [1057.6, 100.0] },
+          { "level": 5, "multipliers": [1133.2, 100.0] },
+          { "level": 6, "multipliers": [1208.8, 100.0] },
+          { "level": 7, "multipliers": [1284.4, 100.0] },
+          { "level": 8, "multipliers": [1360.0, 100.0] },
+          { "level": 9, "multipliers": [1435.6, 100.0] },
+          { "level": 10, "multipliers": [1511.2, 100.0] },
+          { "level": 11, "multipliers": [1586.8, 100.0] },
+          { "level": 12, "multipliers": [1662.4, 100.0] },
+          { "level": 13, "multipliers": [1738.0, 100.0] },
+          { "level": 14, "multipliers": [1813.6, 100.0] },
+          { "level": 15, "multipliers": [1889.2, 100.0] },
+          { "level": 16, "multipliers": [1964.8, 100.0] }
         ]
       }
     ],
@@ -458,27 +493,40 @@
         "description": "When Decibel Rating is at Maximum, press [ULTIMATE] to activate:\n\nLaunches a series of forward attacks, dealing massive Ice DMG. When the heavy attack hits an enemy afflicted with Ice Anomaly, Ether Anomaly, Electric Anomaly, Fire Anomaly, Physical Anomaly, or Wind Anomaly, it triggers /bAbloom//b once, dealing 250% Attribute Anomaly DMG of the corresponding attribute. After using this skill, it can be immediately followed up with the 5th hit of /bBasic Attack: Sweeping Edge//b. Character is invulnerable while using this skill.",
         "skillType": "ultimate",
         "statBase": "atk",
-        "hits": [{ "name": "DMG Multiplier", "damageType": "ice" }],
+        "hits": [
+          { "name": "DMG Multiplier", "damageType": "ice" },
+          { "name": "Abloom Multiplier", "damageType": "fire" }
+        ],
         "levels": [
-          { "level": 1, "multipliers": [1538.4] },
-          { "level": 2, "multipliers": [1678.3] },
-          { "level": 3, "multipliers": [1818.2] },
-          { "level": 4, "multipliers": [1958.1] },
-          { "level": 5, "multipliers": [2098] },
-          { "level": 6, "multipliers": [2237.9] },
-          { "level": 7, "multipliers": [2377.8] },
-          { "level": 8, "multipliers": [2517.7] },
-          { "level": 9, "multipliers": [2657.6] },
-          { "level": 10, "multipliers": [2797.5] },
-          { "level": 11, "multipliers": [2937.4] },
-          { "level": 12, "multipliers": [3077.3] },
-          { "level": 13, "multipliers": [3217.2] },
-          { "level": 14, "multipliers": [3357.1] },
-          { "level": 15, "multipliers": [3497] },
-          { "level": 16, "multipliers": [3636.9] }
+          { "level": 1, "multipliers": [1538.4, 250.0] },
+          { "level": 2, "multipliers": [1678.3, 250.0] },
+          { "level": 3, "multipliers": [1818.2, 250.0] },
+          { "level": 4, "multipliers": [1958.1, 250.0] },
+          { "level": 5, "multipliers": [2098.0, 250.0] },
+          { "level": 6, "multipliers": [2237.9, 250.0] },
+          { "level": 7, "multipliers": [2377.8, 250.0] },
+          { "level": 8, "multipliers": [2517.7, 250.0] },
+          { "level": 9, "multipliers": [2657.6, 250.0] },
+          { "level": 10, "multipliers": [2797.5, 250.0] },
+          { "level": 11, "multipliers": [2937.4, 250.0] },
+          { "level": 12, "multipliers": [3077.3, 250.0] },
+          { "level": 13, "multipliers": [3217.2, 250.0] },
+          { "level": 14, "multipliers": [3357.1, 250.0] },
+          { "level": 15, "multipliers": [3497.0, 250.0] },
+          { "level": 16, "multipliers": [3636.9, 250.0] }
         ]
       }
     ],
-    "mindscapeAbilities": []
+    "mindscapeAbilities": [
+      {
+        "id": "promeia-core-thief_of_flames_abloom",
+        "name": "Thief of Flames (Core Passive)",
+        "description": "... Upon entering the battlefield, Promeia gains 2 points of Trial by Cold. When the finishing move of EX Special Attack: Execution - Merciless Judgment hits an enemy afflicted with Ice Anomaly, Ether Anomaly, Electric Anomaly, Fire Anomaly, Physical Anomaly, or Wind Anomaly, it triggers Abloom once, dealing X% Attribute Anomaly DMG of the corresponding attribute. The skill consumes 1 Trial by Cold upon activation. ...",
+        "skillType": "core",
+        "statBase": "atk",
+        "hits": [{ "name": "Abloom Multiplier", "damageType": "ice" }],
+        "levels": [{ "level": 1, "multipliers": [635] }]
+      }
+    ]
   }
 }
