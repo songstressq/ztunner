@@ -68,7 +68,7 @@
       "sourceId": "ju_fufu-core",
       "label": "Fu-rocious Might (Core Passive) [Potential Vision]",
       "description": "When Ju Fufu's initial ATK exceeds 2,800, every 100 points of ATK above this threshold increases her Impact by 3.4, up to a maximum additional increase of 20. ...",
-      "shortDescription": "All squad members' CRIT DMG is increased based on Ju Fufu's initial ATK.",
+      "shortDescription": "Ju Fufu's Impact is increased based on her initial ATK.",
       "target": "self",
       "conditional": {
         "type": "initialStatBased",
