@@ -1087,6 +1087,26 @@ export function calculateUnifiedStats(
               if (!base._impactBaseRawBonus) base._impactBaseRawBonus = 0;
               base._impactBaseRawBonus += conditionalBonus;
               break;
+            case "impactFlatRaw":
+              impactFlatRaw += conditionalBonus;
+              break;
+            case "impactPercentRaw":
+              impactPercentRaw += conditionalBonus;
+              break;
+            case "anomalyMasteryRaw":
+              if (!base._anomalyMasteryRawBonus)
+                base._anomalyMasteryRawBonus = 0;
+              base._anomalyMasteryRawBonus += conditionalBonus;
+              break;
+            case "energyRegenRaw":
+              if (!base._energyRegenRawBonus) base._energyRegenRawBonus = 0;
+              base._energyRegenRawBonus += conditionalBonus;
+              break;
+            case "energyRegenPercentRaw":
+              if (!base._energyRegenPercentRawBonus)
+                base._energyRegenPercentRawBonus = 0;
+              base._energyRegenPercentRawBonus += conditionalBonus;
+              break;
             case "fireResShred":
             case "iceResShred":
             case "electricResShred":
