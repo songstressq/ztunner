@@ -474,6 +474,7 @@
         "description": "If Vibrato reaches the maximum stacks and the enemy is afflicted with an Ether, Electric, Fire, Physical, Ice, or Wind Anomaly, or if the enemy has Vibrato and recovers from being Stunned, all Vibrato stacks will be cleared. When Vibrato is cleared, if the enemy is suffering an aforementioned Attribute Anomaly, Nangong Yu triggers an instance of Abloom DMG on the target, dealing an additional instance of Attribute Anomaly DMG equal to 720%/360%/900%/63%/90%/36% of the original Attribute Anomaly DMG. Each stack of Vibrato on the enemy increases this Abloom DMG ratio by an additional 25%. During the same Stun period, once Vibrato has been cleared, the enemy cannot gain Vibrato again.",
         "skillType": "core",
         "statBase": "atk",
+        "abloom": { "mode": "ratio" },
         "hits": [
           { "name": "Ether Abloom Multiplier", "damageType": "ether" },
           { "name": "Electric Abloom Multiplier", "damageType": "electric" },
@@ -492,6 +493,7 @@
         "description": "Nangong Yu's attacks deal 50% more Daze. When the enemy is not Stunned, each time any character triggers Abloom DMG, Disorder DMG, or inflicts an Attribute Anomaly on them, the enemy gains 1 stacks of Vibrato: Modified. When hit by the heavy attack of EX Special Attack: The Unbearable Weight of Love or Basic Attack: Adorable Explosive Impact, they gain 1 stacks of Vibrato: Modified. When hit by the heavy attack of Ultimate: Meteor Shower, they gain 2 stacks of Vibrato: Modified. Vibrato: Modified can stack up to 4 times. When the enemy becomes Stunned, all Vibrato: Modified stacks are cleared. When Vibrato: Modified is cleared, if the enemy is under an Ether, Electric, Fire, Physical, Ice, or Wind Anomaly, Nangong Yu triggers an instance of Abloom DMG on the target, dealing an additional instance of Attribute Anomaly DMG equal to 800%/400%/1,000%/70%/100%/40% of the original Attribute Anomaly DMG. Each stack of Vibrato: Modified on the enemy increases this Abloom DMG ratio by an additional 25%. Vibrato: Modified cannot stack with Vibrato.",
         "skillType": "core",
         "statBase": "atk",
+        "abloom": { "mode": "ratio" },
         "hits": [
           { "name": "Ether Abloom Multiplier", "damageType": "ether" },
           { "name": "Electric Abloom Multiplier", "damageType": "electric" },

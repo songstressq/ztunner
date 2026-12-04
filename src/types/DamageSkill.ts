@@ -48,4 +48,13 @@ export interface DamageSkill {
   statBase: "atk" | "hp" | "def" | "anomalyMastery";
   hits: Hit[];
   levels: SkillLevel[];
+  abloom?: {
+    mode?: "multiplier" | "ratio";
+    scalesWith?:
+      | "initialAnomalyMastery"
+      | "anomalyProficiency"
+      | "anomalyMastery";
+    per?: number;
+    stepped?: boolean;
+  };
 }

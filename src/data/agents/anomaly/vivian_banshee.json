@@ -77,6 +77,48 @@
       ]
     },
     {
+      "id": "vivian_banshe-potential_1-ballad_of_stars_and_moonlight",
+      "source": "potential",
+      "sourceId": "vivian_banshe-potential",
+      "label": "Ballad of Stars and Moonlight (Potential Vision N°6)",
+      "description": "Potential Awakening: Ballad of Stars and Moonlight\n\nBasic Attack: Featherbloom's Anomaly Buildup Rate increases by 35%. Each time Basic Attack: Featherbloom is used, damage dealt by the whole squad increases by 7%, and Vivians's Anomaly Mastery increases by 6, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.Vivian's Abloom DMG ratio increases by 65%. The whole squad's Disorder DMG increases by 15%.",
+      "shortDescription": "All squad members' DMG is increased by 7% for 30s, stacking up to 3 times.",
+      "target": "team",
+      "damageBonuses": [{ "type": "global", "value": 0.07 }],
+      "maxStacks": 3
+    },
+    {
+      "id": "vivian_banshe-potential_2-ballad_of_stars_and_moonlight",
+      "source": "potential",
+      "sourceId": "vivian_banshe-potential",
+      "label": "Ballad of Stars and Moonlight (Potential Vision N°6)",
+      "description": "Potential Awakening: Ballad of Stars and Moonlight\n\nBasic Attack: Featherbloom's Anomaly Buildup Rate increases by 35%. Each time Basic Attack: Featherbloom is used, damage dealt by the whole squad increases by 7%, and Vivians's Anomaly Mastery increases by 6, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.Vivian's Abloom DMG ratio increases by 65%. The whole squad's Disorder DMG increases by 15%.",
+      "shortDescription": "Vivian's Anomaly Mastery is increased by 6 for 30s, stacking up to 3 times.",
+      "target": "self",
+      "flat": { "anomalyMasteryRaw": 6 },
+      "maxStacks": 3
+    },
+    {
+      "id": "vivian_banshe-potential_3-ballad_of_stars_and_moonlight",
+      "source": "potential",
+      "sourceId": "vivian_banshe-potential",
+      "label": "Ballad of Stars and Moonlight (Potential Vision N°6)",
+      "description": "Potential Awakening: Ballad of Stars and Moonlight\n\nBasic Attack: Featherbloom's Anomaly Buildup Rate increases by 35%. Each time Basic Attack: Featherbloom is used, damage dealt by the whole squad increases by 7%, and Vivians's Anomaly Mastery increases by 6, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.Vivian's Abloom DMG ratio increases by 65%. The whole squad's Disorder DMG increases by 15%.",
+      "shortDescription": "Vivian's Abloom Multiplier is increased by 65%.",
+      "target": "self",
+      "damageBonuses": [{ "type": "abloomMultiplier", "value": 0.65 }]
+    },
+    {
+      "id": "vivian_banshe-potential_4-ballad_of_stars_and_moonlight",
+      "source": "potential",
+      "sourceId": "vivian_banshe-potential",
+      "label": "Ballad of Stars and Moonlight (Potential Vision N°6)",
+      "description": "Potential Awakening: Ballad of Stars and Moonlight\n\nBasic Attack: Featherbloom's Anomaly Buildup Rate increases by 35%. Each time Basic Attack: Featherbloom is used, damage dealt by the whole squad increases by 7%, and Vivians's Anomaly Mastery increases by 6, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.Vivian's Abloom DMG ratio increases by 65%. The whole squad's Disorder DMG increases by 15%.",
+      "shortDescription": "All squad members' Disorder DMG is increased by 15%.",
+      "target": "team",
+      "flat": { "disorderDmgBonus": 0.15 }
+    },
+    {
       "id": "vivian_banshee-mindscape_1-alking_into_the_orchard_in_spring",
       "source": "mindscape",
       "sourceId": "vivian_banshee-mindscape_1",
@@ -92,7 +134,7 @@
       "sourceId": "vivian_banshee-mindscape_2",
       "label": "Stormy Night, Stormy Night (Mindscape Cinema N°2)",
       "description": "Vivian's Ether Anomaly Buildup Rate increases by 25%. The benefits of Abloom from Anomaly Proficiency are raised to 130% of the original value, and 15% of the target's All-Attribute RES is ignored.",
-      "shortDescription": "Vivian's DMG ignores 15% of the target's All-Attribute RES",
+      "shortDescription": "Vivian's Abloom effect is increased to 130% of its value, and her DMG ignores 15% of the target's All-Attribute RES",
       "target": "self",
       "perStack": {
         "fireResShred": 0.15,
@@ -101,7 +143,8 @@
         "physicalResShred": 0.15,
         "etherResShred": 0.15,
         "windResShred": 0.15
-      }
+      },
+      "damageBonuses": [{ "type": "abloomScaling", "value": 0.3 }]
     },
     {
       "id": "vivian_banshee-mindscape_4-the_wind_between_the_reeds",
@@ -135,7 +178,7 @@
         "hits": [
           { "name": "1st-Hit DMG Multiplier", "damageType": "physical" },
           { "name": "2nd-Hit DMG Multiplier", "damageType": "physical" },
-          { "name": "3rd-Hit DMG Multiplier", "damageType": "ether" },
+          { "name": "3rd-Hit DMG Multiplier", "damageType": "physical" },
           { "name": "4th-Hit DMG Multiplier", "damageType": "ether" }
         ],
         "levels": [
@@ -187,6 +230,32 @@
         "id": "vivian-basic_attack-fluttering_frock_suspension",
         "name": "Fluttering Frock - Suspension (Basic Attack)",
         "description": "Press [BASIC] while in the /bFluttering Frock//b state to activate:\n\nAttack an area ahead, dealing Ether DMG. After activation, this skill consumes all /bFlight Feathers//b, and each one consumed grants 1 /bGuard Feather//b. Character is invulnerable while using this skill.\n\nWhen switching characters during the /bFluttering Frock//b state, Vivian will automatically perform /bBasic Attack: Fluttering Frock - Suspension//b. While in the /bFluttering Frock//b state, press [DODGE] to exit the state.",
+        "skillType": "basic",
+        "statBase": "atk",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
+        "levels": [
+          { "level": 1, "multipliers": [80.2] },
+          { "level": 2, "multipliers": [87.5] },
+          { "level": 3, "multipliers": [94.8] },
+          { "level": 4, "multipliers": [102.1] },
+          { "level": 5, "multipliers": [109.4] },
+          { "level": 6, "multipliers": [116.7] },
+          { "level": 7, "multipliers": [124] },
+          { "level": 8, "multipliers": [131.3] },
+          { "level": 9, "multipliers": [138.6] },
+          { "level": 10, "multipliers": [145.9] },
+          { "level": 11, "multipliers": [153.2] },
+          { "level": 12, "multipliers": [160.5] },
+          { "level": 13, "multipliers": [167.8] },
+          { "level": 14, "multipliers": [175.1] },
+          { "level": 15, "multipliers": [182.4] },
+          { "level": 16, "multipliers": [189.7] }
+        ]
+      },
+      {
+        "id": "vivian-basic_attack-fluttering_frock_suspension_potential_vision",
+        "name": "Fluttering Frock - Suspension (Basic Attack) [Potential Vision]",
+        "description": "Press [BASIC] while in the /bFluttering Frock//b state to activate:\n\nAttack an area ahead, dealing Ether DMG. After activation, this skill consumes all /bFlight Feathers//b to restore /bGuard Feathers//b, until /bGuard Feathers//b reach its maximum, with each one consumed granting 1 /bGuard Feather//b. Character is invulnerable while using this skill.\n\nWhen switching characters during the /Fluttering Frock//b state, Vivian will automatically perform /bBasic Attack: Fluttering Frock - Suspension//b. While in the /bFluttering Frock//b state, press [DODGE] to exit the state.",
         "skillType": "basic",
         "statBase": "atk",
         "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
@@ -403,6 +472,58 @@
           { "level": 15, "multipliers": [1347.2] },
           { "level": 16, "multipliers": [1401.1] }
         ]
+      },
+      {
+        "id": "vivian-ex_special_attack-fluttering_frock_plunge",
+        "name": "Fluttering Frock - Plunge (EX Special Attack) [Potential Vision]",
+        "description": "Shortly after using /bEX Special Attack: Violet//b or /bEX Special Attack: Noblewoman - Twirl//b, with enough energy, press [EX] to activate:\n\nLaunch an area attack forward, dealing Ether DMG. Upon activating this skill, recover 1 /bFlight Feather//b.\n\nAfter using this skill, consume /bFlight Feathers//b to replenish /bGuard Feathers//b until /bGuard Feathers//b reaches its maximum.\n\nEach /bFlight Feather//b consumed grants 1 /bGuard Feather//b. Character is invulnerable while using this skill.",
+        "skillType": "ex",
+        "statBase": "atk",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
+        "levels": [
+          { "level": 1, "multipliers": [528.4] },
+          { "level": 2, "multipliers": [576.5] },
+          { "level": 3, "multipliers": [624.6] },
+          { "level": 4, "multipliers": [672.7] },
+          { "level": 5, "multipliers": [720.8] },
+          { "level": 6, "multipliers": [768.9] },
+          { "level": 7, "multipliers": [817.0] },
+          { "level": 8, "multipliers": [865.1] },
+          { "level": 9, "multipliers": [913.2] },
+          { "level": 10, "multipliers": [961.3] },
+          { "level": 11, "multipliers": [1009.4] },
+          { "level": 12, "multipliers": [1057.5] },
+          { "level": 13, "multipliers": [1105.6] },
+          { "level": 14, "multipliers": [1153.7] },
+          { "level": 15, "multipliers": [1201.8] },
+          { "level": 16, "multipliers": [1249.9] }
+        ]
+      },
+      {
+        "id": "vivian-ex_special_attack-noblewoman_twirl",
+        "name": "Noblewoman - Twirl (EX Special Attack) [Potential Vision]",
+        "description": "Shortly after using /bEX Special Attack: Fluttering Frock - Plunge//b, with enough energy, press [EX] to activate:\n\nLaunch a rush attack forward, dealing Ether DMG. Gain 1 /bFlight Feather//b upon activating this skill. Character is invulnerable while using this skill.\n\nIf a /bPerfect Dodge//b is triggered during the rush, gain 1 additional /bFlight Feather//b. Enter the /bFluttering Frock//b state after using this skill.",
+        "skillType": "ex",
+        "statBase": "atk",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
+        "levels": [
+          { "level": 1, "multipliers": [220.0] },
+          { "level": 2, "multipliers": [240.0] },
+          { "level": 3, "multipliers": [260.0] },
+          { "level": 4, "multipliers": [280.0] },
+          { "level": 5, "multipliers": [300.0] },
+          { "level": 6, "multipliers": [320.0] },
+          { "level": 7, "multipliers": [340.0] },
+          { "level": 8, "multipliers": [360.0] },
+          { "level": 9, "multipliers": [380.0] },
+          { "level": 10, "multipliers": [400.0] },
+          { "level": 11, "multipliers": [420.0] },
+          { "level": 12, "multipliers": [440.0] },
+          { "level": 13, "multipliers": [460.0] },
+          { "level": 14, "multipliers": [480.0] },
+          { "level": 15, "multipliers": [500.0] },
+          { "level": 16, "multipliers": [520.0] }
+        ]
       }
     ],
     "chainAttacks": [
@@ -470,6 +591,30 @@
         "statBase": "atk",
         "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
         "levels": [{ "level": 1, "multipliers": [55] }]
+      },
+      {
+        "id": "vivian-core-dirge_of_destiny",
+        "name": "Dirge of Destiny (Core Passive)",
+        "description": "When Basic Attack: Featherbloom hits a target that is suffering from an Ether, Electric, Fire, Physical, Ice, or Wind Anomaly, it will trigger Abloom, dealing additional Attribute Anomaly DMG. The additional DMG is 6.15%/3.2%/8%/0.75%/1.08%/0.32% per 10 points of Anomaly Proficiency of the original Anomaly DMG.",
+        "skillType": "core",
+        "statBase": "atk",
+        "abloom": {
+          "mode": "ratio",
+          "scalesWith": "anomalyProficiency",
+          "per": 10,
+          "stepped": true
+        },
+        "hits": [
+          { "name": "Ether Abloom Multiplier", "damageType": "ether" },
+          { "name": "Electric Abloom Multiplier", "damageType": "electric" },
+          { "name": "Fire Abloom Multiplier", "damageType": "fire" },
+          { "name": "Physical Abloom Multiplier", "damageType": "physical" },
+          { "name": "Ice Abloom Multiplier", "damageType": "ice" },
+          { "name": "Wind Abloom Multiplier", "damageType": "wind" }
+        ],
+        "levels": [
+          { "level": 1, "multipliers": [6.15, 3.2, 8, 0.75, 1.08, 0.32] }
+        ]
       }
     ]
   }

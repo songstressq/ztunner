@@ -269,8 +269,8 @@ const Home = () => {
                     multipliers/mechanics that interact with it.
                   </p>
                   <div className="home_content-progress_bar">
-                    {renderProgressBar(85)}
-                    <span>85% </span>
+                    {renderProgressBar(95)}
+                    <span>95% </span>
                   </div>{" "}
                 </div>{" "}
               </div>

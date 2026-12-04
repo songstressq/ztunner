@@ -6,65 +6,77 @@
       "rooms": [
         {
           "id": "room_1",
-          "label": "Room 1: Infernal Revenant",
+          "label": "Room 1: Newborn Chain",
           "effects": [
             {
               "id": "game_mode_da_room1_effect_a",
-              "label": "Infernal Revenant - Anomaly DMG",
-              "description": "After Infernal Revenant enters the Infernal state, the Attribute Anomaly DMG it takes is reduced by 30%. Every flintstone shattered gives 20 Energy to the whole team. Every time Chain Parry is triggered, the Boss gains 1 stacks of Overheat; triggering Defensive Assist or Perfect Dodge 2 times in total applies 1 stack of Overheat on the Boss, and each stack of Overheat increases CRIT DMG of the whole squad by 25%, stacking up to 3 times and lasting 20s. Triggering Defensive Assit or retriggering Overheat resets the duration. ...",
-              "shortDescription": "All squad members' Anomaly DMG is decreased by 30%.",
+              "label": "Newborn Chain - Stun DMG Sharp DMG",
+              "description": "Using a Defensive Assist to break the Boss's enhanced part of stunning its split clones grants 1 stack of Fractured Core. Each stack increases the Boss's Stun DMG Multiplier by 10% and grants the whole squad 15% bonus Sharp DMG. 2 stacks max. The Boss takes 40% less Anomaly DMG. ...",
+              "shortDescription": "The target's Stun DMG Multiplier is increased by 10%, stacking up to 2 times.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "anomalyDmgBonus": -0.3 }
+              "stunDmgMultiplier": 0.1,
+              "maxStacks": 2
             },
             {
               "id": "game_mode_da_room1_effect_b",
-              "label": "Infernal Revenant - CRIT DMG",
-              "description": "After Infernal Revenant enters the Infernal state, the Attribute Anomaly DMG it takes is reduced by 30%. Every flintstone shattered gives 20 Energy to the whole team. Every time Chain Parry is triggered, the Boss gains 1 stacks of Overheat; triggering Defensive Assist or Perfect Dodge 2 times in total applies 1 stack of Overheat on the Boss, and each stack of Overheat increases CRIT DMG of the whole squad by 25%, stacking up to 3 times and lasting 20s. Triggering Defensive Assit or retriggering Overheat resets the duration. ...",
-              "shortDescription": "All squad members' CRIT DMG is increased by 25% for 20s, stacking up to 3 times.",
+              "label": "Newborn Chain - Sharp DMG",
+              "description": "Using a Defensive Assist to break the Boss's enhanced part of stunning its split clones grants 1 stack of Fractured Core. Each stack increases the Boss's Stun DMG Multiplier by 10% and grants the whole squad 15% bonus Sharp DMG. 2 stacks max. The Boss takes 40% less Anomaly DMG. ...",
+              "shortDescription": "All squad members' Sharp DMG is increased by 15%, stacking up to 2 times.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "critDmg": 0.25 },
-              "maxStacks": 3
+              "perStack": { "sharpDmgBonus": 0.15 },
+              "maxStacks": 2
+            },
+            {
+              "id": "game_mode_da_room1_effect_c",
+              "label": "Newborn Chain - Anomaly DMG",
+              "description": "Using a Defensive Assist to break the Boss's enhanced part of stunning its split clones grants 1 stack of Fractured Core. Each stack increases the Boss's Stun DMG Multiplier by 10% and grants the whole squad 15% bonus Sharp DMG. 2 stacks max. The Boss takes 40% less Anomaly DMG. ...",
+              "shortDescription": "All squad members' Anomaly DMG is decreased by 40%.",
+              "source": "gameMode",
+              "target": "team",
+              "perStack": { "anomalyDmgBonus": -0.4 }
             }
           ]
         },
         {
           "id": "room_2",
-          "label": "Room 2: Kusarikku",
+          "label": "Room 2: Phaeton of the Scorched Horizon",
           "effects": [
             {
               "id": "game_mode_da_room2_effect_a",
-              "label": "Kusarikku - Anomaly DMG",
-              "description": "... Attribute Anomaly DMG taken by Kusarikku is reduced by 40%. ...",
-              "shortDescription": "All squad members' Anomaly DMG is decreased by 40%.",
+              "label": "Phaeton of the Scorched Horizon - CRIT DMG",
+              "description": "After Scorched Horizon activates Gale Scorcher, they gain 5 stacks of Into Flames. Each stack of Into Flames increases DMG dealt by 10% and reduces CRIT DMG taken by 25%. ...",
+              "shortDescription": "All squad members' CRIT DMG is decreased by 25%, stacking up to 5 times.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "anomalyDmgBonus": -0.4 }
+              "perStack": { "critDmg": -0.25 },
+              "maxStacks": 5
             },
             {
               "id": "game_mode_da_room2_effect_b",
-              "label": "Kusarikku - Anomaly DMG",
-              "description": "... When an Agent successfully uses a Defensive Assist agains Kusarikku's Rift Assault, applies 1 stack of Exposed to Kusarikku. When Kusarikku becomes Stunned, applies 2 stacks of Exposed. Each stack of Exposed increases Laceration DMG Kusarikku receives by 20%. Exposed can stack up to 4 times and lasts 30s. Repeated triggers reset the duration. ...",
-              "shortDescription": "All squad members' Laceration DMG is increased by 20% for 30s, stacking up to 4 times.",
+              "label": "Phaeton of the Scorched Horizon - Abloom DMG",
+              "description": "... With Into Flames stacks, every time Scorched Horizon is inflicted with an Anomaly, one stack of Into Flames is lost, and subsequent Abloom DMG taken increases by 10% for 15s (max 3 stacks). Repeated triggers reset the duration. ...",
+              "shortDescription": "All squad members' Abloom DMG is increased by 10%, stacking up to 3 times.",
               "source": "gameMode",
               "target": "team",
-              "flat": { "lacerationDmg": 0.2 }
+              "damageBonuses": [{ "type": "abloomDmgBonus", "value": 0.1 }],
+              "maxStacks": 3
             }
           ]
         },
         {
           "id": "room_3",
-          "label": "Room 3: Phaeton of the Scorched Horizon",
+          "label": "Room 3: Etheric Other - Truvia",
           "effects": [
             {
               "id": "game_mode_da_room3_effect_a",
-              "label": "Phaeton of the Scorched Horizon - CRIT DMG",
-              "description": "... After Scorched Horizon activates Gale Scorcher, they gain 5 stacks of Into Flames. Each stack of Into Flames increases DMG dealt by 10% and reduces CRIT DMG taken by 25%. ...",
-              "shortDescription": "All squad members' CRIT DMG is decreased by 25%, stacking up to 5 times.",
+              "label": "Etheric Other - Truvia - Anomaly DMG",
+              "description": "... While in the Wax Wing state, the Boss takes 30% increased Attribute Anomaly DMG and accumulates an additional 5% Daze when entering an Attribute Anomaly state, but no longer gains Afterglow marks. ...",
+              "shortDescription": "All squad members' Anomaly DMG is increased by 30%.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "critDmg": -0.25 }
+              "perStack": { "anomalyDmgBonus": 0.3 }
             }
           ]
         }
@@ -76,34 +88,29 @@
           "effects": [
             {
               "id": "game_mode_da_buff1_effect_a",
-              "label": "Deadly Assault: Sweeping Frost",
-              "description": "Agents' Wind DMG increases by 30%. When attacks hit enemies, ignore 30% of their Wind RES. ...",
-              "shortDescription": "All squad members' Wind DMG is increased by 30%, and their DMG ignores 30% of the target's Wind RES.",
+              "label": "Deadly Assault: Temper",
+              "description": "Armorer specialty Agents' DEF increases by 7.5%, and their Fire Sharp DMG increases by 35%. ...",
+              "shortDescription": "Armorer Agents' DEF is increased by 7.5%, and their Fire Sharp DMG is increased by 35%.",
               "source": "gameMode",
               "target": "team",
+              "perStack": { "defPercentRaw": 0.075 },
               "damageBonuses": [
                 {
-                  "type": "element",
-                  "element": "wind",
-                  "value": 0.3
+                  "type": "elementSharpDmg",
+                  "element": "fire",
+                  "value": 0.15
                 }
               ],
-              "perStack": { "windResShred": 0.3 }
+              "condition": { "requiresSpecialty": "Armorer" }
             },
             {
               "id": "game_mode_da_buff1_effect_b",
-              "label": "Deadly Assault: Sweeping Frost",
-              "description": "... Attack specialty Agents's CRIT DMG icnreases by 40% and Basic Attack DMG increases by 50%.",
-              "shortDescription": "Attack Agents' CRIT DMG is increased by 40%, and their DMG from Basic Attacks is increased by 50%.",
+              "label": "Deadly Assault: Temper",
+              "description": "... When an Agent triggers a critical hit, Laceration DMG increases by 10% for 5s. Repeated triggers reset the duration.",
+              "shortDescription": "All squad members' Laceration DMG is increased by 10% for 5s.",
               "source": "gameMode",
               "target": "team",
-              "damageBonuses": [
-                { "type": "skillType", "skillType": "basic", "value": 0.5 }
-              ],
-              "perStack": { "critDmg": 0.4 },
-              "condition": {
-                "requiresReceiverSpecialty": ["Attack"]
-              }
+              "flat": { "lacerationDmg": 0.1 }
             }
           ]
         },
@@ -113,32 +120,35 @@
           "effects": [
             {
               "id": "game_mode_da_buff2_effect_a",
-              "label": "Deadly Assault: Surging Thunder",
-              "description": "Agents' DEF increases by 10%, and their Sharp DMG increases by 15%. ...",
-              "shortDescription": "All squad members' DEF is increased by 10%, and their Sharp DMG is increased by 15%. ...",
+              "label": "Deadly Assault: Encircle",
+              "description": "Anomaly specialty Agents' ATK increases by 15%, and their Ice as well as Ether DMG increases by 30%. ...",
+              "shortDescription": "Anomaly Agents' ATK is increased by 15%, and their Ice DMG and Ether DMG is increased by 30%.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "defPercentRaw": 0.1, "sharpDmgBonus": 0.15 }
-            },
-            {
-              "id": "game_mode_da_buff2_effect_b",
-              "label": "Deadly Assault: Surging Thunder",
-              "description": "... After an Agent uses an EX Special Attack, Special Attack, or Ultimate, Electric DMG and Wind DMG increases by 20% for 15s; repeated triggers reset the duration.",
-              "shortDescription": "... All squad members' Electric DMG and Wind DMG is increased by 20% for 15s.",
-              "source": "gameMode",
-              "target": "team",
+              "perStack": { "atkPercentRaw": 0.15 },
               "damageBonuses": [
                 {
                   "type": "element",
-                  "element": "electric",
-                  "value": 0.2
+                  "element": "ice",
+                  "value": 0.3
                 },
                 {
                   "type": "element",
-                  "element": "wind",
-                  "value": 0.2
+                  "element": "ether",
+                  "value": 0.3
                 }
-              ]
+              ],
+              "condition": { "requiresSpecialty": "Anomaly" }
+            },
+            {
+              "id": "game_mode_da_buff2_effect_b",
+              "label": "Deadly Assault: Encircle",
+              "description": "... Anomaly specialty Agents' Disorder DMG increases by 35%, and their Abloom DMG increases by 20%.",
+              "shortDescription": "... All squad members' Disorder DMG is increased by 35%, and their Abloom DMG is increased by 20%.",
+              "source": "gameMode",
+              "target": "team",
+              "flat": { "disorderDmgBonus": 0.35 },
+              "damageBonuses": [{ "type": "abloomDmgBonus", "value": 0.2 }]
             }
           ]
         },
@@ -148,19 +158,24 @@
           "effects": [
             {
               "id": "game_mode_da_buff3_effect_a",
-              "label": "Deadly Assault: Spirit Zenith",
-              "description": "Anomaly specialty Agents' ATK increases by 10%, and Fire and Wind Anomaly Buildup Rate increases by 10%.",
-              "shortDescription": "Anomaly Agents' ATK is increased by 10%.",
+              "label": "Deadly Assault: Blazing Oblivion",
+              "description": "Agent Fire DMG increases by 20%, and Fire Anomaly Buildup Rate increases by 10%. ...",
+              "shortDescription": "All squad members' Fire DMG is increased by 20%.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "atkPercentRaw": 0.1 },
-              "condition": { "requiresSpecialty": "Anomaly" }
+              "damageBonuses": [
+                {
+                  "type": "element",
+                  "element": "fire",
+                  "value": 0.2
+                }
+              ]
             },
             {
               "id": "game_mode_da_buff3_effect_b",
-              "label": "Deadly Assault: Spirit Zenith",
-              "description": "... When an Agent deals Attribute Anomaly DMG and triggers a critical hit, the whole squad gains 20 Energy, and Attribute Anomaly DMG increases by 20% for 20s. This effect can trigger once every 20s.",
-              "shortDescription": "All squad members' Anomaly DMG is increased by 20% for 20s.",
+              "label": "Deadly Assault: Blazing Oblivion",
+              "description": "... When an Agent deals Attribute Anomaly DMG and triggers a critical hit, the whole squad's Attribute Anomaly DMG increases by 20% for 15s. Repeated triggers reset the duration. ",
+              "shortDescription": "All squad members' Anomaly DMG is increased by 20% for 15s.",
               "source": "gameMode",
               "target": "team",
               "perStack": { "anomalyDmgBonus": 0.2 }

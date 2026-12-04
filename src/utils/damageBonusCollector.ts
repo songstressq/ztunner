@@ -22,7 +22,8 @@ export interface BonusSource {
     | "abloomDmgBonus"
     | "abloomMultiplier"
     | "abloomCritDmg"
-    | "abloomDefShred";
+    | "abloomDefShred"
+    | "abloomScaling";
   value: number;
   element?: string;
   skillType?: string;
@@ -64,6 +65,7 @@ export interface CollectedBonuses {
   abloomMultiplier: number;
   abloomCritDmgTotal: number;
   abloomDefShred: number;
+  abloomScaling: number;
   sharpDmgBonus: number;
   elementSharpDmgBonus: Record<string, number>;
   skillTypeElementalSharp: Record<string, Record<string, number>>;
@@ -205,6 +207,9 @@ function collectAbloomBonuses(
     } else if (bonus.type === "abloomMultiplier") {
       bonuses.abloomMultiplier += totalValue;
       type = "abloomMultiplier";
+    } else if (bonus.type === "abloomScaling") {
+      bonuses.abloomScaling += totalValue;
+      type = "abloomScaling";
     } else if (bonus.type === "anomalyCritDmgBonus" && abloomOnly) {
       bonuses.abloomCritDmgTotal += totalValue;
       type = "abloomCritDmg";
@@ -286,6 +291,7 @@ export function collectDamageBonuses(
     abloomMultiplier: 0,
     abloomCritDmgTotal: 0,
     abloomDefShred: 0,
+    abloomScaling: 0,
     sharpDmgBonus: 0,
     elementSharpDmgBonus: {},
     skillTypeElementalSharp: {},

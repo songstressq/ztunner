@@ -83,7 +83,8 @@ export interface DamageBonus {
     | "skillTypeElementalSharp"
     | "anomalyCritDmgBonus"
     | "abloomDmgBonus"
-    | "abloomMultiplier";
+    | "abloomMultiplier"
+    | "abloomScaling";
   value: number;
   element?:
     | "fire"

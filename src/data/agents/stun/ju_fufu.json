@@ -63,6 +63,24 @@
       }
     },
     {
+      "id": "ju_fufu-core-fu_rocious_might_potential_vision",
+      "source": "core",
+      "sourceId": "ju_fufu-core",
+      "label": "Fu-rocious Might (Core Passive) [Potential Vision]",
+      "description": "When Ju Fufu's initial ATK exceeds 2,800, every 100 points of ATK above this threshold increases her Impact by 3.4, up to a maximum additional increase of 20. ...",
+      "shortDescription": "All squad members' CRIT DMG is increased based on Ju Fufu's initial ATK.",
+      "target": "self",
+      "conditional": {
+        "type": "initialStatBased",
+        "basedOn": "atk",
+        "threshold": 2800,
+        "perUnit": 100,
+        "perUnitBonus": 5,
+        "skillLevels": [{ "level": 1, "maxBonus": 20, "perUnitBonus": 3.4 }],
+        "affectedStats": ["impactFlatRaw"]
+      }
+    },
+    {
       "id": "ju_fufu-core_2-fu_rocious_might",
       "source": "core",
       "sourceId": "ju_fufu-core",
@@ -84,6 +102,29 @@
       "shortDescription": "Ju Fufu's Impact is increased by 50.",
       "target": "self",
       "flat": { "impactFlatRaw": 50 }
+    },
+    {
+      "id": "ju_fufu-core-aura_of_authority",
+      "source": "core",
+      "sourceId": "ju_fufu-core",
+      "label": "Aura of Authority (Additional Ability) [Potential Vision]",
+      "description": "... When a character in the Tiger's Roar state hits an enemy with an attack, the enemy's Stun DMG Multiplier is increased by 20%. This effect is removed when the Stun ends.",
+      "shortDescription": "The target's Stun DMG Multiplier is increased by 20% while Stunned.",
+      "target": "team",
+      "stunDmgMultiplier": 0.2
+    },
+    {
+      "id": "ju_fufu-potential_1-righteous_soul",
+      "source": "potential",
+      "sourceId": "ju_fufu-potential",
+      "label": "Righteous Soul (Potential Vision N°6)",
+      "description": "Potential Awakening: Righteous Soul\n\nWhile in the Tiger's Roar state, the character's Chain Attack and Ultimate final DMG is increased by 10% and 25%, respectively. Daze dealt by Basic Attack: Hu Wei is increased by 50%, and Daze dealt by Dash Attack: Tiger Seven Forms - Mountain King's Game - Hu Wei is increased by 50%.",
+      "shortDescription": "All squad members' Chain Attack DMG is increased by 10%, and Ultimate DMG is increased by 25%.",
+      "target": "team",
+      "damageBonuses": [
+        { "type": "skillType", "skillType": "chain", "value": 0.1 },
+        { "type": "skillType", "skillType": "ultimate", "value": 0.25 }
+      ]
     },
     {
       "id": "ju_fufu-mindscape_1-super_scary_little_tiger",

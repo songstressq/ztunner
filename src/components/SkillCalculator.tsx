@@ -3363,6 +3363,7 @@ export default function SkillCalculator({
               teamSlotsInfo={teamSlotsInfo}
               slotStatsMap={slotStatsMap}
               getDefenseBreakdown={getDefenseBreakdown}
+              initialStats={initialStats}
               currentSlotIndex={currentSlotIndex}
               allEffects={allEffects}
               activeEffects={activeEffects}

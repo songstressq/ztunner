@@ -42,6 +42,7 @@ interface Props {
     agent?: Agent;
   }>;
   currentSlotIndex: number;
+  initialStats?: { anomalyMastery?: number; anomalyProficiency?: number };
   damageBonuses?: CollectedBonuses;
   anomalyBonuses: AnomalyBonuses;
   teamEffects?: Record<string, any>;
@@ -90,6 +91,7 @@ export default function AbloomCalculator({
   getDefenseBreakdown,
   teamSlotsInfo = [],
   currentSlotIndex,
+  initialStats,
   damageBonuses,
   anomalyBonuses,
   teamEffects,
@@ -269,18 +271,65 @@ export default function AbloomCalculator({
   if (!selectedEnemy) return null;
 
   const selectedElement = ownerData?.element;
-  const baseMultiplier = selectedSkill
+  const hitValue = selectedSkill
     ? getAbloomMultiplier(selectedSkill, effectiveLevel, selectedElement)
     : getAbloomMultiplier(
         selectedCore,
         selectedCore?.levels[0]?.level ?? 1,
         selectedElement,
       );
+
+  const abloomCfg = (activeSource as any)?.abloom as
+    | {
+        mode?: "multiplier" | "ratio";
+        scalesWith?:
+          | "initialAnomalyMastery"
+          | "anomalyProficiency"
+          | "anomalyMastery";
+        per?: number;
+        stepped?: boolean;
+      }
+    | undefined;
+  const isRatio = abloomCfg?.mode === "ratio";
+  const scalesWith = abloomCfg?.scalesWith;
+  const scalePer = abloomCfg?.per ?? 10;
+
+  const scaleStat =
+    !isRatio || !scalesWith
+      ? 0
+      : scalesWith === "initialAnomalyMastery"
+        ? (initialStats?.anomalyMastery ?? 0)
+        : scalesWith === "anomalyProficiency"
+          ? unifiedStats.anomalyProficiency
+          : unifiedStats.anomalyMastery;
+  const scaleUnits =
+    isRatio && scalesWith
+      ? abloomCfg?.stepped
+        ? Math.floor(scaleStat / scalePer)
+        : scaleStat / scalePer
+      : 1;
+  const scaleLabel =
+    scalesWith === "initialAnomalyMastery"
+      ? "iAM"
+      : scalesWith === "anomalyProficiency"
+        ? "AP"
+        : "AM";
+
   const multiplierFlat =
-    baseMultiplier > 0 ? (damageBonuses?.abloomMultiplier ?? 0) : 0;
-  const totalMultiplier = baseMultiplier + multiplierFlat;
-  const noAbloomForElement =
-    !!ownerData && !!activeSource && baseMultiplier === 0;
+    hitValue > 0 ? (damageBonuses?.abloomMultiplier ?? 0) : 0;
+
+  const scalingBonus =
+    isRatio && scalesWith ? (damageBonuses?.abloomScaling ?? 0) : 0;
+  const ratioBase = isRatio ? hitValue * scaleUnits * (1 + scalingBonus) : 0;
+  const anomalyBaseMult = ownerData?.def.baseMultiplier ?? 0;
+
+  const baseMultiplier = isRatio ? ratioBase : hitValue;
+  const totalMultiplier = isRatio
+    ? hitValue > 0
+      ? (ratioBase + multiplierFlat) * anomalyBaseMult
+      : 0
+    : hitValue + multiplierFlat;
+  const noAbloomForElement = !!ownerData && !!activeSource && hitValue === 0;
 
   const abloomDmgBonus = damageBonuses?.abloomDmgBonus ?? 0;
   const abloomDefShred = damageBonuses?.abloomDefShred ?? 0;
@@ -351,8 +400,9 @@ export default function AbloomCalculator({
       : "Select anomaly...";
   })();
 
-  const multiplierDetail =
-    multiplierFlat > 0
+  const multiplierDetail = isRatio
+    ? `${((ratioBase + multiplierFlat) * 100).toFixed(1)}% × ${(anomalyBaseMult * 100).toFixed(1)}%`
+    : multiplierFlat > 0
       ? `${(baseMultiplier * 100).toFixed(1)}% + ${(multiplierFlat * 100).toFixed(1)}%`
       : `${(baseMultiplier * 100).toFixed(1)}%`;
 
@@ -493,17 +543,37 @@ export default function AbloomCalculator({
           </div>
         )}
 
-        {/* Multiplier */}
+        {/* Multiplier / Ratio */}
         <div className="skill_selector-description">
           <p className="luminize-description-text">
-            Multiplier: {(baseMultiplier * 100).toFixed(1)}%{" "}
-            {selectedSkill ? `(Lv. ${effectiveLevel})` : "(fixed)"}
-            {multiplierFlat > 0 && (
-              <span style={{ color: theme }}>
-                {" "}
-                + {(multiplierFlat * 100).toFixed(1)}% →{" "}
-                {(totalMultiplier * 100).toFixed(1)}%
-              </span>
+            {isRatio ? (
+              <>
+                Ratio: {(hitValue * 100).toFixed(1)}%
+                {scalesWith &&
+                  ` × ${scaleUnits.toFixed(abloomCfg?.stepped ? 1 : 2)} (${scaleLabel}/${scalePer})${scalingBonus > 0 ? ` × ${(1 + scalingBonus).toFixed(1)}` : ""}`}{" "}
+                = {(ratioBase * 100).toFixed(1)}%
+                {multiplierFlat > 0 && (
+                  <span style={{ color: theme }}>
+                    {" "}
+                    + {(multiplierFlat * 100).toFixed(1)}% →{" "}
+                    {((ratioBase + multiplierFlat) * 100).toFixed(1)}%
+                  </span>
+                )}
+                {ownerData &&
+                  ` × ${(anomalyBaseMult * 100).toFixed(1)}% → ${(totalMultiplier * 100).toFixed(1)}%`}
+              </>
+            ) : (
+              <>
+                Multiplier: {(baseMultiplier * 100).toFixed(1)}%{" "}
+                {selectedSkill ? `(Lv. ${effectiveLevel})` : "(Fixed)"}
+                {multiplierFlat > 0 && (
+                  <span style={{ color: theme }}>
+                    {" "}
+                    + {(multiplierFlat * 100).toFixed(1)}% →{" "}
+                    {(totalMultiplier * 100).toFixed(1)}%
+                  </span>
+                )}
+              </>
             )}
           </p>
           {noAbloomForElement && (

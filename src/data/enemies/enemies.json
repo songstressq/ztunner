@@ -462,6 +462,27 @@
       },
       "notes": null
     },
+    {
+      "id": "newborn_chain",
+      "name": "Newborn Chain",
+      "level": 60,
+      "type": "boss",
+      "enemyType": "Ether Mutants",
+      "description": "In combat, the Newborn Chain fights in synergy with its split clones, so use Defensive Assist to execute them fast. At certain opportunities, the Newborn Chain summons two Creator's Ritual Swords and starts to build up energy. When that happens, Defensive Assist against attacks from clones will knock them back and shatter every Creator's Ritual Sword in their paths. Destroy all the Creator's Ritual Swords to stop its powerful attacks.",
+      "stats": {
+        "def": 953,
+        "defBase": 953,
+        "stunDmgMultiplier": 0.25,
+        "fireResistance": -0.2,
+        "iceResistance": 0.4,
+        "electricResistance": 0.0,
+        "physicalResistance": 0.0,
+        "etherResistance": 0.0,
+        "windResistance": 0.0,
+        "critResistance": 0.0
+      },
+      "notes": null
+    },
 
     {
       "id": "sanguine_sweeper",

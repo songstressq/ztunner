@@ -21,9 +21,18 @@ export const siteNotifications: SiteNotification[] = [
   },
   {
     id: "notification_abloom_dmg",
-    title: "ADDED: Abloom DMG Calculator",
+    title: "ADDED: Abloom DMG",
     message:
       "The Damage Calculator now supports Abloom DMG. More details about this, Sunbringer and Robin on #announcements on the Discord server.",
+    type: "info",
+    duration: 20000,
+    delay: 3000,
+  },
+  {
+    id: "notification_vivian_fufu_potential",
+    title: "UPDATED: Vivian & Ju Fufu",
+    message:
+      "Both Vivian's and Ju Fufu's kits have been updated with their respective Potential Visions.",
     type: "info",
     duration: 20000,
     delay: 3000,

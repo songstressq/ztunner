@@ -79,6 +79,7 @@ interface Props {
     }
   >;
   damageBonuses?: CollectedBonuses;
+  initialStats?: { anomalyMastery?: number; anomalyProficiency?: number };
   getDefenseBreakdown?: (
     damageType: string,
     penRatio: number,
@@ -108,6 +109,7 @@ export default function AnomalyCalculator({
   activeEffects,
   teamEffects,
   damageBonuses,
+  initialStats,
   getDefenseBreakdown,
   onResultChange,
   slotAnomalyResults,
@@ -2221,7 +2223,7 @@ export default function AnomalyCalculator({
         refringeCoefficient={unifiedStats._refringeCoefficient || 0}
       />
 
-      {/* ⭐ Abloom DMG + Abloom DMG Bonuses Panel (se ocultan si el agente no tiene Abloom) */}
+      {/* ⭐ Abloom DMG + Abloom DMG Bonuses Panel */}
       {getDefenseBreakdown && (
         <AbloomCalculator
           agent={agent}
@@ -2229,6 +2231,7 @@ export default function AnomalyCalculator({
           selectedEnemy={selectedEnemy}
           stunMultiplier={stunMultiplier}
           getDefenseBreakdown={getDefenseBreakdown}
+          initialStats={initialStats}
           teamSlotsInfo={teamSlotsInfo}
           currentSlotIndex={currentSlotIndex}
           damageBonuses={damageBonuses}

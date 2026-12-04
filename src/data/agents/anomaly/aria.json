@@ -50,7 +50,17 @@
   ],
   "ingameEffects": [
     {
-      "id": "aria-core-innate_stage_presence",
+      "id": "aria-ultimate-100_energy",
+      "source": "ultimate",
+      "sourceId": "aria-ultimate",
+      "label": "100% Energy (Ultimate)",
+      "description": "... Upon entering Moment of Delusion, Aria gains 3 stacks of All-Out Cheering and activates Ether Veil: Delusion Reprise. While Ether Veil: Delusion Reprise is active, all squad members gain an additional 50 ATK for 30s. Re-activating Ether Veil: Delusion Reprise will first cancel any existing instance of Ether Veil: Delusion Reprise. ...",
+      "shortDescription": "All squad members' ATK is increased by 50 while Ether Veil: Delusion Reprise is active.",
+      "target": "team",
+      "flat": { "atkFlatRaw": 50 }
+    },
+    {
+      "id": "aria-core-innate_stage_presence_1",
       "source": "core",
       "sourceId": "aria-core",
       "label": "Innate Stage Presence (Core Passive)",
@@ -58,6 +68,16 @@
       "shortDescription": "Aria's Anomaly Proficiency is increased by 90.",
       "target": "self",
       "flat": { "anomalyProficiency": 90 }
+    },
+    {
+      "id": "aria-core-innate_stage_presence_2",
+      "source": "core",
+      "sourceId": "aria-core",
+      "label": "Innate Stage Presence (Core Passive)",
+      "description": "Aria's Anomaly Proficiency increases by 90. If Aria's 3rd hit of Basic Attack: Perfect Pitch lands a heavy attack on an enemy suffering an Ether, Electric, Fire, Physical, or Ice Anomaly, it will trigger Abloom, which resolves an additional instance of Attribute Anomaly DMG. The additional DMG is calculated as 27.5%/14.3%/35.5%/2.5%/3.6% per 10 points of initial Anomaly Mastery of the original Anomaly DMG. If the target is Stunned, the DMG ratio is further increased by 50%.",
+      "shortDescription": "Aria's Abloom Multiplier is increased by 50%.",
+      "target": "self",
+      "damageBonuses": [{ "type": "abloomMultiplier", "value": 0.5 }]
     },
     {
       "id": "aria-mindscape_1-energetic_sound_waves",
@@ -513,6 +533,31 @@
         ]
       }
     ],
-    "mindscapeAbilities": []
+    "mindscapeAbilities": [
+      {
+        "id": "aria-core-innate_stage_presence",
+        "name": "Innate Stage Presence (Core Passive)",
+        "description": "Aria's Anomaly Proficiency increases by 45. If Aria's 3rd hit of Basic Attack: Perfect Pitch lands a heavy attack on an enemy suffering an Ether, Electric, Fire, Physical, Ice, or Wind Anomaly, it will trigger Abloom, which resolves an additional instance of Attribute Anomaly DMG equal to 27.5%/14.3%/35.7%/2.5%/3.6%/1.4% per 10 points of initial Anomaly Mastery of the original Anomaly DMG. If the target is Stunned, the DMG ratio is further increased by 50%..",
+        "skillType": "core",
+        "statBase": "atk",
+        "abloom": {
+          "mode": "ratio",
+          "scalesWith": "initialAnomalyMastery",
+          "per": 10,
+          "stunnedRatioBonus": 0.5
+        },
+        "hits": [
+          { "name": "Ether Abloom Multiplier", "damageType": "ether" },
+          { "name": "Electric Abloom Multiplier", "damageType": "electric" },
+          { "name": "Fire Abloom Multiplier", "damageType": "fire" },
+          { "name": "Physical Abloom Multiplier", "damageType": "physical" },
+          { "name": "Ice Abloom Multiplier", "damageType": "ice" },
+          { "name": "Wind Abloom Multiplier", "damageType": "wind" }
+        ],
+        "levels": [
+          { "level": 1, "multipliers": [27.5, 14.3, 35.7, 2.5, 3.6, 1.4] }
+        ]
+      }
+    ]
   }
 }
