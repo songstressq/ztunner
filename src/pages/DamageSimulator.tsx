@@ -634,11 +634,17 @@ const DamageSimulator = () => {
     if (!hasAnyAgent) {
       return "#afafaf";
     }
-    const armorerSlot = teamSlotsInfo.find(
-      (slot) => slot.agent && slot.specialty?.toLowerCase() === "armorer",
+    const armorerSlots = teamSlotsInfo.filter(
+      (slot) =>
+        slot.agent && slot.specialty?.toLowerCase() === "armorer" && slot.stats,
     );
-    if (armorerSlot?.agent?.themeColor) {
-      return armorerSlot.agent.themeColor;
+    if (armorerSlots.length > 0) {
+      const bestArmorer = armorerSlots.reduce((best, current) =>
+        (current.stats?.def || 0) > (best.stats?.def || 0) ? current : best,
+      );
+      if (bestArmorer.agent?.themeColor) {
+        return bestArmorer.agent.themeColor;
+      }
     }
     const prioritySpecialties = ["anomaly", "attack", "rupture"];
     const prioritySlots = teamSlotsInfo.filter(

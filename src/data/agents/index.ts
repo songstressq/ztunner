@@ -61,6 +61,8 @@ import yixuan from "./rupture/yixuan.json"; //ok
 import zhao from "./defense/zhao.json"; //ok
 import zhu_yuan from "./attack/zhu_yuan.json"; //ok
 
+import sunbringer from "./armorer/sunbringer.json";
+
 //import test_a from "./test_a.json";
 //import test_b from "./test_b.json";
 //import test_c from "./test_c.json";
@@ -129,6 +131,8 @@ export const agents: Agent[] = [
   yixuan as Agent, //✅
   zhao as Agent, //✅
   zhu_yuan as Agent, //✅
+
+  sunbringer as Agent,
 
   //test_a as Agent,
   //test_b as Agent,

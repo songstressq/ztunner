@@ -1,0 +1,796 @@
+{
+  "id": "sunbringer",
+  "name": "Sunbringer",
+  "specialty": "Armorer",
+  "faction": "Roscaelifer",
+  "attribute": "Fire",
+  "rarity": "S",
+
+  "fullName": "",
+  "displayName": "Sunbringer",
+  "attributeIcon": "Fire",
+
+  "themeColor": "#d3257b",
+
+  "baseStats": {
+    "hp": 5651,
+    "atk": 626,
+    "def": 441
+  },
+
+  "combatBase": {
+    "impact": 93,
+    "critRate": 0.05,
+    "critDmg": 0.5,
+    "anomalyProficiency": 79,
+    "anomalyMastery": 80,
+    "penRatio": 0,
+    "pen": 0,
+    "energyRegen": 0,
+    "lacerationDmg": 1.5,
+
+    "attributeDmgBonus": {
+      "fire": 0,
+      "ice": 0,
+      "electric": 0,
+      "physical": 0,
+      "ether": 0,
+      "wind": 0
+    }
+  },
+
+  "recommendedStats": {
+    "className": "stat-recommended",
+    "stats": ["CRIT Rate", "DEF", "PEN Ratio", "CRIT DMG"]
+  },
+
+  "coreEnhancement": [
+    { "level": 0, "stats": { "critRate": 0 } },
+    { "level": 1, "stats": { "critRate": 0.048 } },
+    { "level": 2, "stats": { "critRate": 0.048 } },
+    { "level": 3, "stats": { "critRate": 0.048 } },
+    { "level": 4, "stats": { "critRate": 0.048 } },
+    { "level": 5, "stats": { "critRate": 0.048 } },
+    { "level": 6, "stats": { "critRate": 0.048 } }
+  ],
+
+  "ingameEffects": [],
+
+  "skills": {
+    "basicAttacks": [
+      {
+        "id": "sunbringer-basic_attack-thornbreak",
+        "name": "Thornbreak (Basic Attack)",
+        "description": "Press Basic Attack to activate: Lindverne launches up to 4 attacks forward, dealing Genesis Flare DMG. During the 4th attack, repeatedly press to continue slashing the enemy. When the finishing heavy attack of the 4th attack hits an enemy with Gash, if Wishfire has not reached its maximum and Sunbringer remains the active Agent, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable for a brief period upon performing the 4th attack. During the 3rd and 4th attacks, Anti-Interrupt Level is increased, and DMG taken is reduced by 40%.",
+        "skillType": "basic",
+        "statBase": "def",
+        "hits": [
+          { "name": "1st-Hit DMG Multiplier", "damageType": "fire" },
+          { "name": "2nd-Hit DMG Multiplier", "damageType": "fire" },
+          { "name": "3rd-Hit DMG Multiplier", "damageType": "fire" },
+          { "name": "4th-Hit DMG Multiplier", "damageType": "fire" },
+          { "name": "Maim Multiplier", "damageType": "fire" }
+        ],
+        "levels": [
+          { "level": 1, "multipliers": [80.5, 95.0, 170.2, 310.6, 80.5] },
+          { "level": 2, "multipliers": [87.9, 103.7, 185.7, 338.9, 87.9] },
+          { "level": 3, "multipliers": [95.3, 112.4, 201.2, 367.2, 95.3] },
+          { "level": 4, "multipliers": [102.7, 121.1, 216.7, 395.5, 102.7] },
+          { "level": 5, "multipliers": [110.1, 129.8, 232.2, 423.8, 110.1] },
+          { "level": 6, "multipliers": [117.5, 138.5, 247.7, 452.1, 117.5] },
+          { "level": 7, "multipliers": [124.9, 147.2, 263.2, 480.4, 124.9] },
+          { "level": 8, "multipliers": [132.3, 155.9, 278.7, 508.7, 132.3] },
+          { "level": 9, "multipliers": [139.7, 164.6, 294.2, 537.0, 139.7] },
+          { "level": 10, "multipliers": [147.1, 173.3, 309.7, 565.3, 147.1] },
+          { "level": 11, "multipliers": [154.5, 182.0, 325.2, 593.6, 154.5] },
+          { "level": 12, "multipliers": [161.9, 190.7, 340.7, 621.9, 161.9] },
+          { "level": 13, "multipliers": [169.3, 199.4, 356.2, 650.2, 169.3] },
+          { "level": 14, "multipliers": [176.7, 208.1, 371.7, 678.5, 176.7] },
+          { "level": 15, "multipliers": [184.1, 216.8, 387.2, 706.8, 184.1] },
+          { "level": 16, "multipliers": [191.5, 225.5, 402.7, 735.1, 191.5] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-basic_attack-flagbearer",
+        "name": "Flagbearer (Basic Attack)",
+        "description": "Press Basic Attack to activate: Eldreda launches up to 4 attacks forward, dealing Genesis Flare DMG. When the finishing heavy attack of the 4th attack hits an enemy with Gash, if Wishfire has not reached its maximum and Sunbringer remains the active Agent, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable for a brief period upon performing the 4th attack. During the 3rd and 4th attacks, Anti-Interrupt Level is increased and DMG taken is reduced by 40%.",
+        "skillType": "basic",
+        "statBase": "def",
+        "hits": [
+          { "name": "1st-Hit DMG Multiplier", "damageType": "fire" },
+          { "name": "2nd-Hit DMG Multiplier", "damageType": "fire" },
+          { "name": "3rd-Hit DMG Multiplier", "damageType": "fire" },
+          { "name": "4th-Hit DMG Multiplier", "damageType": "fire" },
+          { "name": "Maim Multiplier", "damageType": "fire" }
+        ],
+        "levels": [
+          { "level": 1, "multipliers": [53.5, 97.0, 124.7, 162.3, 80.5] },
+          { "level": 2, "multipliers": [58.4, 105.9, 136.1, 177.1, 87.9] },
+          { "level": 3, "multipliers": [63.3, 114.8, 147.5, 191.9, 95.3] },
+          { "level": 4, "multipliers": [68.2, 123.7, 158.9, 206.7, 102.7] },
+          { "level": 5, "multipliers": [73.1, 132.6, 170.3, 221.5, 110.1] },
+          { "level": 6, "multipliers": [78.0, 141.5, 181.7, 236.3, 117.5] },
+          { "level": 7, "multipliers": [82.9, 150.4, 193.1, 251.1, 124.9] },
+          { "level": 8, "multipliers": [87.8, 159.3, 204.5, 265.9, 132.3] },
+          { "level": 9, "multipliers": [92.7, 168.2, 215.9, 280.7, 139.7] },
+          { "level": 10, "multipliers": [97.6, 177.1, 227.3, 295.5, 147.1] },
+          { "level": 11, "multipliers": [102.5, 186.0, 238.7, 310.3, 154.5] },
+          { "level": 12, "multipliers": [107.4, 194.9, 250.1, 325.1, 161.9] },
+          { "level": 13, "multipliers": [112.3, 203.8, 261.5, 339.9, 169.3] },
+          { "level": 14, "multipliers": [117.2, 212.7, 272.9, 354.7, 176.7] },
+          { "level": 15, "multipliers": [122.1, 221.6, 284.3, 369.5, 184.1] },
+          { "level": 16, "multipliers": [127.0, 230.5, 295.7, 384.3, 191.5] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-basic_attack-flagbearer_gathering_blades",
+        "name": "Flagbearer - Gathering Blades (Basic Attack)",
+        "description": "With enough Wishfire and no Chain Teeth, Flag Order, or Wishcore, hold Basic Attack to activate: Switch to Eldreda and launch an attack, dealing Genesis Flare DMG. Character is invulnerable while using this skill. After using this skill, gain Chain Teeth and Flag Order.",
+        "skillType": "basic",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [980.6] },
+          { "level": 2, "multipliers": [1069.8] },
+          { "level": 3, "multipliers": [1159.0] },
+          { "level": 4, "multipliers": [1248.2] },
+          { "level": 5, "multipliers": [1337.4] },
+          { "level": 6, "multipliers": [1426.6] },
+          { "level": 7, "multipliers": [1515.8] },
+          { "level": 8, "multipliers": [1605.0] },
+          { "level": 9, "multipliers": [1694.2] },
+          { "level": 10, "multipliers": [1783.4] },
+          { "level": 11, "multipliers": [1872.6] },
+          { "level": 12, "multipliers": [1961.8] },
+          { "level": 13, "multipliers": [2051.0] },
+          { "level": 14, "multipliers": [2140.2] },
+          { "level": 15, "multipliers": [2229.4] },
+          { "level": 16, "multipliers": [2318.6] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-basic_attack-hurled_light",
+        "name": "Hurled Light (Basic Attack)",
+        "description": "Press Basic Attack to activate: Dracaene hurls her shield forward to attack, dealing Genesis Flare DMG. After using this skill, for a brief window, if hit by an enemy attack, she will automatically block and throw her shield.",
+        "skillType": "basic",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [82.5] },
+          { "level": 2, "multipliers": [90.0] },
+          { "level": 3, "multipliers": [97.5] },
+          { "level": 4, "multipliers": [105.0] },
+          { "level": 5, "multipliers": [112.5] },
+          { "level": 6, "multipliers": [120.0] },
+          { "level": 7, "multipliers": [127.5] },
+          { "level": 8, "multipliers": [135.0] },
+          { "level": 9, "multipliers": [142.5] },
+          { "level": 10, "multipliers": [150.0] },
+          { "level": 11, "multipliers": [157.5] },
+          { "level": 12, "multipliers": [165.0] },
+          { "level": 13, "multipliers": [172.5] },
+          { "level": 14, "multipliers": [180.0] },
+          { "level": 15, "multipliers": [187.5] },
+          { "level": 16, "multipliers": [195.0] }
+        ]
+      }
+    ],
+
+    "dashAttacks": [
+      {
+        "id": "sunbringer-dash_attack-void_cleave",
+        "name": "Void Cleave (Dash Attack)",
+        "description": "Press Basic Attack during a dodge to activate:\nLindverne slashes enemies in front, dealing Genesis Flare DMG.",
+        "skillType": "dash",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [34.5] },
+          { "level": 2, "multipliers": [37.7] },
+          { "level": 3, "multipliers": [40.9] },
+          { "level": 4, "multipliers": [44.1] },
+          { "level": 5, "multipliers": [47.3] },
+          { "level": 6, "multipliers": [50.5] },
+          { "level": 7, "multipliers": [53.7] },
+          { "level": 8, "multipliers": [56.9] },
+          { "level": 9, "multipliers": [60.1] },
+          { "level": 10, "multipliers": [63.3] },
+          { "level": 11, "multipliers": [66.5] },
+          { "level": 12, "multipliers": [69.7] },
+          { "level": 13, "multipliers": [72.9] },
+          { "level": 14, "multipliers": [76.1] },
+          { "level": 15, "multipliers": [79.3] },
+          { "level": 16, "multipliers": [82.5] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-dash_attack-reality_reversal",
+        "name": "Reality Reversal (Dash Attack)",
+        "description": "Press Basic Attack during a dodge to activate: Eldreda performs a forward thrust, dealing Genesis Flare DMG.",
+        "skillType": "dash",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [36.5] },
+          { "level": 2, "multipliers": [39.9] },
+          { "level": 3, "multipliers": [43.3] },
+          { "level": 4, "multipliers": [46.7] },
+          { "level": 5, "multipliers": [50.1] },
+          { "level": 6, "multipliers": [53.5] },
+          { "level": 7, "multipliers": [56.9] },
+          { "level": 8, "multipliers": [60.3] },
+          { "level": 9, "multipliers": [63.7] },
+          { "level": 10, "multipliers": [67.1] },
+          { "level": 11, "multipliers": [70.5] },
+          { "level": 12, "multipliers": [73.9] },
+          { "level": 13, "multipliers": [77.3] },
+          { "level": 14, "multipliers": [80.7] },
+          { "level": 15, "multipliers": [84.1] },
+          { "level": 16, "multipliers": [87.5] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-dash_attack-expedition_shadowrealm_assault",
+        "name": "Expedition - Shadowrealm Assault (Dash Attack)",
+        "description": "While in the Night Glide state, press Basic Attack to activate: Eldreda performs a swift sweeping attack, dealing Genesis Flare DMG.",
+        "skillType": "dash",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [130.3] },
+          { "level": 2, "multipliers": [142.2] },
+          { "level": 3, "multipliers": [154.1] },
+          { "level": 4, "multipliers": [166.0] },
+          { "level": 5, "multipliers": [177.9] },
+          { "level": 6, "multipliers": [189.8] },
+          { "level": 7, "multipliers": [201.7] },
+          { "level": 8, "multipliers": [213.6] },
+          { "level": 9, "multipliers": [225.5] },
+          { "level": 10, "multipliers": [237.4] },
+          { "level": 11, "multipliers": [249.3] },
+          { "level": 12, "multipliers": [261.2] },
+          { "level": 13, "multipliers": [273.1] },
+          { "level": 14, "multipliers": [285.0] },
+          { "level": 15, "multipliers": [296.9] },
+          { "level": 16, "multipliers": [308.8] }
+        ]
+      }
+    ],
+
+    "dodgeCounters": [
+      {
+        "id": "sunbringer-dodge_counter-rising_embers",
+        "name": "Rising Embers (Dodge Counter)",
+        "description": "When triggering a Perfect Dodge, press Basic Attack to activate: Lindverne launches a series of attacks forward, dealing Genesis Flare DMG. After using this skill, press Basic Attack to quickly chain directly into the 3rd attack of Basic Attack: Thornbreak. Character is invulnerable while using this skill.",
+        "skillType": "counter",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [371.7] },
+          { "level": 2, "multipliers": [405.5] },
+          { "level": 3, "multipliers": [439.3] },
+          { "level": 4, "multipliers": [473.1] },
+          { "level": 5, "multipliers": [506.9] },
+          { "level": 6, "multipliers": [540.7] },
+          { "level": 7, "multipliers": [574.5] },
+          { "level": 8, "multipliers": [608.3] },
+          { "level": 9, "multipliers": [642.1] },
+          { "level": 10, "multipliers": [675.9] },
+          { "level": 11, "multipliers": [709.7] },
+          { "level": 12, "multipliers": [743.5] },
+          { "level": 13, "multipliers": [777.3] },
+          { "level": 14, "multipliers": [811.1] },
+          { "level": 15, "multipliers": [844.9] },
+          { "level": 16, "multipliers": [878.7] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-dodge_counter-frostflame_edge",
+        "name": "Frostflame Edge (Dodge Counter)",
+        "description": "When triggering a Perfect Dodge, press Basic Attack to activate: Eldreda launches a series of attacks forward, dealing Genesis Flare DMG. After using this skill, press Basic Attack to chain directly into the 4th attack of Basic Attack: Flagbearer. Character is invulnerable while using this skill.",
+        "skillType": "counter",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [339.3] },
+          { "level": 2, "multipliers": [370.2] },
+          { "level": 3, "multipliers": [401.1] },
+          { "level": 4, "multipliers": [432.0] },
+          { "level": 5, "multipliers": [462.9] },
+          { "level": 6, "multipliers": [493.8] },
+          { "level": 7, "multipliers": [524.7] },
+          { "level": 8, "multipliers": [555.6] },
+          { "level": 9, "multipliers": [586.5] },
+          { "level": 10, "multipliers": [617.4] },
+          { "level": 11, "multipliers": [648.3] },
+          { "level": 12, "multipliers": [679.2] },
+          { "level": 13, "multipliers": [710.1] },
+          { "level": 14, "multipliers": [741.0] },
+          { "level": 15, "multipliers": [771.9] },
+          { "level": 16, "multipliers": [802.8] }
+        ]
+      }
+    ],
+
+    "quickAssists": [
+      {
+        "id": "sunbringer-quick_assist-fearless_aid",
+        "name": "Fearless Aid (Quick Assist)",
+        "description": "When the active character is launched, press Assist Attack to activate: Lindverne launches a series of attacks forward, dealing Genesis Flare DMG. After using this skill, press Basic Attack to quickly chain directly into the 3rd attack of Basic Attack: Thornbreak. Character is invulnerable while using this skill.",
+        "skillType": "quickAssist",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [98.8] },
+          { "level": 2, "multipliers": [107.8] },
+          { "level": 3, "multipliers": [116.8] },
+          { "level": 4, "multipliers": [125.8] },
+          { "level": 5, "multipliers": [134.8] },
+          { "level": 6, "multipliers": [143.8] },
+          { "level": 7, "multipliers": [152.8] },
+          { "level": 8, "multipliers": [161.8] },
+          { "level": 9, "multipliers": [170.8] },
+          { "level": 10, "multipliers": [179.8] },
+          { "level": 11, "multipliers": [188.8] },
+          { "level": 12, "multipliers": [197.8] },
+          { "level": 13, "multipliers": [206.8] },
+          { "level": 14, "multipliers": [215.8] },
+          { "level": 15, "multipliers": [224.8] },
+          { "level": 16, "multipliers": [233.8] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-quick_assist-blades_path",
+        "name": "Blade's Path (Quick Assist)",
+        "description": "When the active character is launched, press Assist Attack to activate: Eldreda launches a series of attacks forward, dealing Genesis Flare DMG. After using this skill, press Basic Attack to chain directly into the 4th attack of Basic Attack: Flagbearer. Character is invulnerable while using this skill.",
+        "skillType": "quickAssist",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [86.3] },
+          { "level": 2, "multipliers": [94.2] },
+          { "level": 3, "multipliers": [102.1] },
+          { "level": 4, "multipliers": [110.0] },
+          { "level": 5, "multipliers": [117.9] },
+          { "level": 6, "multipliers": [125.8] },
+          { "level": 7, "multipliers": [133.7] },
+          { "level": 8, "multipliers": [141.6] },
+          { "level": 9, "multipliers": [149.5] },
+          { "level": 10, "multipliers": [157.4] },
+          { "level": 11, "multipliers": [165.3] },
+          { "level": 12, "multipliers": [173.2] },
+          { "level": 13, "multipliers": [181.1] },
+          { "level": 14, "multipliers": [189.0] },
+          { "level": 15, "multipliers": [196.9] },
+          { "level": 16, "multipliers": [204.8] }
+        ]
+      }
+    ],
+
+    "perfectAssists": null,
+
+    "assistFollowup": [
+      {
+        "id": "sunbringer-assist_followup-unfaltering_zeal",
+        "name": "Unfaltering Zeal (Assist Follow-Up)",
+        "description": "Press Basic Attack after Dracaene uses a Defensive Assist to activate: Lindverne performs a swift slash forward, then detonates an explosion, dealing Genesis Flare DMG. After using this skill, press Basic Attack to quickly chain directly into the 4th attack of Basic Attack: Thornbreak. During the skill, repeatedly press to continue slashing enemies. Character is invulnerable while using this skill.",
+        "skillType": "followup",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [527.6] },
+          { "level": 2, "multipliers": [575.6] },
+          { "level": 3, "multipliers": [623.6] },
+          { "level": 4, "multipliers": [671.6] },
+          { "level": 5, "multipliers": [719.6] },
+          { "level": 6, "multipliers": [767.6] },
+          { "level": 7, "multipliers": [815.6] },
+          { "level": 8, "multipliers": [863.6] },
+          { "level": 9, "multipliers": [911.6] },
+          { "level": 10, "multipliers": [959.6] },
+          { "level": 11, "multipliers": [1007.6] },
+          { "level": 12, "multipliers": [1055.6] },
+          { "level": 13, "multipliers": [1103.6] },
+          { "level": 14, "multipliers": [1151.6] },
+          { "level": 15, "multipliers": [1199.6] },
+          { "level": 16, "multipliers": [1247.6] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-assist_followup-unwavering_devotion",
+        "name": "Unwavering Devotion (Assist Follow-Up)",
+        "description": "Press Basic Attack after Dracaene uses a Defensive Assist to activate: Eldreda performs a swift slash forward, then detonates an explosion, dealing Genesis Flare DMG. After using this skill, press Basic Attack to chain directly into the 4th attack of Basic Attack: Flagbearer. Character is invulnerable while using this skill.",
+        "skillType": "followup",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [482.0] },
+          { "level": 2, "multipliers": [525.9] },
+          { "level": 3, "multipliers": [569.8] },
+          { "level": 4, "multipliers": [613.7] },
+          { "level": 5, "multipliers": [657.6] },
+          { "level": 6, "multipliers": [701.5] },
+          { "level": 7, "multipliers": [745.4] },
+          { "level": 8, "multipliers": [789.3] },
+          { "level": 9, "multipliers": [833.2] },
+          { "level": 10, "multipliers": [877.1] },
+          { "level": 11, "multipliers": [921.0] },
+          { "level": 12, "multipliers": [964.9] },
+          { "level": 13, "multipliers": [1008.8] },
+          { "level": 14, "multipliers": [1052.7] },
+          { "level": 15, "multipliers": [1096.6] },
+          { "level": 16, "multipliers": [1140.5] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-assist_followup-lighthouse_in_the_sky",
+        "name": "Lighthouse in the Sky (Assist Follow-Up)",
+        "description": "After performing a Counter Assist, press Basic Attack to activate: Dracaene deals massive Genesis Flare DMG, directly applying 1 stack of Gash to enemies hit. After using this skill, automatically follow up with Eldreda's or Lindverne's Assist Follow-Up. When a heavy attack from this automatic Assist Follow-Up hits an enemy with Gash, if Sunbringer is the active Agent and does not have max Wishfire, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable while using this skill.",
+        "skillType": "followup",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [169.0] },
+          { "level": 2, "multipliers": [184.4] },
+          { "level": 3, "multipliers": [199.8] },
+          { "level": 4, "multipliers": [215.2] },
+          { "level": 5, "multipliers": [230.6] },
+          { "level": 6, "multipliers": [246.0] },
+          { "level": 7, "multipliers": [261.4] },
+          { "level": 8, "multipliers": [276.8] },
+          { "level": 9, "multipliers": [292.2] },
+          { "level": 10, "multipliers": [307.6] },
+          { "level": 11, "multipliers": [323.0] },
+          { "level": 12, "multipliers": [338.4] },
+          { "level": 13, "multipliers": [353.8] },
+          { "level": 14, "multipliers": [369.2] },
+          { "level": 15, "multipliers": [384.6] },
+          { "level": 16, "multipliers": [400.0] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-assist_followup-bastion_of_hope",
+        "name": "Bastion of Hope (Counter Assist)",
+        "description": "When Sunbringer or the on-field character is about to be hit by certain enemies' Control Skills, press Assist Attack to activate: Engages the enemy in a power struggle. Win the struggle to neutralize the enemy's Control Skill and deal Genesis Flare DMG. When pressing Assist Attack to switch to the next character, Dracaene's priority for triggering a Counter Assist is further increased. Character is invulnerable while using this skill.",
+        "skillType": "followup",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [842.1] },
+          { "level": 2, "multipliers": [918.7] },
+          { "level": 3, "multipliers": [995.3] },
+          { "level": 4, "multipliers": [1071.9] },
+          { "level": 5, "multipliers": [1148.5] },
+          { "level": 6, "multipliers": [1225.1] },
+          { "level": 7, "multipliers": [1301.7] },
+          { "level": 8, "multipliers": [1378.3] },
+          { "level": 9, "multipliers": [1454.9] },
+          { "level": 10, "multipliers": [1531.5] },
+          { "level": 11, "multipliers": [1608.1] },
+          { "level": 12, "multipliers": [1684.7] },
+          { "level": 13, "multipliers": [1761.3] },
+          { "level": 14, "multipliers": [1837.9] },
+          { "level": 15, "multipliers": [1914.5] },
+          { "level": 16, "multipliers": [1991.1] }
+        ]
+      }
+    ],
+
+    "specialAttacks": [
+      {
+        "id": "sunbringer-special_attack-nightburn",
+        "name": "Nightburn (Special Attack)",
+        "description": "Press Special Attack to activate: Switch to Lindverne and launch an attack, dealing Genesis Flare DMG.",
+        "skillType": "special",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [54.7] },
+          { "level": 2, "multipliers": [59.7] },
+          { "level": 3, "multipliers": [64.7] },
+          { "level": 4, "multipliers": [69.7] },
+          { "level": 5, "multipliers": [74.7] },
+          { "level": 6, "multipliers": [79.7] },
+          { "level": 7, "multipliers": [84.7] },
+          { "level": 8, "multipliers": [89.7] },
+          { "level": 9, "multipliers": [94.7] },
+          { "level": 10, "multipliers": [99.7] },
+          { "level": 11, "multipliers": [104.7] },
+          { "level": 12, "multipliers": [109.7] },
+          { "level": 13, "multipliers": [114.7] },
+          { "level": 14, "multipliers": [119.7] },
+          { "level": 15, "multipliers": [124.7] },
+          { "level": 16, "multipliers": [129.7] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-special_attack-kindled_light",
+        "name": "Kindled Light (Special Attack)",
+        "description": "Press Special Attack to activate: Switch to Eldreda and launch an attack, dealing Genesis Flare DMG.",
+        "skillType": "special",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [55.6] },
+          { "level": 2, "multipliers": [60.7] },
+          { "level": 3, "multipliers": [65.8] },
+          { "level": 4, "multipliers": [70.9] },
+          { "level": 5, "multipliers": [76.0] },
+          { "level": 6, "multipliers": [81.1] },
+          { "level": 7, "multipliers": [86.2] },
+          { "level": 8, "multipliers": [91.3] },
+          { "level": 9, "multipliers": [96.4] },
+          { "level": 10, "multipliers": [101.5] },
+          { "level": 11, "multipliers": [106.6] },
+          { "level": 12, "multipliers": [111.7] },
+          { "level": 13, "multipliers": [116.8] },
+          { "level": 14, "multipliers": [121.9] },
+          { "level": 15, "multipliers": [127.0] },
+          { "level": 16, "multipliers": [132.1] }
+        ]
+      }
+    ],
+
+    "exSkills": [
+      {
+        "id": "sunbringer-ex_special_attack-nightburn_dawnrise",
+        "name": "Nightburn - Dawnrise (EX Special Attack)",
+        "description": "With enough Sharpness, press EX Special Attack Armorer to activate: Switch to Lindverne and launch a coordinated attack with Eldreda, dealing Genesis Flare DMG. When the heavy attack hits an enemy with Gash while Sunbringer is the active Agent and Wishfire has not reached its maximum, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable while using this skill.",
+        "skillType": "ex",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [701.9] },
+          { "level": 2, "multipliers": [765.8] },
+          { "level": 3, "multipliers": [829.7] },
+          { "level": 4, "multipliers": [893.6] },
+          { "level": 5, "multipliers": [957.5] },
+          { "level": 6, "multipliers": [1021.4] },
+          { "level": 7, "multipliers": [1085.3] },
+          { "level": 8, "multipliers": [1149.2] },
+          { "level": 9, "multipliers": [1213.1] },
+          { "level": 10, "multipliers": [1277.0] },
+          { "level": 11, "multipliers": [1340.9] },
+          { "level": 12, "multipliers": [1404.8] },
+          { "level": 13, "multipliers": [1468.7] },
+          { "level": 14, "multipliers": [1532.6] },
+          { "level": 15, "multipliers": [1596.5] },
+          { "level": 16, "multipliers": [1660.4] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-ex_special_attack-nightburn_dawnrise_modified",
+        "name": "Nightburn - Dawnrise (Modified) (EX Special Attack)",
+        "description": "With enough Sharpness, after the final attack of Basic Attack: Flagbearer, or after Dodge Counter: Frostflame Edge, Assist Follow-Up: Unwavering Devotion, Ultimate: \"This Wish, Shall Reshape the World\", Chain Attack: \"In the Name of Sunbringer\", or EX Special Attack: Kindled Light - Fading Darkness (Modified), press EX Special Attack Armorer to activate: Switch Lindverne onto the field and launch a coordinated attack involving all three Sunbringers, dealing Genesis Flare DMG. When the heavy attack hits an enemy with Gash, if Wishfire has not reached its maximum and Sunbringer remains the active Agent, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable while using this skill.",
+        "skillType": "ex",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [762.3] },
+          { "level": 2, "multipliers": [831.6] },
+          { "level": 3, "multipliers": [900.9] },
+          { "level": 4, "multipliers": [970.2] },
+          { "level": 5, "multipliers": [1039.5] },
+          { "level": 6, "multipliers": [1108.8] },
+          { "level": 7, "multipliers": [1178.1] },
+          { "level": 8, "multipliers": [1247.4] },
+          { "level": 9, "multipliers": [1316.7] },
+          { "level": 10, "multipliers": [1386.0] },
+          { "level": 11, "multipliers": [1455.3] },
+          { "level": 12, "multipliers": [1524.6] },
+          { "level": 13, "multipliers": [1593.9] },
+          { "level": 14, "multipliers": [1663.2] },
+          { "level": 15, "multipliers": [1732.5] },
+          { "level": 16, "multipliers": [1801.8] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-ex_special_attack-nightburn_eternal_darknesss_demise",
+        "name": "Nightburn - Eternal Darkness's Demise (EX Special Attack)",
+        "description": "With Chain Teeth, press EX Special Attack Sunbringer to activate: Consume Chain Teeth to switch in Lindverne and launch a powerful coordinated attack involving all three Sunbringers, dealing massive Genesis Flare DMG. After using this skill, press Basic Attack to quickly chain into the 4th attack of Basic Attack: Thornbreak. Character is invulnerable while using this skill.",
+        "skillType": "ex",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [961.5] },
+          { "level": 2, "multipliers": [1049.0] },
+          { "level": 3, "multipliers": [1136.5] },
+          { "level": 4, "multipliers": [1224.0] },
+          { "level": 5, "multipliers": [1311.5] },
+          { "level": 6, "multipliers": [1399.0] },
+          { "level": 7, "multipliers": [1486.5] },
+          { "level": 8, "multipliers": [1574.0] },
+          { "level": 9, "multipliers": [1661.5] },
+          { "level": 10, "multipliers": [1749.0] },
+          { "level": 11, "multipliers": [1836.5] },
+          { "level": 12, "multipliers": [1924.0] },
+          { "level": 13, "multipliers": [2011.5] },
+          { "level": 14, "multipliers": [2099.0] },
+          { "level": 15, "multipliers": [2186.5] },
+          { "level": 16, "multipliers": [2274.0] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-ex_special_attack-kindled_light_fading_darkness",
+        "name": "Kindled Light - Fading Darkness (EX Special Attack)",
+        "description": "With enough Sharpness, press EX Special Attack Armorer to activate: Switch to Eldreda and launch a coordinated attack with Lindverne, dealing Genesis Flare DMG. When the heavy attack hits an enemy with Gash while Sunbringer is the active Agent and Wishfire has not reached its maximum, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable while using this skill.",
+        "skillType": "ex",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [691.1] },
+          { "level": 2, "multipliers": [754.0] },
+          { "level": 3, "multipliers": [816.9] },
+          { "level": 4, "multipliers": [879.8] },
+          { "level": 5, "multipliers": [942.7] },
+          { "level": 6, "multipliers": [1005.6] },
+          { "level": 7, "multipliers": [1068.5] },
+          { "level": 8, "multipliers": [1131.4] },
+          { "level": 9, "multipliers": [1194.3] },
+          { "level": 10, "multipliers": [1257.2] },
+          { "level": 11, "multipliers": [1320.1] },
+          { "level": 12, "multipliers": [1383.0] },
+          { "level": 13, "multipliers": [1445.9] },
+          { "level": 14, "multipliers": [1508.8] },
+          { "level": 15, "multipliers": [1571.7] },
+          { "level": 16, "multipliers": [1634.6] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-ex_special_attack-kindled_light_fading_darkness_modified",
+        "name": "Kindled Light - Fading Darkness (Modified) (EX Special Attack)",
+        "description": "With enough Sharpness, after the final attack of Basic Attack: Thornbreak, or after Dodge Counter: Rising Embers, Assist Follow-Up: Unfaltering Zeal, Ultimate: \"Face the Road Ahead, Together\", Chain Attack: \"A Dream for All\", or EX Special Attack: Nightburn - Dawnrise (Modified), press EX Special Attack Armorer to activate: Switch Eldreda onto the field and launch a coordinated attack involving all three Sunbringers, dealing Genesis Flare DMG. When the heavy attack hits an enemy with Gash, if Wishfire has not reached its maximum and Sunbringer remains the active Agent, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable while using this skill.",
+        "skillType": "ex",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [711.6] },
+          { "level": 2, "multipliers": [776.3] },
+          { "level": 3, "multipliers": [841.0] },
+          { "level": 4, "multipliers": [905.7] },
+          { "level": 5, "multipliers": [970.4] },
+          { "level": 6, "multipliers": [1035.1] },
+          { "level": 7, "multipliers": [1099.8] },
+          { "level": 8, "multipliers": [1164.5] },
+          { "level": 9, "multipliers": [1229.2] },
+          { "level": 10, "multipliers": [1293.9] },
+          { "level": 11, "multipliers": [1358.6] },
+          { "level": 12, "multipliers": [1423.3] },
+          { "level": 13, "multipliers": [1488.0] },
+          { "level": 14, "multipliers": [1552.7] },
+          { "level": 15, "multipliers": [1617.4] },
+          { "level": 16, "multipliers": [1682.1] }
+        ]
+      }
+    ],
+
+    "chainAttacks": [
+      {
+        "id": "sunbringer-chain_attack-a_dream_for_all",
+        "name": "\"A Dream for All\" (Chain Attack)",
+        "description": "When a Chain Attack is triggered, select the character to activate: Lindverne launches an attack, assisted by Eldreda, dealing Genesis Flare DMG. Lindverne remains on the field afterward. When the heavy attack hits an enemy with Gash, if Wishfire has not reached its maximum and Sunbringer remains the active Agent, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable while using this skill. When Lindverne triggers a Stun Chain Attack window, Lindverne can be selected to activate this skill.",
+        "skillType": "chain",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [895.5] },
+          { "level": 2, "multipliers": [977.0] },
+          { "level": 3, "multipliers": [1058.5] },
+          { "level": 4, "multipliers": [1140.0] },
+          { "level": 5, "multipliers": [1221.5] },
+          { "level": 6, "multipliers": [1303.0] },
+          { "level": 7, "multipliers": [1384.5] },
+          { "level": 8, "multipliers": [1466.0] },
+          { "level": 9, "multipliers": [1547.5] },
+          { "level": 10, "multipliers": [1629.0] },
+          { "level": 11, "multipliers": [1710.5] },
+          { "level": 12, "multipliers": [1792.0] },
+          { "level": 13, "multipliers": [1873.5] },
+          { "level": 14, "multipliers": [1955.0] },
+          { "level": 15, "multipliers": [2036.5] },
+          { "level": 16, "multipliers": [2118.0] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-chain_attack-in_the_name_of_sunbringer",
+        "name": "\"In the Name of Sunbringer\" (Chain Attack)",
+        "description": "When a Chain Attack is triggered, select the character to activate: Eldreda launches an attack, assisted by Lindverne, dealing Genesis Flare DMG. Eldreda remains on the field afterward. After using this skill, press Basic Attack to chain directly into the 4th attack of Basic Attack: Flagbearer. When the heavy attack hits an enemy with Gash while Sunbringer is the active Agent, and Wishfire is not at maximum, consume all Gash stacks on the target, up to a maximum of 3 stacks. For each stack of Gash consumed, trigger 1 instance of Maim on the target, dealing additional area Genesis Flare DMG. Character is invulnerable while using this skill. When Eldreda triggers a Stun Chain Attack window, Eldreda can be selected to activate this skill.",
+        "skillType": "chain",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [895.5] },
+          { "level": 2, "multipliers": [977.0] },
+          { "level": 3, "multipliers": [1058.5] },
+          { "level": 4, "multipliers": [1140.0] },
+          { "level": 5, "multipliers": [1221.5] },
+          { "level": 6, "multipliers": [1303.0] },
+          { "level": 7, "multipliers": [1384.5] },
+          { "level": 8, "multipliers": [1466.0] },
+          { "level": 9, "multipliers": [1547.5] },
+          { "level": 10, "multipliers": [1629.0] },
+          { "level": 11, "multipliers": [1710.5] },
+          { "level": 12, "multipliers": [1792.0] },
+          { "level": 13, "multipliers": [1873.5] },
+          { "level": 14, "multipliers": [1955.0] },
+          { "level": 15, "multipliers": [2036.5] },
+          { "level": 16, "multipliers": [2118.0] }
+        ]
+      }
+    ],
+
+    "ultimate": [
+      {
+        "id": "sunbringer-ultimate-face_the_road_ahead_together",
+        "name": "\"Face the Road Ahead, Together\" (Ultimate)",
+        "description": "When Decibel Rating is at Maximum, press Ultimate Colored to activate: Lindverne launches a Coordinated Attack with Eldreda and Dracaene, dealing massive Genesis Flare DMG, with Lindverne remaining on-field. After using this skill, if Sunbringer already has Flag Order, Flag Order is converted into Wishcore. If Sunbringer has no Flag Order and the skill hits a Stunned enemy, Sunbringer gains the Preparation effect: The next time Sunbringer gains Flag Order, the Preparations effect is consumed, converting Flag Order into Wishcore. This effect does not stack. Character is invulnerable while using this skill.",
+        "skillType": "ultimate",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [1417.4] },
+          { "level": 2, "multipliers": [1546.3] },
+          { "level": 3, "multipliers": [1675.2] },
+          { "level": 4, "multipliers": [1804.1] },
+          { "level": 5, "multipliers": [1933.0] },
+          { "level": 6, "multipliers": [2061.9] },
+          { "level": 7, "multipliers": [2190.8] },
+          { "level": 8, "multipliers": [2319.7] },
+          { "level": 9, "multipliers": [2448.6] },
+          { "level": 10, "multipliers": [2577.5] },
+          { "level": 11, "multipliers": [2706.4] },
+          { "level": 12, "multipliers": [2835.3] },
+          { "level": 13, "multipliers": [2964.2] },
+          { "level": 14, "multipliers": [3093.1] },
+          { "level": 15, "multipliers": [3222.0] },
+          { "level": 16, "multipliers": [3350.9] }
+        ]
+      },
+
+      {
+        "id": "sunbringer-ultimate-this_wish_shall_reshape_the_world",
+        "name": "\"This Wish, Shall Reshape the World\" (Ultimate)",
+        "description": "With Wishcore, press Ultimate Sunbringer to activate: Eldreda attacks using spatial distortion, then delivers a finishing move, dealing Genesis Flare DMG and removing all Embermark from enemies to trigger 1 instance of Emberburst. Upon activating this skill, increase the Stun duration of all Stunned enemies by 1s. This effect can only trigger once per Stun and does not stack with similar effects. When both Wishcore and Decibels are sufficient, this skill takes priority. This skill is not counted as a heavy attack. Character is invulnerable while using this skill.",
+        "skillType": "ultimate",
+        "statBase": "def",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "fire" }],
+        "levels": [
+          { "level": 1, "multipliers": [1153.7] },
+          { "level": 2, "multipliers": [1258.6] },
+          { "level": 3, "multipliers": [1363.5] },
+          { "level": 4, "multipliers": [1468.4] },
+          { "level": 5, "multipliers": [1573.3] },
+          { "level": 6, "multipliers": [1678.2] },
+          { "level": 7, "multipliers": [1783.1] },
+          { "level": 8, "multipliers": [1888.0] },
+          { "level": 9, "multipliers": [1992.9] },
+          { "level": 10, "multipliers": [2097.8] },
+          { "level": 11, "multipliers": [2202.7] },
+          { "level": 12, "multipliers": [2307.6] },
+          { "level": 13, "multipliers": [2412.5] },
+          { "level": 14, "multipliers": [2517.4] },
+          { "level": 15, "multipliers": [2622.3] },
+          { "level": 16, "multipliers": [2727.2] }
+        ]
+      }
+    ],
+
+    "mindscapeAbilities": []
+  }
+}
