@@ -10,7 +10,12 @@
   "displayName": "Sunbringer",
   "attributeIcon": "Fire",
 
-  "themeColor": "#d3257b",
+  "themeColor": "#3f73d4",
+
+  "skins": [
+    { "id": "default", "img": "sunbringer_eldreda.png" },
+    { "id": "eldreda-alt", "img": "sunbringer_eldreda-moonlit_promenade.png" }
+  ],
 
   "baseStats": {
     "hp": 5651,
