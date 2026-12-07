@@ -13,12 +13,19 @@
   "themeColor": "#3f73d4",
 
   "skins": [
-    { "id": "default", "img": "sunbringer_eldreda.png" },
-    { "id": "eldreda-alt", "img": "sunbringer_eldreda-moonlit_promenade.png" }
+    { "id": "eldreda", "img": "sunbringer_eldreda.png" },
+    { "id": "lindverne", "img": "sunbringer_lindverne.png" },
+    { "id": "dracaene", "img": "sunbringer_dracaene.png" },
+    { "id": "eldreda-alt", "img": "sunbringer_eldreda-moonlit_promenade.png" },
+    {
+      "id": "lindverne-alt",
+      "img": "sunbringer_lindverne-moonlit_promenade.png"
+    },
+    { "id": "dracaene-alt", "img": "sunbringer_dracaene-moonlit_promenade.png" }
   ],
 
   "baseStats": {
-    "hp": 5651,
+    "hp": 5736,
     "atk": 626,
     "def": 441
   },
@@ -27,8 +34,8 @@
     "impact": 93,
     "critRate": 0.05,
     "critDmg": 0.5,
-    "anomalyProficiency": 79,
-    "anomalyMastery": 80,
+    "anomalyProficiency": 77,
+    "anomalyMastery": 78,
     "penRatio": 0,
     "pen": 0,
     "energyRegen": 0,
@@ -46,7 +53,7 @@
 
   "recommendedStats": {
     "className": "stat-recommended",
-    "stats": ["CRIT Rate", "DEF", "PEN Ratio", "CRIT DMG"]
+    "stats": ["CRIT Rate", "DEF", "CRIT DMG"]
   },
 
   "coreEnhancement": [
@@ -59,7 +66,30 @@
     { "level": 6, "stats": { "critRate": 0.048 } }
   ],
 
-  "ingameEffects": [],
+  "ingameEffects": [
+    {
+      "id": "sunbringer-core-dream_manifestation_genesis_reconstruction",
+      "source": "core",
+      "sourceId": "sunbringer-core",
+      "label": "Dream Manifestation = Genesis Reconstruction (Core Passive)",
+      "description": "... Upon entering combat, Sunbringer gains the Eternal Day effect, increasing CRIT Rate by 40% and ignoring 20% of the target's DEF when dealing DMG. The Eternal Day effect lasts 20s, and the duration of Eternal Day stops decreasing while controlling Dracaene or when another squad member is the active Agent. Sunbringer regains the Eternal Day effect upon using any EX Special Attack or Basic Attack: Flagbearer - Gathering Blades. ...",
+      "shortDescription": "Sunbringer's CRIT Rate is increased by 40%, and their DMG ignores 20% of the target's DEF for 20s.",
+      "target": "self",
+      "flat": { "critRate": 0.4, "defShred": 0.2 }
+    },
+
+    {
+      "id": "sunbringer-core-catwalk",
+      "source": "core",
+      "sourceId": "sunbringer-core",
+      "label": "Catwalk (Core Passive)",
+      "description": "Upon entering combat, or when Sunbringer uses any EX Special Attack, Basic Attack: Flagbearer - Gathering Blades, Chain Attack, or Dash Attack: Expedition - Shadowrealm Assault, all Armorer Agents in the squad enter the All Wishes United state. While in the All Wishes United state, Laceration DMG is increased by 25% for 45s. Entering the All Wishes United state again resets its duration.",
+      "shortDescription": "Armorers Agents' Laceration DMG is increased by 25% for 40s.",
+      "target": "team",
+      "flat": { "lacerationDmg": 0.25 },
+      "requiresSpecialty": "Armorer"
+    }
+  ],
 
   "skills": {
     "basicAttacks": [

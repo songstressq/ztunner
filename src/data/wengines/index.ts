@@ -50,6 +50,7 @@ import severed_innocence from "./attack/severed_innocence.json"; //Soldier 0 - A
 import the_brimstone from "./attack/the_brimstone.json"; //Soldier 11
 import bashful_demon from "./support/bashful_demon.json"; //Soukaku
 import starlight_rider_faceplate from "./rupture/starlight_rider_faceplate.json"; //Starlight - Billy Kid
+import dragonfire_mirage from "./armorer/dragonfire_mirage.json"; //Sunbringer
 import thoughtbop from "./support/thoughtbop.json"; //Sunna
 import spectral_gaze from "./stun/spectral_gaze.json"; //Trigger
 import timeweaver from "./anomaly/timeweaver.json"; //Yanagi
@@ -141,6 +142,7 @@ export const wEngines: WEngine[] = [
   the_brimstone as WEngine, //✅
   bashful_demon as WEngine, //✅
   starlight_rider_faceplate as WEngine,
+  dragonfire_mirage as WEngine,
   thoughtbop as WEngine, //✅
   spectral_gaze as WEngine, //✅
   timeweaver as WEngine, //✅

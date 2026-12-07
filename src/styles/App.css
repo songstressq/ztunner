@@ -291,6 +291,10 @@ body {
 
 /* #endregion window modal */
 
+.stat-disabled {
+  opacity: 0.5;
+}
+
 /* #region RESPONSIVE MEDIA QUERIES - VARIABLES */
 @media (min-width: 1367px) {
   :root {

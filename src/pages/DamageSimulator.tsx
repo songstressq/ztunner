@@ -1281,17 +1281,34 @@ const DamageSimulator = () => {
               <p style={getRecommendedStyle("Anomaly Mastery")}>
                 Anomaly Mastery: {Math.floor(stats.anomalyMastery)}
               </p>
-              <p style={getRecommendedStyle("PEN Ratio")}>
+              <p
+                className={agent.specialty === "Rupture" ? "stat-disabled" : ""}
+                style={getRecommendedStyle("PEN Ratio")}
+              >
                 PEN Ratio: {formatPercent(stats.penRatio)}
               </p>
-              <p style={getRecommendedStyle("PEN")}>
+              <p
+                className={agent.specialty === "Rupture" ? "stat-disabled" : ""}
+                style={getRecommendedStyle("PEN")}
+              >
                 PEN: {Math.round(stats.pen)}
               </p>
-              {agent.specialty !== "Armorer" && stats.energyRegen > 0 && (
-                <p style={getRecommendedStyle("Energy Regen")}>
-                  Energy Regen: {stats.energyRegen.toFixed(2)}
-                </p>
-              )}
+              {agent.specialty !== "Armorer" &&
+                agent.specialty !== "Rupture" &&
+                stats.energyRegen > 0 && (
+                  <p style={getRecommendedStyle("Energy Regen")}>
+                    {" "}
+                    Energy Regen: {stats.energyRegen.toFixed(2)}{" "}
+                  </p>
+                )}
+              {agent.specialty !== "Armorer" &&
+                agent.specialty !== "Rupture" &&
+                stats.energyRegen > 0 && (
+                  <p style={getRecommendedStyle("Energy Regen")}>
+                    {" "}
+                    Energy Regen: {stats.energyRegen.toFixed(2)}{" "}
+                  </p>
+                )}
               {agent.specialty === "Armorer" && (
                 <p>
                   Laceration DMG:{" "}

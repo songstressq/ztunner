@@ -1521,7 +1521,10 @@ export function calculateUnifiedStats(
     base.atk += defToAtk;
   }
 
-  if (agent.id === "claret" && custom.critRate === undefined) {
+  if (
+    (agent.id === "claret" || agent.id === "sunbringer") &&
+    custom.critRate === undefined
+  ) {
     const totalCritDmgPercent = base.critDmg * 100;
     const critRateFromCritDmg = totalCritDmgPercent * 0.0035;
     base.critRate += critRateFromCritDmg;

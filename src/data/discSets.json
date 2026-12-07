@@ -30,6 +30,44 @@
   },
 
   {
+    "id": "bloodwing_nocturne",
+    "name": "Bloodwing Nocturne",
+    "type": "stat",
+    "description2": "Energy Regen +20%.",
+    "description4": "The equipper's CRIT DMG increases by 30%, and Daze dealt by attacks increases by 5%. If the equipper is a Stun character, using an EX Special Attack or Chain Attack while their CRIT Rate is greater than or equal to 50% increases all squad members' Sharp DMG dealt by 8% for 25s. Repeated triggers reset the duration. Only one instance of this effect can exist in the same squad.",
+    "stats2": {
+      "energyRegen": 0.2
+    },
+    "stats4": {},
+    "ingameEffects": [
+      {
+        "id": "bloodwing_nocturne_4-crit_dmg",
+        "source": "discSet",
+        "label": "Astral Voice (4-Piece Set)",
+        "description": "The equipper's CRIT DMG increases by 30%, and Daze dealt by attacks increases by 5%. If the equipper is a Stun character, using an EX Special Attack or Chain Attack while their CRIT Rate is greater than or equal to 50% increases all squad members' Sharp DMG dealt by 8% for 25s. Repeated triggers reset the duration. Only one instance of this effect can exist in the same squad.",
+        "shortDescription": "The equipper's CRIT DMG is increased by 30%.",
+        "target": "self",
+        "flat": {
+          "critDmg": 0.3
+        },
+        "infoOnly": false
+      },
+      {
+        "id": "bloodwing_nocturne_4-sharp_dmg_bonus",
+        "source": "discSet",
+        "label": "Astral Voice (4-Piece Set)",
+        "description": "The equipper's CRIT DMG increases by 30%, and Daze dealt by attacks increases by 5%. If the equipper is a Stun character, using an EX Special Attack or Chain Attack while their CRIT Rate is greater than or equal to 50% increases all squad members' Sharp DMG dealt by 8% for 25s. Repeated triggers reset the duration. Only one instance of this effect can exist in the same squad.",
+        "shortDescription": "All squad members' Sharp DMG is increased by 8% for 25s.",
+        "target": "team",
+        "flat": {
+          "sharpDmgBonus": 0.08
+        },
+        "infoOnly": false
+      }
+    ]
+  },
+
+  {
     "id": "branch_and_blade_song",
     "name": "Branch & Blade Song",
     "type": "stat",
@@ -467,6 +505,44 @@
             "value": 0.18
           }
         ]
+      }
+    ]
+  },
+
+  {
+    "id": "monument_of_the_star",
+    "name": "Monument of the Star",
+    "type": "effect",
+    "description2": "DEF +16%",
+    "description4": "The equipper's CRIT Rate increases by 12%. When the equipper deals Fire Sharp DMG, they ignore 20% of the enemy's DEF.",
+    "stats2": {
+      "defPercent": 0.16
+    },
+    "stats4": {},
+    "ingameEffects": [
+      {
+        "id": "monument_of_the_star_4-crit_rate",
+        "source": "discSet",
+        "label": "Monument of the Star (4-Piece Set)",
+        "description": "The equipper's CRIT Rate increases by 12%. When the equipper deals Fire Sharp DMG, they ignore 20% of the enemy's DEF.",
+        "shortDescription": "The equipper's CRIT Rate is increased by 12%.",
+        "target": "self",
+        "flat": {
+          "critRate": 0.12
+        },
+        "infoOnly": false
+      },
+      {
+        "id": "monument_of_the_star_4-def_shred",
+        "source": "discSet",
+        "label": "Monument of the Star (4-Piece Set)",
+        "description": "The equipper's CRIT Rate increases by 12%. When the equipper deals Fire Sharp DMG, they ignore 20% of the enemy's DEF.",
+        "shortDescription": "The equipper's ignores 20% of the target's DEF.",
+        "target": "self",
+        "flat": {
+          "defShred": 0.2
+        },
+        "infoOnly": false
       }
     ]
   },
