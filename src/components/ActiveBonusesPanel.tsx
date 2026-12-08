@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import type { CollectedBonuses } from "@/utils/damageBonusCollector";
+import { getAgentIconSrc } from "@/utils/agentIcons";
 
 interface Props {
   bonuses: CollectedBonuses;
@@ -187,7 +188,7 @@ export default function ActiveBonusesPanel({
     if (source.ownerAgentId) {
       return (
         <img
-          src={`/resources/images/agents/icons/${source.ownerAgentId}.png`}
+          src={getAgentIconSrc(source.ownerAgentId)}
           alt={source.ownerDisplayName || source.ownerAgentId}
           className="damage_panel-item_summary-icon"
           title={source.ownerDisplayName || source.ownerAgentId}

@@ -1,3 +1,5 @@
+import { getAgentIconSrc } from "@/utils/agentIcons";
+
 interface StunEffect {
   name: string;
   value: number;
@@ -38,7 +40,7 @@ export default function StunBonusesPanel({ effects, className = "" }: Props) {
                   <span>
                     {eff.ownerAgentId ? (
                       <img
-                        src={`/resources/images/agents/icons/${eff.ownerAgentId}.png`}
+                        src={getAgentIconSrc(eff.ownerAgentId)}
                         alt={eff.ownerDisplayName || eff.ownerAgentId}
                         className="damage_panel-item_summary-icon"
                         title={eff.ownerDisplayName || eff.ownerAgentId}

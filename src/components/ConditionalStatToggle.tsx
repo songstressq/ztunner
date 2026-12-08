@@ -1,5 +1,6 @@
 import type { IngameEffect } from "@/types/IngameEffect";
 import { InfoTooltip } from "./InfoTooltip";
+import { getAgentIconSrc } from "@/utils/agentIcons";
 
 interface Props {
   effect: IngameEffect;
@@ -61,7 +62,7 @@ const ConditionalStatToggle = ({
           {showOwnerIcon && effect.ownerAgentId && (
             <div className="ingame_toggle-agent_icon">
               <img
-                src={`/resources/images/agents/icons/${effect.ownerAgentId}.png`}
+                src={getAgentIconSrc(effect.ownerAgentId)}
                 alt={effect.ownerDisplayName || effect.ownerAgentId}
                 title={effect.ownerDisplayName || effect.ownerAgentId}
               />

@@ -30,6 +30,7 @@ import SkillsProfileModal from "@/components/SkillsProfileModal";
 import CustomPrompt from "@/components/CustomPrompt";
 import gameModesData from "@/data/gameModes.json";
 import { useAnalytics } from "@/hooks/useAnalytics";
+import { syncAgentSkins } from "@/utils/agentIcons";
 
 const DamageSimulator = () => {
   const [builds, setBuilds] = useState<SavedBuild[]>([]);
@@ -39,6 +40,7 @@ const DamageSimulator = () => {
   const { homeSession, setHomeSession } = useSession();
   const gameModeEffectId = homeSession.gameModeEffectId;
   const selectedBuildIds = homeSession.selectedBuildIds;
+  syncAgentSkins(builds, selectedBuildIds);
   const activeEffectsByBuild = homeSession.activeEffectsByBuild;
   const teamEffects = homeSession.teamEffects;
   const seedVanguardEffects = homeSession.seedVanguardEffects;

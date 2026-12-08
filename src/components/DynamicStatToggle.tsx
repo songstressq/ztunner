@@ -1,6 +1,7 @@
 import type { IngameEffect } from "@/types/IngameEffect";
 import type { UnifiedStats } from "@/types/Agent";
 import { InfoTooltip } from "./InfoTooltip";
+import { getAgentIconSrc } from "@/utils/agentIcons";
 
 interface Props {
   effect: IngameEffect;
@@ -61,7 +62,7 @@ const DynamicStatToggle = ({
           {showOwnerIcon && (ownerAgentId || effect.ownerAgentId) && (
             <div className="ingame_toggle-agent_icon">
               <img
-                src={`/resources/images/agents/icons/${ownerAgentId || effect.ownerAgentId}.png`}
+                src={getAgentIconSrc(ownerAgentId || effect.ownerAgentId)}
                 alt={
                   ownerDisplayName ||
                   effect.ownerDisplayName ||

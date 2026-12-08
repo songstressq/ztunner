@@ -54,8 +54,8 @@ export interface Agent {
   faction: string;
   attribute: string;
   anomalyAttribute?: {
-    type: "frost" | "auricInk" | "honedEdge";
-    parentAttribute: "ice" | "ether" | "physical";
+    type: "frost" | "auricInk" | "honedEdge" | "genesisFlare";
+    parentAttribute: "ice" | "ether" | "physical" | "fire";
     baseMultiplier: number;
     disorderFormula: {
       baseMultiplier: number;
