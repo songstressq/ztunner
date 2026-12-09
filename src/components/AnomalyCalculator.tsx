@@ -22,6 +22,7 @@ import {
   type CalculatorUIState,
 } from "@/context/SessionContext";
 import AbloomCalculator from "./AbloomCalculator";
+import { getAnomalyIconName } from "@/utils/agentIcons";
 
 interface Props {
   agent: Agent;
@@ -359,6 +360,11 @@ export default function AnomalyCalculator({
     return agentAttribute;
   };
   const attributeForDmg = getAttributeForDmgBonus();
+  const anomalyEngineAttribute = (
+    agent.anomalyAttribute?.type === "genesisFlare"
+      ? "genesisFlare"
+      : agentAttribute
+  ) as AttributeType;
   const isWindAgent = agent.attribute.toLowerCase() === "wind";
 
   const realTimeOwnerStats = useMemo(() => {
@@ -766,7 +772,7 @@ export default function AnomalyCalculator({
   useEffect(() => {
     if (!selectedEnemy || !unifiedStats) return;
     const result = calculateAnomalyDamage({
-      attribute: agentAttribute,
+      attribute: anomalyEngineAttribute,
       stats: unifiedStats,
       enemy: selectedEnemy,
       totalBonusDamage: computedTotalBonusDamage,
@@ -778,7 +784,7 @@ export default function AnomalyCalculator({
     });
     setAnomalyResult(result);
   }, [
-    agentAttribute,
+    anomalyEngineAttribute,
     unifiedStats,
     selectedEnemy,
     computedTotalBonusDamage,
@@ -1439,13 +1445,10 @@ export default function AnomalyCalculator({
             <div className="anomaly-grid-header">
               <div className="anomaly-title-with-icon">
                 <img
-                  src={`/resources/images/icons/attributes/${
-                    agent.anomalyAttribute?.type
-                      ? agent.anomalyAttribute.type.charAt(0).toUpperCase() +
-                        agent.anomalyAttribute.type.slice(1)
-                      : agentAttribute.charAt(0).toUpperCase() +
-                        agentAttribute.slice(1)
-                  }.png`}
+                  src={`/resources/images/icons/attributes/${getAnomalyIconName(
+                    agent.anomalyAttribute?.type,
+                    agentAttribute,
+                  )}.png`}
                   alt={agent.anomalyAttribute?.type || agentAttribute}
                   className="anomaly-attribute-icon"
                 />
@@ -1901,6 +1904,8 @@ export default function AnomalyCalculator({
                           }%`}
                         {selectedPreviousAttribute === "honedEdge" &&
                           ` + ${Math.floor(10 - disorderResult.timePassed) * 7.5}%`}
+                        {selectedPreviousAttribute === "genesisFlare" &&
+                          ` + ${Math.floor((10 - disorderResult.timePassed) * 2) * 50}%`}
                         {selectedPreviousAttribute === "fire" &&
                           ` + ${Math.floor((10 - disorderResult.timePassed) * 2) * 50}%`}
                         {selectedPreviousAttribute === "electric" &&

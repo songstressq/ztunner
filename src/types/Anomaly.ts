@@ -5,7 +5,11 @@ export type AttributeType =
   | "physical"
   | "ether"
   | "wind";
-export type SpecialAttributeType = "frost" | "auricInk" | "honedEdge";
+export type SpecialAttributeType =
+  | "frost"
+  | "auricInk"
+  | "honedEdge"
+  | "genesisFlare";
 
 export interface AnomalyDefinition {
   attribute: AttributeType | SpecialAttributeType;
@@ -173,6 +177,23 @@ export const ANOMALY_DEFINITIONS: Record<string, AnomalyDefinition> = {
     },
     duration: 10,
     vortexFormula: { base: 8.0, perSecond: 0.075 },
+  },
+
+  genesisFlare: {
+    attribute: "genesisFlare",
+    anomalyType: "burn",
+    baseMultiplier: 4.55,
+    duration: 10,
+    parentAttribute: "fire",
+    disorderFormula: {
+      baseMultiplier: 4.5,
+      perSecondFormula: (timePassed) => {
+        const secondsRemaining = 10 - timePassed;
+        const stacks = Math.floor(secondsRemaining * 2);
+        return stacks * 0.5;
+      },
+    },
+    vortexFormula: { base: 9.0, perTick: 0.5 },
   },
 };
 

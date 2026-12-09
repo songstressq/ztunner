@@ -362,6 +362,7 @@ export default function SkillCalculator({
       "Lumiflux Buildup": ATTRIBUTE_COLORS.lumiflux,
       Luminize: ATTRIBUTE_COLORS.lumiflux,
       Refringe: ATTRIBUTE_COLORS.lumiflux,
+      "Genesis Flare DMG": ATTRIBUTE_COLORS.fire,
     };
 
     const EXCEPTIONS: Record<string, { before?: string[]; after?: string[] }> =
@@ -450,6 +451,10 @@ export default function SkillCalculator({
         icon: "/resources/images/icons/skilltypes/ultimate.png",
         name: "Ultimate",
       },
+      "[SUNBRINGER]": {
+        icon: "/resources/images/icons/skilltypes/ultimate_sunbringer.png",
+        name: "Ultimate",
+      },
       "[CHAIN]": {
         icon: null,
         name: "Chain Attack",
@@ -494,6 +499,7 @@ export default function SkillCalculator({
     const markers = [
       "[EX]",
       "[ULTIMATE]",
+      "[SUNBRINGER]",
       "[CHAIN]",
       "[BASIC]",
       "[SPECIAL]",

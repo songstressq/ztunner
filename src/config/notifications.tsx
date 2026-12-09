@@ -6,12 +6,12 @@ export interface SiteNotification extends NotifyOptions {
 
 export const siteNotifications: SiteNotification[] = [
   {
-    id: "notification_discord_3",
+    id: "notification_discord_4",
     title: "Join the Z-Tunner Discord!",
     message:
       "If you have any feedback about Z-Tunner, feel free to share it on the server!",
     type: "info",
-    duration: 15000,
+    duration: 17500,
     action: {
       label: "Join Server",
       href: "https://discord.gg/DjzfEemmv",
@@ -20,22 +20,31 @@ export const siteNotifications: SiteNotification[] = [
     theme: "#8891f0",
   },
   {
-    id: "notification_abloom_dmg",
-    title: "ADDED: Abloom DMG",
+    id: "notification_sunbringer_robin",
+    title: "ADDED: Sunbringer & Robin",
     message:
-      "The Damage Calculator now supports Abloom DMG. More details about this, Sunbringer and Robin on #announcements on the Discord server.",
+      "Sunbringer has finally been added to Z-Tunner, alongside Robin and both of their Signature W-Engines. More info in #announcements on the Discord server.",
     type: "info",
     duration: 20000,
     delay: 3000,
   },
   {
-    id: "notification_vivian_fufu_potential",
-    title: "UPDATED: Vivian & Ju Fufu",
+    id: "notification_3_4_drive_disc_sets",
+    title: "ADDED: 2 NEW DRIVE DISC SETS",
     message:
-      "Both Vivian's and Ju Fufu's kits have been updated with their respective Potential Visions.",
+      "The new Version 3.4 Drive Disc sets, Monument of the Star and Bloodwing Nocturne, are now available in the Build Creator.",
     type: "info",
-    duration: 20000,
-    delay: 3000,
+    duration: 20200,
+    delay: 3200,
+  },
+  {
+    id: "notification_vivian_fufu_potential",
+    title: "UPDATED: Vivian, Ju Fufu & Pyrois",
+    message:
+      "Updated Vivian's and Ju Fufu's kits with their new Potential Visions. Added Pyrois' Mindscape Cinema N°6 for Damage Calculations.",
+    type: "info",
+    duration: 20400,
+    delay: 3400,
   },
   // {
   //   id: "changelog_v1_2",

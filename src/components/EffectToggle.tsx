@@ -1,5 +1,6 @@
 import type { IngameEffect } from "@/types/IngameEffect";
 import { InfoTooltip } from "./InfoTooltip";
+import { getAgentIconSrc } from "@/utils/agentIcons";
 
 interface Props {
   effect: IngameEffect;
@@ -55,13 +56,7 @@ const EffectToggle = ({
           {showOwnerIcon && (
             <div className="ingame_toggle-agent_icon">
               <img
-                src={
-                  (ownerAgentId || effect.ownerAgentId) === "gameMode"
-                    ? "/resources/images/agents/icons/game_mode.png"
-                    : ownerAgentId || effect.ownerAgentId
-                      ? `/resources/images/agents/icons/${ownerAgentId || effect.ownerAgentId}.png`
-                      : "/resources/images/agents/icons/game_mode.png"
-                }
+                src={getAgentIconSrc(ownerAgentId || effect.ownerAgentId)}
                 alt={ownerDisplayName || effect.ownerDisplayName || "Game Mode"}
                 title={
                   ownerDisplayName || effect.ownerDisplayName || "Game Mode"

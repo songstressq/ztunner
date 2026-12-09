@@ -1,0 +1,625 @@
+{
+  "id": "robin",
+  "name": "Robin",
+  "specialty": "Defense",
+  "faction": "Unknown Realm",
+  "attribute": "Ether",
+  "rarity": "S",
+
+  "fullName": "",
+  "displayName": "Robin",
+  "attributeIcon": "Ether",
+
+  "themeColor": "#AFADFB",
+
+  "skins": [
+    { "id": "default", "img": "robin.png" },
+    { "id": "cosmic_beat", "img": "robin-cosmic_beat.png" }
+  ],
+
+  "baseStats": {
+    "hp": 8754,
+    "atk": 675,
+    "def": 706
+  },
+
+  "combatBase": {
+    "impact": 90,
+    "critRate": 0.05,
+    "critDmg": 0.5,
+    "anomalyProficiency": 95,
+    "anomalyMastery": 96,
+    "penRatio": 0,
+    "pen": 0,
+    "energyRegen": 1.2,
+
+    "attributeDmgBonus": {
+      "fire": 0,
+      "ice": 0,
+      "electric": 0,
+      "physical": 0,
+      "ether": 0,
+      "wind": 0
+    }
+  },
+
+  "recommendedStats": {
+    "className": "stat-recommended",
+    "stats": ["HP"]
+  },
+
+  "coreEnhancement": [
+    { "level": 0, "stats": { "atkFlat": 0, "hpPercent": 0 } },
+    { "level": 1, "stats": { "atkFlat": 0, "hpPercent": 0.06 } },
+    { "level": 2, "stats": { "atkFlat": 25, "hpPercent": 0 } },
+    { "level": 3, "stats": { "atkFlat": 0, "hpPercent": 0.06 } },
+    { "level": 4, "stats": { "atkFlat": 25, "hpPercent": 0 } },
+    { "level": 5, "stats": { "atkFlat": 0, "hpPercent": 0.06 } },
+    { "level": 6, "stats": { "atkFlat": 25, "hpPercent": 0 } }
+  ],
+
+  "ingameEffects": [
+    {
+      "id": "robin-special_attack-all_voices_sing_with_me",
+      "source": "special_attack",
+      "sourceId": "robin-special_attack",
+      "label": "All Voices Sing With Me (Special Attack)",
+      "description": "... While Backstage Concerto is active, all squad members gain the Guardian Aria effect, increasing their DEF. When Robin's initial Max HP exceeds 16,000, every additional 1,000 HP increases DEF by a fixed amount, up to a maximum. This effect persists for 15s after Robin exits the Backstage Concerto state. The DEF bonus reaches its maximum when Robin's Max initial HP reaches 26,000. ...",
+      "shortDescription": "All squad members' DEF is increased based on Robin's initial HP.",
+      "target": "team",
+      "conditional": {
+        "type": "initialStatBased",
+        "basedOn": "hp",
+        "continuous": true,
+        "maxStat": 26000,
+        "perUnit": 1000,
+        "threshold": 16000,
+        "skillLevels": [
+          { "level": 1, "maxBonus": 470, "perUnitBonus": 47 },
+          { "level": 2, "maxBonus": 500, "perUnitBonus": 50 },
+          { "level": 3, "maxBonus": 530, "perUnitBonus": 53 },
+          { "level": 4, "maxBonus": 560, "perUnitBonus": 56 },
+          { "level": 5, "maxBonus": 590, "perUnitBonus": 59 },
+          { "level": 6, "maxBonus": 620, "perUnitBonus": 62 },
+          { "level": 7, "maxBonus": 650, "perUnitBonus": 65 },
+          { "level": 8, "maxBonus": 680, "perUnitBonus": 68 },
+          { "level": 9, "maxBonus": 710, "perUnitBonus": 71 },
+          { "level": 10, "maxBonus": 740, "perUnitBonus": 74 },
+          { "level": 11, "maxBonus": 770, "perUnitBonus": 77 },
+          { "level": 12, "maxBonus": 800, "perUnitBonus": 80 },
+          { "level": 13, "maxBonus": 830, "perUnitBonus": 83 },
+          { "level": 14, "maxBonus": 860, "perUnitBonus": 86 },
+          { "level": 15, "maxBonus": 890, "perUnitBonus": 89 },
+          { "level": 16, "maxBonus": 920, "perUnitBonus": 92 }
+        ],
+        "affectedStats": ["defFlatRaw"]
+      }
+    },
+
+    {
+      "id": "robin-core-polyphonic_resonance",
+      "source": "core",
+      "sourceId": "robin-core",
+      "label": "Polyphonic Resonance (Core Passive)",
+      "description": "When Robin uses certain skills, she grants all squad members varying amounts of Harmonic Shield based on her Max initial HP, lasting 15s. Repeatedly gaining Harmonic Shield allows characters to stack Shield and extend the duration of Harmonic Shield, up to a maximum of 60s. The total Shield cannot exceed 12% of Robin's Max initial HP. Each character's Harmonic Shield amount and duration are calculated independently. Whenever a squad member gains Harmonic Shield, they enter the Rousing Aria state, increasing their DMG by 20% for 20s. Repeated triggers reset the duration. ...",
+      "shortDescription": "All squad members' DMG is increased by 20% for 20s.",
+      "target": "team",
+      "damageBonuses": [{ "type": "global", "value": 0.2 }]
+    },
+
+    {
+      "id": "robin-core-polyphonic_resonance_2",
+      "source": "core",
+      "sourceId": "robin-core",
+      "label": "Polyphonic Resonance (Core Passive)",
+      "description": "... When entering the Backstage Concerto state, if Robin has Accent Beat, she consumes 1 Accent Beat, increasing both the DEF bonus provided by Guardian Aria and its maximum increase by an additional 25%. ...",
+      "shortDescription": "All squad members' DEF is further increased based on Robin's initial HP.",
+      "target": "team",
+      "conditional": {
+        "type": "initialStatBased",
+        "basedOn": "hp",
+        "continuous": true,
+        "maxStat": 26000,
+        "perUnit": 1000,
+        "threshold": 16000,
+        "skillLevels": [
+          { "level": 1, "maxBonus": 117.5, "perUnitBonus": 11.75 },
+          { "level": 2, "maxBonus": 125, "perUnitBonus": 12.5 },
+          { "level": 3, "maxBonus": 132.5, "perUnitBonus": 13.25 },
+          { "level": 4, "maxBonus": 140, "perUnitBonus": 14 },
+          { "level": 5, "maxBonus": 147.5, "perUnitBonus": 14.75 },
+          { "level": 6, "maxBonus": 155, "perUnitBonus": 15.5 },
+          { "level": 7, "maxBonus": 162.5, "perUnitBonus": 16.25 },
+          { "level": 8, "maxBonus": 170, "perUnitBonus": 17 },
+          { "level": 9, "maxBonus": 177.5, "perUnitBonus": 17.75 },
+          { "level": 10, "maxBonus": 185, "perUnitBonus": 18.5 },
+          { "level": 11, "maxBonus": 192.5, "perUnitBonus": 19.25 },
+          { "level": 12, "maxBonus": 200, "perUnitBonus": 20 },
+          { "level": 13, "maxBonus": 207.5, "perUnitBonus": 20.75 },
+          { "level": 14, "maxBonus": 215, "perUnitBonus": 21.5 },
+          { "level": 15, "maxBonus": 222.5, "perUnitBonus": 22.25 },
+          { "level": 16, "maxBonus": 230, "perUnitBonus": 23 }
+        ],
+        "affectedStats": ["defFlatRaw"]
+      }
+    },
+    {
+      "id": "robin-mindscape_1-life_is_like_a_song",
+      "source": "mindscape",
+      "sourceId": "robin-mindscape_1",
+      "label": "Life Is Like a Song (Mindscape Cinema N°1)",
+      "description": "When Robin uses Entry Skill: Moment of Starglow, she gains 2 stacks of Harmonic Protection, stacking up to 2 times. When granting Harmonic Shield, if Robin has Harmonic Protection, she consumes 1 stack of Harmonic Protection to grant all squad members a special Harmonic Shield. The special Harmonic Shield blocks one instance of DMG exceeding the current Shield amount before being removed. Upon entering the battlefield, Robin gains 2 stacks of Harmonic Protection. In Investigation Zone Mode, this effect can trigger once every 180s. Whenever Accent Beat is consumed, DMG dealt by all squad members ignores 20% of the target's DEF for 80s. Repeated triggers reset the duration.",
+      "shortDescription": "All squad members' DMG ignores 20% of the target's DEF for 80s.",
+      "target": "team",
+      "flat": {
+        "defShred": 0.2
+      }
+    },
+    {
+      "id": "robin-mindscape_2-talent_and_dedication",
+      "source": "mindscape",
+      "sourceId": "robin-mindscape_2",
+      "label": "Talent and Dedication (Mindscape Cinema N°2)",
+      "description": "When Robin uses an Aftershock, DMG dealt by all squad members ignores 15% of the enemy's All-Attribute DMG RES for 20s. Repeated triggers reset the duration.",
+      "shortDescription": "All squad members' DMG ignores 15% of the target's All-Attribute RES for 20s.",
+      "target": "team",
+      "perStack": {
+        "fireResShred": 0.15,
+        "iceResShred": 0.15,
+        "electricResShred": 0.15,
+        "physicalResShred": 0.15,
+        "etherResShred": 0.15,
+        "windResShred": 0.15
+      }
+    },
+    {
+      "id": "robin-mindscape_4-onstage_and_backstage",
+      "source": "mindscape",
+      "sourceId": "robin-mindscape_4",
+      "label": "Onstage and Backstage (Mindscape Cinema N°4)",
+      "description": "Robin's DMG increases by 10%. When using Special Attack: Songs in Harmony, if the skill upgrade is not triggered, it is instead upgraded to EX Special Attack: Seismic Chorus at no Energy cost. This effect can trigger once every 60s.",
+      "shortDescription": "Robin's DMG is increased by 10%.",
+      "target": "self",
+      "damageBonuses": [
+        {
+          "type": "global",
+          "value": 0.1
+        }
+      ]
+    },
+    {
+      "id": "robin-mindscape_6-the_sky_is_where_birds_belong",
+      "source": "mindscape",
+      "sourceId": "robin-mindscape_6",
+      "label": "The Sky Is Where Birds Belong (Mindscape Cinema N°6)",
+      "description": "EX Special Attack: Seismic Chorus is guaranteed to CRIT. The additional heavy attack DMG bonus based on Max HP for EX Special Attack: Seismic Chorus increases to 200% of its original value. Sharp DMG dealt by all squad members with Guardian Aria increases by 15%.",
+      "shortDescription": "All squad members' Sharp DMG is increased by 15%.",
+      "target": "team",
+      "perStack": { "sharpDmgBonus": 0.15 }
+    }
+  ],
+
+  "skills": {
+    "basicAttacks": [
+      {
+        "id": "robin-basic_attack-gentle_notes",
+        "name": "Gentle Notes (Basic Attack)",
+        "description": "Press [BASIC] to activate:\n\nPerforms up to three attacks forward, dealing Ether DMG.",
+        "skillType": "basic",
+        "statBase": "atk",
+        "hits": [
+          { "name": "1st-Hit DMG Multiplier", "damageType": "ether" },
+          { "name": "2nd-Hit DMG Multiplier", "damageType": "ether" },
+          { "name": "3rd-Hit DMG Multiplier", "damageType": "ether" }
+        ],
+        "levels": [
+          { "level": 1, "multipliers": [37.5, 44.0, 115.2] },
+          { "level": 2, "multipliers": [41.0, 48.0, 125.7] },
+          { "level": 3, "multipliers": [44.5, 52.0, 136.2] },
+          { "level": 4, "multipliers": [48.0, 56.0, 146.7] },
+          { "level": 5, "multipliers": [51.5, 60.0, 157.2] },
+          { "level": 6, "multipliers": [55.0, 64.0, 167.7] },
+          { "level": 7, "multipliers": [58.5, 68.0, 178.2] },
+          { "level": 8, "multipliers": [62.0, 72.0, 188.7] },
+          { "level": 9, "multipliers": [65.5, 76.0, 199.2] },
+          { "level": 10, "multipliers": [69.0, 80.0, 209.7] },
+          { "level": 11, "multipliers": [72.5, 84.0, 220.2] },
+          { "level": 12, "multipliers": [76.0, 88.0, 230.7] },
+          { "level": 13, "multipliers": [79.5, 92.0, 241.2] },
+          { "level": 14, "multipliers": [83.0, 96.0, 251.7] },
+          { "level": 15, "multipliers": [86.5, 100.0, 262.2] },
+          { "level": 16, "multipliers": [90.0, 104.0, 272.7] }
+        ]
+      }
+    ],
+
+    "dashAttacks": [
+      {
+        "id": "robin-dash_attack-musical_featherstep",
+        "name": "Musical Featherstep (Dash Attack)",
+        "description": "Press [BASIC] during a dodge to activate:\n\nAttacks ahead, dealing Ether DMG.",
+        "skillType": "dash",
+        "statBase": "atk",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
+        "levels": [
+          { "level": 1, "multipliers": [126.1] },
+          { "level": 2, "multipliers": [137.6] },
+          { "level": 3, "multipliers": [149.1] },
+          { "level": 4, "multipliers": [160.6] },
+          { "level": 5, "multipliers": [172.1] },
+          { "level": 6, "multipliers": [183.6] },
+          { "level": 7, "multipliers": [195.1] },
+          { "level": 8, "multipliers": [206.6] },
+          { "level": 9, "multipliers": [218.1] },
+          { "level": 10, "multipliers": [229.6] },
+          { "level": 11, "multipliers": [241.1] },
+          { "level": 12, "multipliers": [252.6] },
+          { "level": 13, "multipliers": [264.1] },
+          { "level": 14, "multipliers": [275.6] },
+          { "level": 15, "multipliers": [287.1] },
+          { "level": 16, "multipliers": [298.6] }
+        ]
+      }
+    ],
+
+    "dodgeCounters": [
+      {
+        "id": "robin-dodge_counter-twinkling_rhythm",
+        "name": "Twinkling Rhythm (Dodge Counter)",
+        "description": "Press [BASIC] during a [COUNTER] to activate:\n\nAttacks enemies ahead, dealing Ether DMG. Character is invulnerable while using this skill.",
+        "skillType": "counter",
+        "statBase": "atk",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
+        "levels": [
+          { "level": 1, "multipliers": [331.2] },
+          { "level": 2, "multipliers": [361.4] },
+          { "level": 3, "multipliers": [391.6] },
+          { "level": 4, "multipliers": [421.8] },
+          { "level": 5, "multipliers": [452.0] },
+          { "level": 6, "multipliers": [482.2] },
+          { "level": 7, "multipliers": [512.4] },
+          { "level": 8, "multipliers": [542.6] },
+          { "level": 9, "multipliers": [572.8] },
+          { "level": 10, "multipliers": [603.0] },
+          { "level": 11, "multipliers": [633.2] },
+          { "level": 12, "multipliers": [663.4] },
+          { "level": 13, "multipliers": [693.6] },
+          { "level": 14, "multipliers": [723.8] },
+          { "level": 15, "multipliers": [754.0] },
+          { "level": 16, "multipliers": [784.2] }
+        ]
+      }
+    ],
+
+    "quickAssists": [
+      {
+        "id": "robin-quick_assist-moment_of_starglow",
+        "name": "Moment of Starglow (Entry Skill)",
+        "description": "When Robin has at least 120 /bStarglow//b, hold [BASIC] or switch her onto the field during combat to consume 120 /bStarglow//b and activate:\n\nUnleashes a powerful energy blast against enemies ahead, dealing massive Ether DMG. Activating this skill counts as using a /bQuick Assist//b.\n\nUpon activation, Robin exits the /bBackstage Concerto//b state and grants all squad members /bHarmonic Shield//b equal to a percentage of her Max initial HP for 15s. After using this skill, the next character's /bQuick Assist//b is triggered.\n\nAfter using this skill, if Robin is switched out and is no longer the active Agent, she automatically uses /bSpecial Attack: All Voices Sing With Me//b. Character is invulnerable while using this skill.",
+        "skillType": "quickAssist",
+        "statBase": "atk",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
+        "levels": [
+          { "level": 1, "multipliers": [1484.0] },
+          { "level": 2, "multipliers": [1619.0] },
+          { "level": 3, "multipliers": [1754.0] },
+          { "level": 4, "multipliers": [1889.0] },
+          { "level": 5, "multipliers": [2024.0] },
+          { "level": 6, "multipliers": [2159.0] },
+          { "level": 7, "multipliers": [2294.0] },
+          { "level": 8, "multipliers": [2429.0] },
+          { "level": 9, "multipliers": [2564.0] },
+          { "level": 10, "multipliers": [2699.0] },
+          { "level": 11, "multipliers": [2834.0] },
+          { "level": 12, "multipliers": [2969.0] },
+          { "level": 13, "multipliers": [3104.0] },
+          { "level": 14, "multipliers": [3239.0] },
+          { "level": 15, "multipliers": [3374.0] },
+          { "level": 16, "multipliers": [3509.0] }
+        ]
+      },
+
+      {
+        "id": "robin-quick_assist-lastminute_entrance",
+        "name": "Last-Minute Entrance (Quick Assist)",
+        "description": "When the active character is launched, press [ASSIST] to activate:\n\nAttack enemies in front, dealing Ether DMG. Character is invulnerable while using this skill.",
+        "skillType": "quickAssist",
+        "statBase": "atk",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
+        "levels": [
+          { "level": 1, "multipliers": [37.4] },
+          { "level": 2, "multipliers": [40.8] },
+          { "level": 3, "multipliers": [44.2] },
+          { "level": 4, "multipliers": [47.6] },
+          { "level": 5, "multipliers": [51.0] },
+          { "level": 6, "multipliers": [54.4] },
+          { "level": 7, "multipliers": [57.8] },
+          { "level": 8, "multipliers": [61.2] },
+          { "level": 9, "multipliers": [64.6] },
+          { "level": 10, "multipliers": [68.0] },
+          { "level": 11, "multipliers": [71.4] },
+          { "level": 12, "multipliers": [74.8] },
+          { "level": 13, "multipliers": [78.2] },
+          { "level": 14, "multipliers": [81.6] },
+          { "level": 15, "multipliers": [85.0] },
+          { "level": 16, "multipliers": [88.4] }
+        ]
+      }
+    ],
+
+    "perfectAssists": null,
+
+    "assistFollowup": [
+      {
+        "id": "robin-assist_followup-shining_aid",
+        "name": "Shining Aid (Assist Follow-Up)",
+        "description": "Press [BASIC] after a [PERFECT] to activate:\n\nAttacks enemies ahead, dealing Ether DMG. Triggers the next character's /bQuick Assist//b upon activation.\n\nAfter using this skill, if Robin is switched out and is no longer the active Agent, she automatically uses /bSpecial Attack: All Voices Sing With Me//b and is invulnerable for the duration. Character is invulnerable while using this skill.",
+        "skillType": "followup",
+        "statBase": "atk",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
+        "levels": [
+          { "level": 1, "multipliers": [459.3] },
+          { "level": 2, "multipliers": [501.1] },
+          { "level": 3, "multipliers": [542.9] },
+          { "level": 4, "multipliers": [584.7] },
+          { "level": 5, "multipliers": [626.5] },
+          { "level": 6, "multipliers": [668.3] },
+          { "level": 7, "multipliers": [710.1] },
+          { "level": 8, "multipliers": [751.9] },
+          { "level": 9, "multipliers": [793.7] },
+          { "level": 10, "multipliers": [835.5] },
+          { "level": 11, "multipliers": [877.3] },
+          { "level": 12, "multipliers": [919.1] },
+          { "level": 13, "multipliers": [960.9] },
+          { "level": 14, "multipliers": [1002.7] },
+          { "level": 15, "multipliers": [1044.5] },
+          { "level": 16, "multipliers": [1086.3] }
+        ]
+      },
+
+      {
+        "id": "robin-assist_followup-perfect_rhythm",
+        "name": "Perfect Rhythm (Assist Follow-Up)",
+        "description": "Activates when another squad member uses a /bCounter Assist//b and successfully counters an enemy's /bControl Skill//b:\n\nFires a powerful sound wave forward, dealing Ether DMG. Character is invulnerable while using this skill.\n\n/bAssist Follow-Up: Perfect Rhythm//b is an Aftershock.",
+        "skillType": "followup",
+        "statBase": "atk",
+        "hits": [
+          {
+            "name": "DMG Multiplier",
+            "damageType": "ether",
+            "damageSubtype": "aftershock"
+          }
+        ],
+        "levels": [
+          { "level": 1, "multipliers": [159.0] },
+          { "level": 2, "multipliers": [173.5] },
+          { "level": 3, "multipliers": [188.0] },
+          { "level": 4, "multipliers": [202.5] },
+          { "level": 5, "multipliers": [217.0] },
+          { "level": 6, "multipliers": [231.5] },
+          { "level": 7, "multipliers": [246.0] },
+          { "level": 8, "multipliers": [260.5] },
+          { "level": 9, "multipliers": [275.0] },
+          { "level": 10, "multipliers": [289.5] },
+          { "level": 11, "multipliers": [304.0] },
+          { "level": 12, "multipliers": [318.5] },
+          { "level": 13, "multipliers": [333.0] },
+          { "level": 14, "multipliers": [347.5] },
+          { "level": 15, "multipliers": [362.0] },
+          { "level": 16, "multipliers": [376.5] }
+        ]
+      },
+
+      {
+        "id": "robin-assist_followup-neverending_harmony",
+        "name": "Neverending Harmony (Counter Assist)",
+        "description": "When Robin or the on-field character is about to be hit by certain enemies' /bControl Skills//b, press [ASSIST] to activate:\n\nEngages the enemy in a power struggle. Win the struggle to neutralize the enemy's /bControl Skill//b and deal Ether DMG.\n\nWhen pressing [ASSIST] to switch to the next character, Robin has a lower priority for triggering a /bCounter Assist//b. Grants 1 /bAccent Beat//b upon activation. Character is invulnerable while using this skill.",
+        "skillType": "followup",
+        "statBase": "atk",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
+        "levels": [
+          { "level": 1, "multipliers": [1211.7] },
+          { "level": 2, "multipliers": [1321.9] },
+          { "level": 3, "multipliers": [1432.1] },
+          { "level": 4, "multipliers": [1542.3] },
+          { "level": 5, "multipliers": [1652.5] },
+          { "level": 6, "multipliers": [1762.7] },
+          { "level": 7, "multipliers": [1872.9] },
+          { "level": 8, "multipliers": [1983.1] },
+          { "level": 9, "multipliers": [2093.3] },
+          { "level": 10, "multipliers": [2203.5] },
+          { "level": 11, "multipliers": [2313.7] },
+          { "level": 12, "multipliers": [2423.9] },
+          { "level": 13, "multipliers": [2534.1] },
+          { "level": 14, "multipliers": [2644.3] },
+          { "level": 15, "multipliers": [2754.5] },
+          { "level": 16, "multipliers": [2864.7] }
+        ]
+      }
+    ],
+
+    "specialAttacks": [
+      {
+        "id": "robin-special_attack-all_voices_sing_with_me",
+        "name": "All Voices Sing With Me (Special Attack)",
+        "description": "Press [SPECIAL] to activate, or automatically activates while remaining on the field when Robin is switched out and is no longer the active Agent after using /bEntry Skill: Moment of Starglow//b, /bUltimate: Stellar Concerto//b, /bChain Attack: Booming Beat//b, or /bAssist Follow-Up: Shining Aid//b:\n\nLeaps high into the air before unleashing an energy blast around herself, dealing Ether DMG. Manually activating this skill triggers the next character's /bQuick Assist//b.\n\nIf Robin is switched out and is no longer the active Agent after using this skill, or if the skill activates automatically, Robin enters the /bBackstage Concerto//b state for 80s. Repeated triggers reset the duration.\n\nAll squad members also gain /bHarmonic Shield//b equal to a percentage of Robin's Max initial HP for 15s.\n\nWhile Robin is in the /bBackstage Concerto//b state, she can only be actively switched in through /bEntry Skill: Moment of Starglow//b, /bChain Attack: Booming Beat//b, /bCounter Assist: Neverending Harmony//b, or a /bChain Parry//b. She exits the /bBackstage Concerto state//b upon switching in.\n\nWhile /bBackstage Concerto//b is active, all squad members gain the /bGuardian Aria//b effect, increasing their DEF. When Robin's initial Max HP exceeds 16,000, every additional 1,000 HP increases DEF by a fixed amount, up to a maximum. This effect persists for 15s after Robin exits the /bBackstage Concerto//b state.\n\nThe DEF bonus reaches its maximum when Robin's Max initial HP reaches 26,000.\n\nAnti-Interrupt Level is increased, and DMG taken is reduced by 40% when this skill is activated manually. Character is invulnerable when this skill activates automatically.",
+        "skillType": "special",
+        "statBase": "atk",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
+        "levels": [
+          { "level": 1, "multipliers": [169.2] },
+          { "level": 2, "multipliers": [184.6] },
+          { "level": 3, "multipliers": [200.0] },
+          { "level": 4, "multipliers": [215.4] },
+          { "level": 5, "multipliers": [230.8] },
+          { "level": 6, "multipliers": [246.2] },
+          { "level": 7, "multipliers": [261.6] },
+          { "level": 8, "multipliers": [277.0] },
+          { "level": 9, "multipliers": [292.4] },
+          { "level": 10, "multipliers": [307.8] },
+          { "level": 11, "multipliers": [323.2] },
+          { "level": 12, "multipliers": [338.6] },
+          { "level": 13, "multipliers": [354.0] },
+          { "level": 14, "multipliers": [369.4] },
+          { "level": 15, "multipliers": [384.8] },
+          { "level": 16, "multipliers": [400.2] }
+        ]
+      },
+
+      {
+        "id": "robin-special_attack-songs_in_harmony",
+        "name": "Songs in Harmony (Special Attack)",
+        "description": "While Robin is in the /bBackstage Concerto//b state, this skill activates when an attack from another active character in the squad hits an enemy:\n\nLaunches an attack forward, dealing Ether DMG. Upon activation, gains 20 /bStarglow//b and grants all squad members /bHarmonic Shield//b equal to a percentage of Robin's Max initial HP for 15s.\n\n/bSpecial Attack: Songs in Harmony//b is an Aftershock and can be triggered once every 10s. Character is invulnerable while using this skill.",
+        "skillType": "special",
+        "statBase": "atk",
+        "hits": [
+          {
+            "name": "DMG Multiplier",
+            "damageType": "ether",
+            "damageSubtype": "aftershock"
+          }
+        ],
+        "levels": [
+          { "level": 1, "multipliers": [140.0] },
+          { "level": 2, "multipliers": [152.8] },
+          { "level": 3, "multipliers": [165.6] },
+          { "level": 4, "multipliers": [178.4] },
+          { "level": 5, "multipliers": [191.2] },
+          { "level": 6, "multipliers": [204.0] },
+          { "level": 7, "multipliers": [216.8] },
+          { "level": 8, "multipliers": [229.6] },
+          { "level": 9, "multipliers": [242.4] },
+          { "level": 10, "multipliers": [255.2] },
+          { "level": 11, "multipliers": [268.0] },
+          { "level": 12, "multipliers": [280.8] },
+          { "level": 13, "multipliers": [293.6] },
+          { "level": 14, "multipliers": [306.4] },
+          { "level": 15, "multipliers": [319.2] },
+          { "level": 16, "multipliers": [332.0] }
+        ]
+      }
+    ],
+
+    "exSkills": [
+      {
+        "id": "robin-ex_special_attack-seismic_chorus",
+        "name": "Seismic Chorus (EX Special Attack)",
+        "description": "When using /bSpecial Attack: Songs in Harmony//b with at least 40 Energy, the skill is upgraded to /bEX Special Attack: Seismic Chorus//b:\n\nContinuously consumes a total of 40 Energy to unleash a powerful sound wave forward, dealing massive Ether DMG. Robin's heavy attack DMG is additionally increased based on a percentage of her Max HP.\n\nUpon activation, gains 20 /bStarglow//b and grants all squad members /bHarmonic Shield//b equal to a percentage of Robin's Max initial HP for 15s.\n\n/bEX Special Attack: Seismic Chorus//b is an Aftershock. Character is invulnerable while using this skill.",
+        "skillType": "ex",
+        "statBase": "atk",
+        "hits": [
+          {
+            "name": "DMG Multiplier",
+            "damageType": "ether",
+            "damageSubtype": "aftershock"
+          }
+        ],
+        "levels": [
+          { "level": 1, "multipliers": [518.0] },
+          { "level": 2, "multipliers": [565.1] },
+          { "level": 3, "multipliers": [612.2] },
+          { "level": 4, "multipliers": [659.3] },
+          { "level": 5, "multipliers": [706.4] },
+          { "level": 6, "multipliers": [753.5] },
+          { "level": 7, "multipliers": [800.6] },
+          { "level": 8, "multipliers": [847.7] },
+          { "level": 9, "multipliers": [894.8] },
+          { "level": 10, "multipliers": [941.9] },
+          { "level": 11, "multipliers": [989.0] },
+          { "level": 12, "multipliers": [1036.1] },
+          { "level": 13, "multipliers": [1083.2] },
+          { "level": 14, "multipliers": [1130.3] },
+          { "level": 15, "multipliers": [1177.4] },
+          { "level": 16, "multipliers": [1224.5] }
+        ]
+      }
+    ],
+
+    "chainAttacks": [
+      {
+        "id": "robin-chain_attack-booming_beat",
+        "name": "Booming Beat (Chain Attack)",
+        "description": "When a [CHAIN] is triggered, select the character to activate:\n\nFires a powerful sound wave forward, dealing massive Ether DMG. After using this skill, the next character's /bQuick Assist//b is triggered.\n\nAfter using this skill, if Robin is switched out and is no longer the active Agent, she automatically uses /bSpecial Attack: All Voices Sing With Me//b and is invulnerable for the duration. Character is invulnerable while using this skill.",
+        "skillType": "chain",
+        "statBase": "atk",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
+        "levels": [
+          { "level": 1, "multipliers": [689.3] },
+          { "level": 2, "multipliers": [752.0] },
+          { "level": 3, "multipliers": [814.7] },
+          { "level": 4, "multipliers": [877.4] },
+          { "level": 5, "multipliers": [940.1] },
+          { "level": 6, "multipliers": [1002.8] },
+          { "level": 7, "multipliers": [1065.5] },
+          { "level": 8, "multipliers": [1128.2] },
+          { "level": 9, "multipliers": [1190.9] },
+          { "level": 10, "multipliers": [1253.6] },
+          { "level": 11, "multipliers": [1316.3] },
+          { "level": 12, "multipliers": [1379.0] },
+          { "level": 13, "multipliers": [1441.7] },
+          { "level": 14, "multipliers": [1504.4] },
+          { "level": 15, "multipliers": [1567.1] },
+          { "level": 16, "multipliers": [1629.8] }
+        ]
+      }
+    ],
+
+    "ultimate": [
+      {
+        "id": "robin-ultimate-stellar_concerto",
+        "name": "Stellar Concerto (Ultimate)",
+        "description": "When Decibel Rating is at Maximum, press [ULTIMATE] to activate:\n\nUnleashes a powerful energy blast, dealing massive Ether DMG. Upon activation, gains 1 /bAccent Beat//b, and all /bArmorer//b characters in the squad recover a fixed 20 /bSharpness//b.\n\nAfter using this skill, the next character's /bQuick Assist//b is triggered.\n\nAfter using this skill, if Robin is switched out and is no longer the active Agent, she automatically uses /bSpecial Attack: All Voices Sing With Me//b and is invulnerable for the duration. Character is invulnerable while using this skill.",
+        "skillType": "ultimate",
+        "statBase": "atk",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
+        "levels": [
+          { "level": 1, "multipliers": [2282.1] },
+          { "level": 2, "multipliers": [2489.6] },
+          { "level": 3, "multipliers": [2697.1] },
+          { "level": 4, "multipliers": [2904.6] },
+          { "level": 5, "multipliers": [3112.1] },
+          { "level": 6, "multipliers": [3319.6] },
+          { "level": 7, "multipliers": [3527.1] },
+          { "level": 8, "multipliers": [3734.6] },
+          { "level": 9, "multipliers": [3942.1] },
+          { "level": 10, "multipliers": [4149.6] },
+          { "level": 11, "multipliers": [4357.1] },
+          { "level": 12, "multipliers": [4564.6] },
+          { "level": 13, "multipliers": [4772.1] },
+          { "level": 14, "multipliers": [4979.6] },
+          { "level": 15, "multipliers": [5187.1] },
+          { "level": 16, "multipliers": [5394.6] }
+        ]
+      }
+    ],
+
+    "mindscapeAbilities": [
+      {
+        "id": "robin-ex_special_attack-seismic_chorus_additonal_dmg",
+        "name": "Seismic Chorus - Additional DMG (EX Special Attack)",
+        "description": "When using /bSpecial Attack: Songs in Harmony//b with at least 40 Energy, the skill is upgraded to /bEX Special Attack: Seismic Chorus//b:\n\nContinuously consumes a total of 40 Energy to unleash a powerful sound wave forward, dealing massive Ether DMG. Robin's heavy attack DMG is additionally increased based on a percentage of her Max HP.\n\nUpon activation, gains 20 /bStarglow//b and grants all squad members /bHarmonic Shield//b equal to a percentage of Robin's Max initial HP for 15s.\n\n/bEX Special Attack: Seismic Chorus//b is an Aftershock. Character is invulnerable while using this skill.",
+        "skillType": "ex",
+        "statBase": "hp",
+        "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
+        "levels": [
+          { "level": 1, "multipliers": [52.0] },
+          { "level": 2, "multipliers": [60.0] },
+          { "level": 3, "multipliers": [68.0] },
+          { "level": 4, "multipliers": [76.0] },
+          { "level": 5, "multipliers": [84.0] },
+          { "level": 6, "multipliers": [92.0] },
+          { "level": 7, "multipliers": [100.0] },
+          { "level": 8, "multipliers": [108.0] },
+          { "level": 9, "multipliers": [116.0] },
+          { "level": 10, "multipliers": [124.0] },
+          { "level": 11, "multipliers": [132.0] },
+          { "level": 12, "multipliers": [140.0] },
+          { "level": 13, "multipliers": [148.0] },
+          { "level": 14, "multipliers": [156.0] },
+          { "level": 15, "multipliers": [164.0] },
+          { "level": 16, "multipliers": [172.0] }
+        ]
+      }
+    ]
+  }
+}

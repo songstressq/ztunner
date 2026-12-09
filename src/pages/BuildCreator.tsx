@@ -27,6 +27,7 @@ import CustomBaseStatsModal from "@/components/CustomBaseStatsModal";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import Footer from "@/components/Footer";
 import { useSession } from "@/context/SessionContext";
+import { getAgentModalIcon } from "@/utils/agentIcons";
 
 export default function BuildCreator() {
   const ATTRIBUTE_COLORS: Record<string, string> = {
@@ -683,7 +684,7 @@ export default function BuildCreator() {
                   .map((a) => ({
                     id: a.id,
                     name: a.name,
-                    img: `/resources/images/agents/icons/${a.id} (2).png`,
+                    ...getAgentModalIcon(a.id),
                   })),
               },
               {
@@ -693,7 +694,7 @@ export default function BuildCreator() {
                   .map((a) => ({
                     id: a.id,
                     name: a.name,
-                    img: `/resources/images/agents/icons/${a.id} (2).png`,
+                    ...getAgentModalIcon(a.id),
                   })),
               },
               {
@@ -703,7 +704,7 @@ export default function BuildCreator() {
                   .map((a) => ({
                     id: a.id,
                     name: a.name,
-                    img: `/resources/images/agents/icons/${a.id} (2).png`,
+                    ...getAgentModalIcon(a.id),
                   })),
               },
               {
@@ -713,7 +714,7 @@ export default function BuildCreator() {
                   .map((a) => ({
                     id: a.id,
                     name: a.name,
-                    img: `/resources/images/agents/icons/${a.id} (2).png`,
+                    ...getAgentModalIcon(a.id),
                   })),
               },
               {
@@ -723,7 +724,7 @@ export default function BuildCreator() {
                   .map((a) => ({
                     id: a.id,
                     name: a.name,
-                    img: `/resources/images/agents/icons/${a.id} (2).png`,
+                    ...getAgentModalIcon(a.id),
                   })),
               },
               {
@@ -733,7 +734,7 @@ export default function BuildCreator() {
                   .map((a) => ({
                     id: a.id,
                     name: a.name,
-                    img: `/resources/images/agents/icons/${a.id} (2).png`,
+                    ...getAgentModalIcon(a.id),
                   })),
               },
               {
@@ -743,7 +744,7 @@ export default function BuildCreator() {
                   .map((a) => ({
                     id: a.id,
                     name: a.name,
-                    img: `/resources/images/agents/icons/${a.id} (2).png`,
+                    ...getAgentModalIcon(a.id),
                   })),
               },
             ]}

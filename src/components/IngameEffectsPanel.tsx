@@ -19,6 +19,7 @@ import DynamicStatToggle from "./DynamicStatToggle";
 import SlotReferenceToggle from "./SlotReferenceToggle";
 import ConditionalStatToggle from "./ConditionalStatToggle";
 import { InfoTooltip } from "./InfoTooltip";
+import { getAgentIconSrc } from "@/utils/agentIcons";
 
 interface Props {
   agent: Agent;
@@ -1052,7 +1053,7 @@ const IngameEffectsPanel = ({
                           {ownerAgentId && (
                             <div className="ingame_toggle-agent_icon">
                               <img
-                                src={`/resources/images/agents/icons/${ownerAgentId}.png`}
+                                src={getAgentIconSrc(ownerAgentId)}
                                 alt={ownerName}
                                 style={{
                                   width: "32px",
@@ -1329,7 +1330,7 @@ const IngameEffectsPanel = ({
                         {effect.ownerAgentId && (
                           <div className="ingame_toggle-agent_icon">
                             <img
-                              src={`/resources/images/agents/icons/${effect.ownerAgentId}.png`}
+                              src={getAgentIconSrc(effect.ownerAgentId)}
                               alt={
                                 effect.ownerDisplayName || effect.ownerAgentId
                               }

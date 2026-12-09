@@ -90,7 +90,7 @@
       "sourceId": "claret_flint-core",
       "label": "Bloodline Legacy (Additional Ability)",
       "description": "... When Claret or another squad member triggers Maim, all Armorer Agents in the squad enter Remnant Edge. While in the Remnant Edge state, Laceration DMG is increased by 25%, lasting 40s. Triggering Remnant Edge again refreshes its duration.",
-      "shortDescription": "Armorers' Laceration DMG is increased by 25% for 40s.",
+      "shortDescription": "Armorers Agents' Laceration DMG is increased by 25% for 40s.",
       "target": "team",
       "flat": { "lacerationDmg": 0.25 },
       "requiresSpecialty": "Armorer"

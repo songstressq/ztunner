@@ -1,4 +1,5 @@
 import { InfoTooltip } from "./InfoTooltip";
+import { getAgentIconSrc } from "@/utils/agentIcons";
 
 interface Props {
   enabled: boolean;
@@ -39,7 +40,7 @@ const SeedVanguardSelector = ({
             {ownerAgentId && (
               <div className="ingame_toggle-agent_icon">
                 <img
-                  src={`/resources/images/agents/icons/${ownerAgentId}.png`}
+                  src={getAgentIconSrc(ownerAgentId)}
                   alt={ownerDisplayName || ownerAgentId}
                   title={ownerDisplayName || ownerAgentId}
                 />

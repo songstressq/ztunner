@@ -141,6 +141,14 @@
   padding-bottom: 0;
 }
 
+.slot-agent_card-block::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+}
+
 .slot-agent_card-block img {
   min-height: var(--home-1082_1px);
   object-fit: cover;

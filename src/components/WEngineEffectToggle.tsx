@@ -6,6 +6,7 @@ import {
   formatStatValue,
   formatDamageBonusLabel,
 } from "@/utils/statFormatters";
+import { getAgentIconSrc } from "@/utils/agentIcons";
 
 interface Props {
   effect: IngameEffect;
@@ -177,7 +178,7 @@ const WEngineEffectToggle = ({
           {showOwnerIcon && (ownerAgentId || effect.ownerAgentId) && (
             <div className="ingame_toggle-agent_icon">
               <img
-                src={`/resources/images/agents/icons/${ownerAgentId || effect.ownerAgentId}.png`}
+                src={getAgentIconSrc(ownerAgentId || effect.ownerAgentId)}
                 alt={
                   ownerDisplayName ||
                   effect.ownerDisplayName ||

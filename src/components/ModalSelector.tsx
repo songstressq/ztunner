@@ -5,6 +5,7 @@ export interface ModalOption {
   id: string | number;
   name: string;
   img?: string;
+  fallbackImg?: string;
 }
 
 export interface ModalSection {
@@ -89,6 +90,16 @@ export default function ModalSelector({
                             src={opt.img}
                             alt={opt.name}
                             className="modal-main_section-card-image"
+                            onError={(e) => {
+                              const el = e.currentTarget;
+                              if (
+                                opt.fallbackImg &&
+                                el.dataset.fallback !== "1"
+                              ) {
+                                el.dataset.fallback = "1";
+                                el.src = opt.fallbackImg;
+                              }
+                            }}
                           />
                         )}
                         <p className="modal-main_section-card-name">
@@ -113,6 +124,16 @@ export default function ModalSelector({
                           src={opt.img}
                           alt={opt.name}
                           className="modal-main_section-card-image"
+                          onError={(e) => {
+                            const el = e.currentTarget;
+                            if (
+                              opt.fallbackImg &&
+                              el.dataset.fallback !== "1"
+                            ) {
+                              el.dataset.fallback = "1";
+                              el.src = opt.fallbackImg;
+                            }
+                          }}
                         />
                       )}
                       <p className="modal-main_section-card-name">{opt.name}</p>

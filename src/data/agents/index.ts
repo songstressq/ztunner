@@ -39,6 +39,7 @@ import pulchra from "./stun/pulchra_fellini.json"; //ok
 import pyrois from "./attack/pyrois.json"; //ok
 import qingyi from "./stun/qingyi.json"; //ok
 import remielle from "./anomaly/remielle_dan.json";
+import robin from "./defense/robin.json";
 import roxy from "./stun/roxy_ifrita_pryce.json";
 import seed from "./attack/seed.json"; //ok
 import seth from "./defense/seth_lowell.json"; //ok
@@ -47,6 +48,7 @@ import sanby from "./attack/soldier_0_anby.json"; //ok
 import severian from "./attack/severian_lowell.json";
 import soldier_11 from "./attack/soldier_11.json"; //ok
 import soukaku from "./support/soukaku.json"; //ok
+import sunbringer from "./armorer/sunbringer.json";
 import silly from "./rupture/starlight_billy_kid.json"; //ok
 import sunna from "./support/sunna.json"; //ok
 import trigger from "./stun/trigger.json"; //ok
@@ -108,6 +110,7 @@ export const agents: Agent[] = [
   pyrois as Agent, //✅
   qingyi as Agent, //✅
   remielle as Agent, //✅
+  robin as Agent,
   rina as Agent, //✅
   roxy as Agent,
   seed as Agent, //✅
@@ -117,6 +120,7 @@ export const agents: Agent[] = [
   severian as Agent,
   soldier_11 as Agent, //✅
   soukaku as Agent, //✅
+  sunbringer as Agent,
   silly as Agent, //✅
   sunna as Agent, //✅
   trigger as Agent, //✅

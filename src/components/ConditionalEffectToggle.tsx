@@ -2,6 +2,7 @@ import type { IngameEffect } from "@/types/IngameEffect";
 import { useState, useEffect } from "react";
 import { InfoTooltip } from "./InfoTooltip";
 import { formatStatName, formatStatValue } from "@/utils/statFormatters";
+import { getAgentIconSrc } from "@/utils/agentIcons";
 
 interface Props {
   effect: IngameEffect;
@@ -210,8 +211,8 @@ const ConditionalEffectToggle = ({
       perUnit = 1,
       skillLevels,
       threshold = 0,
+      continuous = false,
     } = effect.conditional;
-
     const currentLevel =
       skillLevels?.find((l) => l.level === skillLevel) || skillLevels?.[0];
     if (!currentLevel)
@@ -231,12 +232,14 @@ const ConditionalEffectToggle = ({
     if (maxStat !== Infinity) {
       excessStat = Math.min(excessStat, maxStat);
     }
-    const units = Math.round(excessStat / perUnit);
-
+    const units = continuous
+      ? excessStat / perUnit
+      : Math.round(excessStat / perUnit);
     const fromStat = units * perUnitBonus;
     const total = levelBaseBonus + fromStat;
-    const finalTotal =
+    const cappedTotal =
       maxBonus !== Infinity ? Math.min(total, maxBonus) : total;
+    const finalTotal = continuous ? Math.round(cappedTotal) : cappedTotal;
     const maxReached = finalTotal >= maxBonus;
 
     const affectedStat =
@@ -371,7 +374,7 @@ const ConditionalEffectToggle = ({
           {showOwnerIcon && effect.ownerAgentId && (
             <div className="ingame_toggle-agent_icon">
               <img
-                src={`/resources/images/agents/icons/${effect.ownerAgentId}.png`}
+                src={getAgentIconSrc(effect.ownerAgentId)}
                 alt={effect.ownerDisplayName || effect.ownerAgentId}
                 title={effect.ownerDisplayName}
               />

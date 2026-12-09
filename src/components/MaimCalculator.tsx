@@ -7,6 +7,8 @@ import type { AnomalyBonuses } from "@/utils/anomalyBonusCollector";
 import NeonSelect from "@/components/NeonSelect";
 import { calculateElementalResistance } from "@/utils/resistanceCalculator";
 import type { CalculatorUIState } from "@/context/SessionContext";
+import { calculateTotalDefShred } from "@/utils/defShredCalculator";
+import { getAnomalyIconName } from "@/utils/agentIcons";
 
 interface Props {
   agent: Agent;
@@ -164,7 +166,21 @@ export default function MaimCalculator({
     const enemyDef = selectedEnemy.stats.def;
     const penRatio = unifiedStats.penRatio || 0;
     const penFlat = unifiedStats.pen || 0;
-    const defenseAfterPenRatio = enemyDef * (1 - penRatio);
+
+    const effectDefShred = calculateTotalDefShred(activeEffects, false);
+    const wEngineDefShred =
+      (unifiedStats as any)._defShredBonus ||
+      (unifiedStats as any)._defShred ||
+      0;
+    const skillTypeDefShred =
+      damageBonuses._defShredBySkillType?.[selectedSkill.skillType] || 0;
+    const defShred = Math.min(
+      effectDefShred + wEngineDefShred + skillTypeDefShred,
+      1,
+    );
+
+    const defenseAfterShred = enemyDef * (1 - defShred);
+    const defenseAfterPenRatio = defenseAfterShred * (1 - penRatio);
     const defenseAfterPen = Math.max(0, defenseAfterPenRatio - penFlat);
     const defMultiplier = ALC / (ALC + defenseAfterPen);
 
@@ -219,6 +235,7 @@ export default function MaimCalculator({
 
     return {
       base,
+      defShred,
       defenseAfterPen,
       defMultiplier,
       dmgMod,
@@ -388,8 +405,11 @@ export default function MaimCalculator({
               <div className="anomaly-grid-header">
                 <div className="anomaly-title-with-icon">
                   <img
-                    src="/resources/images/icons/attributes/Electric.png"
-                    alt="Electric"
+                    src={`/resources/images/icons/attributes/${getAnomalyIconName(
+                      agent.anomalyAttribute?.type,
+                      agent.attribute || "Electric",
+                    )}.png`}
+                    alt={agent.anomalyAttribute?.type || agent.attribute}
                     className="anomaly-attribute-icon"
                   />
                   <span className="anomaly-title-text">
@@ -434,6 +454,8 @@ export default function MaimCalculator({
                     <span className="calc-label">DEF Multiplier</span>
                     <span className="calc-detail">
                       {ALC} / ({ALC} + {formatNumber(result.defenseAfterPen)})
+                      {result.defShred > 0 &&
+                        ` · DEF Shred ${(result.defShred * 100).toFixed(0)}%`}
                     </span>
                   </div>
                   <div className="anomaly-row-cell before">
@@ -562,7 +584,10 @@ export default function MaimCalculator({
                 <div className="anomaly-total-cell step">☑</div>
                 <div className="anomaly-total-cell calculation">
                   <span className="total-label">Final Maim DMG</span>
-                  <span className="total-target">vs {selectedEnemy.name}</span>
+                  <span className="total-target">
+                    vs {selectedEnemy.name} (DEF:{" "}
+                    {Math.round(result.defenseAfterPen).toLocaleString()})
+                  </span>
                 </div>
                 <div className="anomaly-total-cell before" />
                 <div className="anomaly-total-cell arrow">=</div>

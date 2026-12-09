@@ -1182,6 +1182,28 @@
       "notes": null
     },
     {
+      "id": "special_antiriotboo",
+      "name": "Special Anti-Riotboo",
+      "level": 60,
+      "type": "boss",
+      "enemyType": "Machines",
+      "description": "During combat, the Special Anti-Riotboo can unleash a series of consecutive melee attacks. Use Defensive Assist before it strikes to interrupt its assault.",
+      "stats": {
+        "def": 683,
+        "defBase": 683,
+        "stunDmgMultiplier": 0.25,
+        "fireResistance": -0.2,
+        "iceResistance": 0.0,
+        "electricResistance": 0.0,
+        "physicalResistance": 0.0,
+        "etherResistance": 0.0,
+        "windResistance": -0.2,
+        "critResistance": 0.0
+      },
+      "notes": null
+    },
+
+    {
       "id": "sweeper",
       "name": "Sweeper",
       "level": 60,

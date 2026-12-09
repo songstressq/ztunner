@@ -1,5 +1,6 @@
 import type { IngameEffect } from "@/types/IngameEffect";
 import { InfoTooltip } from "./InfoTooltip";
+import { getAgentIconSrc } from "@/utils/agentIcons";
 
 interface Props {
   effect: IngameEffect;
@@ -51,7 +52,7 @@ const SlotTargetedEffectToggle = ({
             {showOwnerIcon && (ownerAgentId || effect.ownerAgentId) && (
               <div className="ingame_toggle-agent_icon">
                 <img
-                  src={`/resources/images/agents/icons/${ownerAgentId || effect.ownerAgentId}.png`}
+                  src={getAgentIconSrc(ownerAgentId || effect.ownerAgentId)}
                   alt={
                     ownerDisplayName ||
                     effect.ownerDisplayName ||

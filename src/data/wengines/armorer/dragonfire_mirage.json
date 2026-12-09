@@ -1,0 +1,157 @@
+{
+  "id": "dragonfire_mirage",
+  "name": "Dragonfire Mirage",
+  "rarity": "S",
+  "specialty": "Armorer",
+
+  "baseStatType": "DEF",
+  "advancedStatType": "DEF%",
+
+  "stats": {
+    "base": 446,
+    "advanced": 0.48
+  },
+
+  "ingameEffects": [
+    {
+      "id": "dragonfire_mirage-scorching_breath-crit_rate",
+      "source": "wEngine",
+      "sourceId": "dragonfire_mirage",
+      "label": "Scorching Breath (W-Engine Passive)",
+      "description": "CRIT Rate is increased. When the equipper activates an EX Special Attack or enters combat, their Fire DMG increases by a percentage and their Fire Sharp DMG increases by a percentage for 25s. Repeated triggers reset the duration.",
+      "shortDescription": "The equipper's CRIT Rate is increased.",
+      "target": "self",
+      "wEngineOverclock": {
+        "levels": [
+          {
+            "level": 1,
+            "baseStats": {
+              "critRate": 0.2
+            }
+          },
+          {
+            "level": 2,
+            "baseStats": {
+              "critRate": 0.22
+            }
+          },
+          {
+            "level": 3,
+            "baseStats": {
+              "critRate": 0.24
+            }
+          },
+          {
+            "level": 4,
+            "baseStats": {
+              "critRate": 0.26
+            }
+          },
+          {
+            "level": 5,
+            "baseStats": {
+              "critRate": 0.28
+            }
+          }
+        ],
+        "stackMultiplier": false
+      },
+      "condition": {
+        "requiresSpecialty": "Armorer"
+      }
+    },
+
+    {
+      "id": "dragonfire_mirage-scorching_breath-fire_dmg_fire_sharp_dmg",
+      "source": "wEngine",
+      "sourceId": "dragonfire_mirage",
+      "label": "Scorching Breath (W-Engine Passive)",
+      "description": "CRIT Rate is increased. When the equipper activates an EX Special Attack or enters combat, their Fire DMG increases by a percentage and their Fire Sharp DMG increases by a percentage for 25s. Repeated triggers reset the duration.",
+      "shortDescription": "The equipper's Fire DMG and Fire Sharp DMG are increased for 25s.",
+      "target": "self",
+      "wEngineOverclock": {
+        "levels": [
+          {
+            "level": 1,
+            "damageBonuses": [
+              {
+                "type": "element",
+                "element": "fire",
+                "value": 0.2
+              },
+              {
+                "type": "elementSharpDmg",
+                "element": "fire",
+                "value": 0.1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "damageBonuses": [
+              {
+                "type": "element",
+                "element": "fire",
+                "value": 0.23
+              },
+              {
+                "type": "elementSharpDmg",
+                "element": "fire",
+                "value": 0.115
+              }
+            ]
+          },
+          {
+            "level": 3,
+            "damageBonuses": [
+              {
+                "type": "element",
+                "element": "fire",
+                "value": 0.26
+              },
+              {
+                "type": "elementSharpDmg",
+                "element": "fire",
+                "value": 0.13
+              }
+            ]
+          },
+          {
+            "level": 4,
+            "damageBonuses": [
+              {
+                "type": "element",
+                "element": "fire",
+                "value": 0.29
+              },
+              {
+                "type": "elementSharpDmg",
+                "element": "fire",
+                "value": 0.145
+              }
+            ]
+          },
+          {
+            "level": 5,
+            "damageBonuses": [
+              {
+                "type": "element",
+                "element": "fire",
+                "value": 0.32
+              },
+              {
+                "type": "elementSharpDmg",
+                "element": "fire",
+                "value": 0.16
+              }
+            ]
+          }
+        ],
+        "stackMultiplier": false
+      },
+      "condition": {
+        "requiresSpecialty": "Armorer"
+      }
+    }
+  ]
+}

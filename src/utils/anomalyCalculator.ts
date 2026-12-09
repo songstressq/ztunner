@@ -66,6 +66,8 @@ export function calculateAnomalyDamage({
     };
   }
 
+  const damageAttribute = (definition.parentAttribute ??
+    attribute) as AttributeType;
   const baseDamage = stats.atk * definition.baseMultiplier;
   const apMultiplier = stats.anomalyProficiency / 100;
   const damageWithAP = baseDamage * apMultiplier;
@@ -87,7 +89,7 @@ export function calculateAnomalyDamage({
     assaultCritDmgTotal = damageBonuses.assaultCritDmgTotal;
     realDamage = calculateRealDamage(
       Math.round(damageAfterStun),
-      attribute,
+      damageAttribute,
       undefined,
       skillId,
       "anomaly",
@@ -104,7 +106,7 @@ export function calculateAnomalyDamage({
     );
     realCritDamage = calculateRealDamage(
       Math.round(damageAfterStun * (1 + assaultCritDmgTotal)),
-      attribute,
+      damageAttribute,
       undefined,
       skillId,
       "anomaly",
@@ -122,7 +124,7 @@ export function calculateAnomalyDamage({
   } else {
     realDamage = calculateRealDamage(
       Math.round(damageAfterStun),
-      attribute,
+      damageAttribute,
       undefined,
       skillId,
       "anomaly",
@@ -150,7 +152,7 @@ export function calculateAnomalyDamage({
     anomalyCritDmgOwner = damageBonuses.anomalyCritDmgOwner;
     realAnomalyCritDamage = calculateRealDamage(
       Math.round(damageAfterStun * (1 + anomalyCritDmgTotal)),
-      attribute,
+      damageAttribute,
       undefined,
       skillId,
       "anomaly",

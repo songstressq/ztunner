@@ -41,7 +41,8 @@ import box_cutter from "./stun/box_cutter.json"; //Pulchra
 import sol_exuvia from "./attack/sol_exuvia.json"; //Pyrois
 import ice_jade_teapot from "./stun/ice_jade_teapot.json"; //Qingyi
 import ode_of_resurrected_wings from "./anomaly/ode_of_resurrected_wings.json"; //Remielle
-import crimson_moon_casket from "./stun/crimson_moon_casket.json";
+import iridescent_starsong from "./defense/iridescent_starsong.json"; //Robin
+import crimson_moon_casket from "./stun/crimson_moon_casket.json"; //Roxy
 import cordis_germina from "./attack/cordis_germina.json"; //Seed
 import peacekeeper_specialized from "./defense/peacekeeper_specialized.json"; //Seth
 import incarcerating_grip from "./attack/incarcerating_grip.json"; //Severian
@@ -50,6 +51,7 @@ import severed_innocence from "./attack/severed_innocence.json"; //Soldier 0 - A
 import the_brimstone from "./attack/the_brimstone.json"; //Soldier 11
 import bashful_demon from "./support/bashful_demon.json"; //Soukaku
 import starlight_rider_faceplate from "./rupture/starlight_rider_faceplate.json"; //Starlight - Billy Kid
+import dragonfire_mirage from "./armorer/dragonfire_mirage.json"; //Sunbringer
 import thoughtbop from "./support/thoughtbop.json"; //Sunna
 import spectral_gaze from "./stun/spectral_gaze.json"; //Trigger
 import timeweaver from "./anomaly/timeweaver.json"; //Yanagi
@@ -132,6 +134,7 @@ export const wEngines: WEngine[] = [
   sol_exuvia as WEngine,
   ice_jade_teapot as WEngine, //✅
   ode_of_resurrected_wings as WEngine,
+  iridescent_starsong as WEngine,
   crimson_moon_casket as WEngine,
   cordis_germina as WEngine, //✅
   peacekeeper_specialized as WEngine,
@@ -141,6 +144,7 @@ export const wEngines: WEngine[] = [
   the_brimstone as WEngine, //✅
   bashful_demon as WEngine, //✅
   starlight_rider_faceplate as WEngine,
+  dragonfire_mirage as WEngine,
   thoughtbop as WEngine, //✅
   spectral_gaze as WEngine, //✅
   timeweaver as WEngine, //✅

@@ -30,6 +30,7 @@ import SkillsProfileModal from "@/components/SkillsProfileModal";
 import CustomPrompt from "@/components/CustomPrompt";
 import gameModesData from "@/data/gameModes.json";
 import { useAnalytics } from "@/hooks/useAnalytics";
+import { syncAgentSkins } from "@/utils/agentIcons";
 
 const DamageSimulator = () => {
   const [builds, setBuilds] = useState<SavedBuild[]>([]);
@@ -39,6 +40,7 @@ const DamageSimulator = () => {
   const { homeSession, setHomeSession } = useSession();
   const gameModeEffectId = homeSession.gameModeEffectId;
   const selectedBuildIds = homeSession.selectedBuildIds;
+  syncAgentSkins(builds, selectedBuildIds);
   const activeEffectsByBuild = homeSession.activeEffectsByBuild;
   const teamEffects = homeSession.teamEffects;
   const seedVanguardEffects = homeSession.seedVanguardEffects;
@@ -634,11 +636,17 @@ const DamageSimulator = () => {
     if (!hasAnyAgent) {
       return "#afafaf";
     }
-    const armorerSlot = teamSlotsInfo.find(
-      (slot) => slot.agent && slot.specialty?.toLowerCase() === "armorer",
+    const armorerSlots = teamSlotsInfo.filter(
+      (slot) =>
+        slot.agent && slot.specialty?.toLowerCase() === "armorer" && slot.stats,
     );
-    if (armorerSlot?.agent?.themeColor) {
-      return armorerSlot.agent.themeColor;
+    if (armorerSlots.length > 0) {
+      const bestArmorer = armorerSlots.reduce((best, current) =>
+        (current.stats?.def || 0) > (best.stats?.def || 0) ? current : best,
+      );
+      if (bestArmorer.agent?.themeColor) {
+        return bestArmorer.agent.themeColor;
+      }
     }
     const prioritySpecialties = ["anomaly", "attack", "rupture"];
     const prioritySlots = teamSlotsInfo.filter(
@@ -1275,17 +1283,26 @@ const DamageSimulator = () => {
               <p style={getRecommendedStyle("Anomaly Mastery")}>
                 Anomaly Mastery: {Math.floor(stats.anomalyMastery)}
               </p>
-              <p style={getRecommendedStyle("PEN Ratio")}>
+              <p
+                className={agent.specialty === "Rupture" ? "stat-disabled" : ""}
+                style={getRecommendedStyle("PEN Ratio")}
+              >
                 PEN Ratio: {formatPercent(stats.penRatio)}
               </p>
-              <p style={getRecommendedStyle("PEN")}>
+              <p
+                className={agent.specialty === "Rupture" ? "stat-disabled" : ""}
+                style={getRecommendedStyle("PEN")}
+              >
                 PEN: {Math.round(stats.pen)}
               </p>
-              {agent.specialty !== "Armorer" && stats.energyRegen > 0 && (
-                <p style={getRecommendedStyle("Energy Regen")}>
-                  Energy Regen: {stats.energyRegen.toFixed(2)}
-                </p>
-              )}
+              {agent.specialty !== "Armorer" &&
+                agent.specialty !== "Rupture" &&
+                stats.energyRegen > 0 && (
+                  <p style={getRecommendedStyle("Energy Regen")}>
+                    {" "}
+                    Energy Regen: {stats.energyRegen.toFixed(2)}{" "}
+                  </p>
+                )}
               {agent.specialty === "Armorer" && (
                 <p>
                   Laceration DMG:{" "}

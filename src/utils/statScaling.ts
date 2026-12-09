@@ -172,6 +172,7 @@ function calculateConditionalBonus(
     perUnit = 1,
     skillLevels,
     threshold = 0,
+    continuous = false,
   } = effect.conditional;
 
   if (effect.useManualThresholds) {
@@ -243,13 +244,17 @@ function calculateConditionalBonus(
     units = Math.round(roundedStat / perUnit);
   } else {
     const roundedStat = Math.round(cappedStat * 100) / 100;
-    units = Math.floor(roundedStat / perUnit);
+    units = continuous
+      ? roundedStat / perUnit
+      : Math.floor(roundedStat / perUnit);
   }
   const fromStat = units * perUnitBonus;
   const total = levelBaseBonus + fromStat;
-  return currentLevel.maxBonus !== 99999
-    ? Math.min(total, currentLevel.maxBonus)
-    : total;
+  const finalTotal =
+    currentLevel.maxBonus !== 99999
+      ? Math.min(total, currentLevel.maxBonus)
+      : total;
+  return continuous ? Math.round(finalTotal) : finalTotal;
 }
 
 export function calculateCurrentStatBonus(
@@ -1521,7 +1526,10 @@ export function calculateUnifiedStats(
     base.atk += defToAtk;
   }
 
-  if (agent.id === "claret" && custom.critRate === undefined) {
+  if (
+    (agent.id === "claret" || agent.id === "sunbringer") &&
+    custom.critRate === undefined
+  ) {
     const totalCritDmgPercent = base.critDmg * 100;
     const critRateFromCritDmg = totalCritDmgPercent * 0.0035;
     base.critRate += critRateFromCritDmg;
@@ -1980,6 +1988,9 @@ export function calculateUnifiedStats(
         break;
       case "penRatio":
         base.penRatio += finalValue;
+        break;
+      case "lacerationDmg":
+        base.lacerationDmg += finalValue;
         break;
       case "energyRegen":
         base.energyRegen += finalValue;

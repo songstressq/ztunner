@@ -186,25 +186,30 @@ const Home = () => {
                 style={{ backgroundColor: dominantTheme }}
               />{" "}
               <div className="home_content_changelog_item">
-                <span>v1.3.0 — Abloom DMG</span>
-                <h3>● Added - Abloom DMG Calculator</h3>
+                <span>v1.3.1 — Sunbringer & Robin</span>
+                <h3>● Added - Sunbringer & Robin</h3>{" "}
                 <p>
-                  Added a dedicated Abloom DMG Calculator for Agents that
-                  utilize this mechanic, including Agent-specific trigger
-                  conditions, element-specific damage multipliers, in-game buffs
-                  affecting Abloom DMG, and a detailed breakdown of its formula.
-                </p>
-              </div>
-              <div className="home_content_changelog_item">
-                <span>v1.2.2 — Anomaly CRIT</span>
-
-                <h3>● Added - Phoenix's Anomaly CRIT Mechanic</h3>
+                  {" "}
+                  Sunbringer and Robin are now available in Z-Tunner, including
+                  both of their Signature W-Engines. This update also introduces
+                  Genesis Flare, the new element added alongside
+                  Sunbringer.{" "}
+                </p>{" "}
+                <h3>● Fixed - Maim DEF Shred</h3>{" "}
                 <p>
-                  Added support for Phoenix's special mechanic that allows
-                  Anomaly DMG to CRIT, both for Phoenix herself and other agents
-                  in the Damage Calculator. All Anomaly types are supported,
-                  including Assault, Burn, Corruption, Shock, Windswept, and
-                  Luminize.
+                  {" "}
+                  Fixed an issue where the Armorers-exclusive Maim DMG
+                  Calculator failed to recognize and properly apply DEF Shred
+                  bonuses granted by in-game toggles to damage
+                  calculations.{" "}
+                </p>{" "}
+                <h3>● Updated - Minor UI Improvements</h3>{" "}
+                <p>
+                  {" "}
+                  When Sunbringer is assigned to a slot in the Damage
+                  Calculator, some icons now reflect the Sunbringer selected in
+                  the skin selector from the Build Creator. Also adjusted some
+                  colors and font sizes to improve readability.{" "}
                 </p>
               </div>
             </div>
@@ -282,7 +287,7 @@ const Home = () => {
             <div>
               <h2 className="home_content-title_h2">
                 <span className="title_dot">⏺</span> Zenless Zone Zero: Version
-                3.3 — Journey to the Sky
+                3.4 — The Finality of the Day
               </h2>
 
               <div
@@ -298,45 +303,45 @@ const Home = () => {
                     <div className="home_content-agent_image">
                       <div className="home_content-agent_icons">
                         <img
-                          src="/resources/images/icons/attributes/Fire.png"
-                          alt="Fire"
+                          src="/resources/images/icons/attributes/Genesis Flare.png"
+                          alt="Genesis Flare"
                           className="agent_a_icons"
                         />
                         <img
-                          src="/resources/images/icons/specialties/Anomaly.png"
-                          alt="Anomaly"
+                          src="/resources/images/icons/specialties/Armorer.png"
+                          alt="Armorer"
                           className="agent_a_icons"
                         />
                       </div>
                       <img
-                        src="/resources/images/agents/other/phoenix.png"
-                        alt="Phoenix Reffaella"
+                        src="/resources/images/agents/other/sunbringer.png"
+                        alt="Eldreda Sunbringer"
                         className="agent_a_img"
                       />
                     </div>
-                    <p className="agent_a_name">Phoenix Reffaella</p>
+                    <p className="agent_a_name">Sunbringer</p>
                   </div>
                   <div className="home_content-card_section">
                     <div className="home_content-agent_image">
                       <div className="home_content-agent_icons">
                         <img
-                          src="/resources/images/icons/attributes/Wind.png"
-                          alt="Ice"
+                          src="/resources/images/icons/attributes/Ether.png"
+                          alt="Ether"
                           className="agent_b_icons"
                         />
                         <img
-                          src="/resources/images/icons/specialties/Attack.png"
-                          alt="Attack"
+                          src="/resources/images/icons/specialties/Defense.png"
+                          alt="Defense"
                           className="agent_b_icons"
                         />
                       </div>
                       <img
-                        src="/resources/images/agents/other/severian.png"
-                        alt="Severian Lowell"
+                        src="/resources/images/agents/other/robin.png"
+                        alt="Robin"
                         className="agent_b_img"
                       />
                     </div>
-                    <p className="agent_b_name">Severian Lowell</p>
+                    <p className="agent_b_name">Robin</p>
                   </div>
                 </div>
                 {/* New W-Engines */}
@@ -346,18 +351,18 @@ const Home = () => {
                     <div className="home_content-agent_image">
                       <div className="home_content-agent_icons">
                         <img
-                          src="/resources/images/icons/specialties/Anomaly.png"
-                          alt="Anomaly"
+                          src="/resources/images/icons/specialties/Armorer.png"
+                          alt="Armorer"
                           className="agent_a_icons"
                         />
                       </div>
                       <img
-                        src="/resources/images/wengines/plume_of_rebirth.png"
-                        alt="Plume of Rebirth"
+                        src="/resources/images/wengines/dragonfire_mirage.png"
+                        alt="Dragonfire Mirage"
                         className="agent_a_img no_agent_icon"
                       />
                     </div>
-                    <p className="agent_a_name">Plume of Rebirth</p>
+                    <p className="agent_a_name">Dragonfire Mirage</p>
                   </div>
                   <div className="home_content-card_section">
                     <div className="home_content-agent_image">
@@ -369,57 +374,37 @@ const Home = () => {
                         />
                       </div>
                       <img
-                        src="/resources/images/wengines/incarcerating_grip.png"
-                        alt="Incarcerating Grip"
+                        src="/resources/images/wengines/iridescent_starsong.png"
+                        alt="Iridescent Starsong"
                         className="agent_b_img no_agent_icon"
                       />
                     </div>
-                    <p className="agent_b_name">Incarcerating Grip</p>
-                  </div>
-                  <div className="home_content-card_section">
-                    <div className="home_content-agent_image">
-                      <div className="home_content-agent_icons">
-                        <img
-                          src="/resources/images/icons/specialties/Armorer.png"
-                          alt="Armorer"
-                          className="no_agent_icons"
-                        />
-                      </div>
-                      <img
-                        src="/resources/images/wengines/candlelit_scheme.png"
-                        alt="Candlelit Scheme"
-                        className="no_agent_img no_agent_icon"
-                      />
-                    </div>
-                    <p className="no_agent_name">Candlelit Scheme</p>
+                    <p className="agent_b_name">Iridescent Starsong</p>
                   </div>
                 </div>
                 {/* New Disc Sets */}
-                <div
-                  className="home_content-single_card"
-                  style={{ display: "none" }}
-                >
+                <div className="home_content-single_card">
                   <h4>New Disc Sets</h4>
                   <div className="home_content-card_section order_2">
                     <div className="home_content-agent_image">
                       <img
-                        src="/resources/images/sets/feathered_fate.png"
-                        alt="Feathered Fate"
-                        className="agent_a_img no_agent_icon"
+                        src="/resources/images/sets/monument_of_the_star.png"
+                        alt="Monument of the Star"
+                        className="no_agent_img  no_agent_icon"
                       />
                     </div>
-                    <p className="agent_a_name">Feathered Fate</p>
+                    <p className="no_agent_name">Monument of the Star</p>
                   </div>
 
                   <div className="home_content-card_section order_3">
                     <div className="home_content-agent_image">
                       <img
-                        src="/resources/images/sets/thorned_rose.png"
-                        alt="Thorned Rose"
-                        className="thorned_rose_img no_agent_icon"
+                        src="/resources/images/sets/bloodwing_nocturne.png"
+                        alt="Bloodwing Nocturne"
+                        className="no_agent_img  no_agent_icon"
                       />
                     </div>
-                    <p className="thorned_rose_name">Thorned Rose</p>
+                    <p className="no_agent_name">Bloodwing Nocturne</p>
                   </div>
                 </div>
               </div>

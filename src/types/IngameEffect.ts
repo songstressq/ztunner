@@ -135,6 +135,7 @@ export interface ConditionalEffect {
   maxStat?: number;
   baseBonus?: number;
   perUnit?: number;
+  continuous?: boolean;
   perUnitBonus?: number;
   maxBonus?: number;
 

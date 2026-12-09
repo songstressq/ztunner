@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { AnomalyBonuses } from "@/utils/anomalyBonusCollector";
 import { formatAnomalyType } from "@/utils/statFormatters";
+import { getAgentIconSrc } from "@/utils/agentIcons";
 
 interface Props {
   anomalyBonuses: AnomalyBonuses;
@@ -69,7 +70,7 @@ export default function AnomalyBonusesPanel({
     if (source.ownerAgentId) {
       return (
         <img
-          src={`/resources/images/agents/icons/${source.ownerAgentId}.png`}
+          src={getAgentIconSrc(source.ownerAgentId)}
           alt={source.ownerDisplayName || source.ownerAgentId}
           className="damage_panel-item_summary-icon"
           title={source.ownerDisplayName || source.ownerAgentId}
