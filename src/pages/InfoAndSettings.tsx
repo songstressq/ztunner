@@ -267,6 +267,30 @@ const InfoAndSettings = () => {
               />
 
               <div className="changelog_grid">
+                {/* v1.3.0 */}
+                <div className="home_content_changelog_item">
+                  <span>v1.3.0 — Abloom DMG</span>
+                  <h3>● Added - Abloom DMG Calculator</h3>
+                  <p>
+                    Added a dedicated Abloom DMG Calculator for Agents that
+                    utilize this mechanic, including Agent-specific trigger
+                    conditions, element-specific damage multipliers, in-game
+                    buffs affecting Abloom DMG, and a detailed breakdown of its
+                    formula.
+                  </p>
+                </div>
+                <div className="home_content_changelog_item">
+                  {/* v1.2.2*/}
+                  <span>v1.2.2 — Anomaly CRIT</span>
+                  <h3>● Added - Phoenix's Anomaly CRIT Mechanic</h3>
+                  <p>
+                    Added support for Phoenix's special mechanic that allows
+                    Anomaly DMG to CRIT, both for Phoenix herself and other
+                    agents in the Damage Calculator. All Anomaly types are
+                    supported, including Assault, Burn, Corruption, Shock,
+                    Windswept, and Luminize.
+                  </p>
+                </div>
                 {/* v1.2.1*/}
                 <div className="home_content_changelog_item">
                   <span>v1.2.1 — Stun DMG Multiplier Bonuses</span>

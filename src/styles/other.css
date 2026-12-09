@@ -341,13 +341,13 @@
 
 .home_content-patch_main_grid {
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
+  grid-template-columns: 1fr auto auto;
   gap: var(--padding-10px);
 }
 
 .home_content-single_card {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: auto;
   grid-template-rows: auto 1fr;
   background: color-mix(in srgb, var(--dominant-theme) 20%, transparent);
   margin: 0 var(--padding-10px) var(--padding-10px);
@@ -360,11 +360,6 @@
     border-color 0.2s ease;
 }
 
-.more_space {
-  grid-template-columns: 1fr 1fr 1fr !important;
-  grid-template-rows: auto 1fr !important;
-}
-
 .home_content-single_card h4 {
   grid-column: 1 / 3;
   grid-row: 1;
@@ -373,11 +368,6 @@
   text-transform: uppercase;
   text-align: center;
   margin: 0;
-}
-
-.space_more {
-  grid-column: 1 / 5 !important;
-  grid-row: 1;
 }
 
 .home_content-card_section {
@@ -405,38 +395,38 @@
 
 /* Remielle */
 .agent_a_img {
-  border: 2px solid color-mix(in srgb, #ee754e 70%, white);
+  border: 2px solid color-mix(in srgb, #3f73d4 70%, white);
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 0 12px color-mix(in srgb, #ee754e 35%, transparent);
-  background: color-mix(in srgb, #ee754e 20%, transparent);
+    0 0 12px color-mix(in srgb, #3f73d4 35%, transparent);
+  background: color-mix(in srgb, #3f73d4 20%, transparent);
 }
 .agent_a_icons {
-  border: 1px solid color-mix(in srgb, #ee754e 70%, white);
+  border: 1px solid color-mix(in srgb, #3f73d4 70%, white);
 }
 .agent_a_name {
   /*color: #d3557b;*/
-  color: color-mix(in srgb, #ee754e 50%, white);
+  color: color-mix(in srgb, #3f73d4 50%, white);
   text-shadow:
     0 1px 2px rgba(0, 0, 0, 0.1),
-    0 0 6px color-mix(in srgb, #ee754e 35%, transparent);
+    0 0 6px color-mix(in srgb, #3f73d4 35%, transparent);
 }
 
 .agent_b_img {
-  border: 2px solid color-mix(in srgb, #4771e8 70%, white);
+  border: 2px solid color-mix(in srgb, #afadfb 70%, white);
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 0 12px color-mix(in srgb, #4771e8 35%, transparent);
-  background: color-mix(in srgb, #4771e8 20%, transparent);
+    0 0 12px color-mix(in srgb, #afadfb 35%, transparent);
+  background: color-mix(in srgb, #afadfb 20%, transparent);
 }
 .agent_b_icons {
-  border: 1px solid color-mix(in srgb, #4771e8 70%, white);
+  border: 1px solid color-mix(in srgb, #afadfb 70%, white);
 }
 .agent_b_name {
-  color: color-mix(in srgb, #4771e8 50%, white);
+  color: color-mix(in srgb, #afadfb 50%, white);
   text-shadow:
     0 1px 2px rgba(0, 0, 0, 0.1),
-    0 0 6px color-mix(in srgb, #4771e8 35%, transparent);
+    0 0 6px color-mix(in srgb, #afadfb 35%, transparent);
 }
 
 .no_agent_img {

@@ -167,7 +167,6 @@ export default function MaimCalculator({
     const penRatio = unifiedStats.penRatio || 0;
     const penFlat = unifiedStats.pen || 0;
 
-    // DEF Shred: efectos activos + W-Engine + bonus por tipo de skill (igual que SkillCalculator)
     const effectDefShred = calculateTotalDefShred(activeEffects, false);
     const wEngineDefShred =
       (unifiedStats as any)._defShredBonus ||

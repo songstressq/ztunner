@@ -1303,14 +1303,6 @@ const DamageSimulator = () => {
                     Energy Regen: {stats.energyRegen.toFixed(2)}{" "}
                   </p>
                 )}
-              {agent.specialty !== "Armorer" &&
-                agent.specialty !== "Rupture" &&
-                stats.energyRegen > 0 && (
-                  <p style={getRecommendedStyle("Energy Regen")}>
-                    {" "}
-                    Energy Regen: {stats.energyRegen.toFixed(2)}{" "}
-                  </p>
-                )}
               {agent.specialty === "Armorer" && (
                 <p>
                   Laceration DMG:{" "}

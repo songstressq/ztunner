@@ -172,6 +172,7 @@ function calculateConditionalBonus(
     perUnit = 1,
     skillLevels,
     threshold = 0,
+    continuous = false,
   } = effect.conditional;
 
   if (effect.useManualThresholds) {
@@ -243,13 +244,17 @@ function calculateConditionalBonus(
     units = Math.round(roundedStat / perUnit);
   } else {
     const roundedStat = Math.round(cappedStat * 100) / 100;
-    units = Math.floor(roundedStat / perUnit);
+    units = continuous
+      ? roundedStat / perUnit
+      : Math.floor(roundedStat / perUnit);
   }
   const fromStat = units * perUnitBonus;
   const total = levelBaseBonus + fromStat;
-  return currentLevel.maxBonus !== 99999
-    ? Math.min(total, currentLevel.maxBonus)
-    : total;
+  const finalTotal =
+    currentLevel.maxBonus !== 99999
+      ? Math.min(total, currentLevel.maxBonus)
+      : total;
+  return continuous ? Math.round(finalTotal) : finalTotal;
 }
 
 export function calculateCurrentStatBonus(
@@ -1983,6 +1988,9 @@ export function calculateUnifiedStats(
         break;
       case "penRatio":
         base.penRatio += finalValue;
+        break;
+      case "lacerationDmg":
+        base.lacerationDmg += finalValue;
         break;
       case "energyRegen":
         base.energyRegen += finalValue;

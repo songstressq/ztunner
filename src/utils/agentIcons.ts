@@ -3,20 +3,17 @@ import type { SavedBuild } from "@/types/SavedBuild";
 const ICONS_DIR = "/resources/images/agents/icons";
 const SUNBRINGER_ID = "sunbringer";
 
-// skinId -> nombre de archivo (sin extensión) en /agents/icons/
 const SUNBRINGER_ICON_BY_SKIN: Record<string, string> = {
   default: "sunbringer_eldreda (2)",
   "eldreda-alt": "sunbringer_eldreda",
   lindverne: "sunbringer_lindverne (2)",
   "lindverne-alt": "sunbringer_lindverne",
-  dracaene: "dracaene_sunbringer (2)",
-  "dracaene-alt": "dracaene_sunbringer",
+  dracaene: "sunbringer_dracaene (2)",
+  "dracaene-alt": "sunbringer_dracaene",
 };
 
-// Ícono animado de Sunbringer para el modal "Select Agent"
 const SUNBRINGER_MODAL_GIF = `${ICONS_DIR}/sunbringer (2).gif`;
 
-// Skin activa de Sunbringer (se sincroniza desde DamageSimulator en cada render)
 let sunbringerSkinId = "default";
 
 export function syncAgentSkins(

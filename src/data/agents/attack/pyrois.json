@@ -120,6 +120,15 @@
       "description": "When Pyrois triggers a Perfect Block with EX Special Attack: Sun's Halo, immediately gain shield equal to 8% of Max HP, lasting 10s. Repeated triggers reset the duration. Pyrois deals 10% extra Daze while shielded.",
       "shortDescription": "This Mindscape Cinema does not affect Pyrois' stats.",
       "infoOnly": true
+    },
+    {
+      "id": "pyrois-mindscape_6-morning_star_at_dawn",
+      "source": "mindscape",
+      "sourceId": "pyrois-mindscape_6",
+      "label": "Morning Star at Dawn (Mindscape Cinema N°6)",
+      "description": "When any squad members trigger Contamination, Pyrois gains 1 stack of Radiant Edge, up to a maximum of 3 stacks. This effect can trigger once every 0.2s. When the heavy attack from Ultimate: Unbound Swordstorm hits an enemy, gain 3 stacks of Radiant Edge. This effect can trigger once every 20s.\n\nDuring the 4th hit of Basic Attack: Celestial Light or the downward slash of Ultimate: Unbound Swordstorm, if Radiant Edge is available, consume 1 stack of Radiant Edge to enhance the skill, dealing 510% of ATK as additional DMG. When hitting an enemy affected by Contamination, gain 250 Decibels. This effect can trigger at most once every 6s.\n\nWhen Ultimate: Unbound Swordstorm hits an enemy affected by Wind Anomaly, it forcibly triggers one instance of Contamination. When the heavy attack hits an enemy affected by Contamination, it deals 1,000% of ATK as additional DMG.\n\nUpon activating Ultimate: Unbound Swordstorm, the Stun duration of all enemies affected by both Stun and Win Anomaly is increased by 2s. Each enemy can only receive thsi Stun duration increase from Pyrois once per Stun, and this effect cannot stack with similar effects.",
+      "shortDescription": "This ability is available in the Damage Calculator.",
+      "infoOnly": true
     }
   ],
   "skills": {
@@ -524,6 +533,24 @@
         "statBase": "atk",
         "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
         "levels": [{ "level": 1, "multipliers": [900] }]
+      },
+      {
+        "id": "pyrois-mindscape-morning_star_at_dawn",
+        "name": "Morning Star at Dawn: Additional DMG (Mindcape Cinema N°6)",
+        "description": "When any squad members trigger /bContamination//b, Pyrois gains 1 stack of /bRadiant Edge//b, up to a maximum of 3 stacks. This effect can trigger once every 0.2s. When the heavy attack from /bUltimate: Unbound Swordstorm//b hits an enemy, gain 3 stacks of /bRadiant Edge//b. This effect can trigger once every 20s.\n\nDuring the 4th hit of /bBasic Attack: Celestial Light//b or the downward slash of /bUltimate: Unbound Swordstorm//b, if /bRadiant Edge//b is available, consume 1 stack of /bRadiant Edge//b to enhance the skill, dealing 510% of ATK as additional DMG. When hitting an enemy affected by /bContamination//b, gain 250 Decibels. This effect can trigger at most once every 6s.\n\nWhen /bUltimate: Unbound Swordstorm//b hits an enemy affected by Wind Anomaly, it forcibly triggers one instance of /bContamination//b. When the heavy attack hits an enemy affected by /bContamination//b, it deals 1,000% of ATK as additional DMG.\n\nUpon activating /bUltimate: Unbound Swordstorm//b, the Stun duration of all enemies affected by both Stun and Win Anomaly is increased by 2s. Each enemy can only receive thsi Stun duration increase from Pyrois once per Stun, and this effect cannot stack with similar effects.",
+        "skillType": "mindscape",
+        "statBase": "atk",
+        "hits": [
+          {
+            "name": "Radiant Edge Enhanced DMG Multiplier",
+            "damageType": "ether"
+          },
+          {
+            "name": "Wind Anomaly Contamination Enhanced DMG Multiplier",
+            "damageType": "ether"
+          }
+        ],
+        "levels": [{ "level": 1, "multipliers": [510, 1000] }]
       }
     ]
   }

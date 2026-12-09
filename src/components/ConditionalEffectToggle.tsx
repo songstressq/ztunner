@@ -211,8 +211,8 @@ const ConditionalEffectToggle = ({
       perUnit = 1,
       skillLevels,
       threshold = 0,
+      continuous = false,
     } = effect.conditional;
-
     const currentLevel =
       skillLevels?.find((l) => l.level === skillLevel) || skillLevels?.[0];
     if (!currentLevel)
@@ -232,12 +232,14 @@ const ConditionalEffectToggle = ({
     if (maxStat !== Infinity) {
       excessStat = Math.min(excessStat, maxStat);
     }
-    const units = Math.round(excessStat / perUnit);
-
+    const units = continuous
+      ? excessStat / perUnit
+      : Math.round(excessStat / perUnit);
     const fromStat = units * perUnitBonus;
     const total = levelBaseBonus + fromStat;
-    const finalTotal =
+    const cappedTotal =
       maxBonus !== Infinity ? Math.min(total, maxBonus) : total;
+    const finalTotal = continuous ? Math.round(cappedTotal) : cappedTotal;
     const maxReached = finalTotal >= maxBonus;
 
     const affectedStat =
