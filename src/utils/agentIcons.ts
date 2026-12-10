@@ -30,19 +30,20 @@ export function syncAgentSkins(
   }
 }
 
-/** Ícono chico (toggles y paneles). Solo Sunbringer es dinámico por skin. */
-export function getAgentIconSrc(agentId?: string | null): string {
+export function getAgentIconSrc(
+  agentId?: string | null,
+  skinId?: string | null,
+): string {
   if (!agentId || agentId === "gameMode") return `${ICONS_DIR}/game_mode.png`;
   if (agentId === SUNBRINGER_ID) {
+    const key = skinId ?? sunbringerSkinId;
     const file =
-      SUNBRINGER_ICON_BY_SKIN[sunbringerSkinId] ??
-      SUNBRINGER_ICON_BY_SKIN.default;
+      SUNBRINGER_ICON_BY_SKIN[key] ?? SUNBRINGER_ICON_BY_SKIN.default;
     return `${ICONS_DIR}/${file}.png`;
   }
   return `${ICONS_DIR}/${agentId}.png`;
 }
 
-/** Ícono del modal Select Agent. Sunbringer usa GIF con fallback al PNG. */
 export function getAgentModalIcon(agentId: string): {
   img: string;
   fallbackImg?: string;
@@ -54,7 +55,6 @@ export function getAgentModalIcon(agentId: string): {
   return { img: png };
 }
 
-/** Nombre de archivo del ícono de anomalía en /icons/attributes/ */
 export function getAnomalyIconName(
   anomalyType: string | undefined,
   fallbackAttribute: string,

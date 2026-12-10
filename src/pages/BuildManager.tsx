@@ -16,6 +16,8 @@ import "@/styles/agents.css";
 import NeonSelect from "@/components/NeonSelect";
 import { useSession } from "@/context/SessionContext";
 import Footer from "@/components/Footer";
+import CustomPrompt from "@/components/CustomPrompt";
+import { getAgentIconSrc } from "@/utils/agentIcons";
 
 const BuildManager = () => {
   const { homeSession } = useSession();
@@ -33,6 +35,51 @@ const BuildManager = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 12;
 
+  const [promptState, setPromptState] = useState<{
+    isOpen: boolean;
+    title: string;
+    message?: string;
+    confirmLabel: string;
+    hideCancel: boolean;
+    onConfirm: () => void;
+  }>({
+    isOpen: false,
+    title: "",
+    confirmLabel: "Confirm",
+    hideCancel: false,
+    onConfirm: () => {},
+  });
+
+  const closePrompt = () =>
+    setPromptState((prev) => ({ ...prev, isOpen: false }));
+
+  const openConfirm = (
+    title: string,
+    message: string,
+    onConfirm: () => void,
+    confirmLabel = "Confirm",
+  ) => {
+    setPromptState({
+      isOpen: true,
+      title,
+      message,
+      confirmLabel,
+      hideCancel: false,
+      onConfirm,
+    });
+  };
+
+  const openAlert = (title: string, message: string) => {
+    setPromptState({
+      isOpen: true,
+      title,
+      message,
+      confirmLabel: "OK",
+      hideCancel: true,
+      onConfirm: () => {},
+    });
+  };
+
   useEffect(() => {
     refreshBuilds();
   }, []);
@@ -46,10 +93,15 @@ const BuildManager = () => {
   };
 
   const handleDeleteBuild = (buildId: string) => {
-    if (!window.confirm("Delete this build? This action cannot be undone."))
-      return;
-    deleteBuild(buildId);
-    refreshBuilds();
+    openConfirm(
+      "Delete Build",
+      "Delete this build? This action cannot be undone.",
+      () => {
+        deleteBuild(buildId);
+        refreshBuilds();
+      },
+      "Delete",
+    );
   };
 
   const handleRenameStart = (build: SavedBuild) => {
@@ -107,19 +159,31 @@ const BuildManager = () => {
           if (!buildsToImport.every((b: any) => b.id && b.name && b.agentId)) {
             throw new Error("Invalid build format");
           }
-          if (
-            window.confirm(
-              `Import ${buildsToImport.length} build${buildsToImport.length !== 1 ? "s" : ""}?`,
-            )
-          ) {
-            const currentBuilds = loadAllBuilds();
-            const updatedBuilds = [...currentBuilds, ...buildsToImport];
-            localStorage.setItem("savedBuilds", JSON.stringify(updatedBuilds));
-            refreshBuilds();
-            alert("Builds imported successfully!");
-          }
+          openConfirm(
+            "Import Builds",
+            `Import ${buildsToImport.length} build${buildsToImport.length !== 1 ? "s" : ""}?`,
+            () => {
+              const currentBuilds = loadAllBuilds();
+              const updatedBuilds = [...currentBuilds, ...buildsToImport];
+              localStorage.setItem(
+                "savedBuilds",
+                JSON.stringify(updatedBuilds),
+              );
+              refreshBuilds();
+              // CustomPrompt cierra el modal después de onConfirm, por eso se difiere.
+              setTimeout(
+                () =>
+                  openAlert("Import Complete", "Builds imported successfully!"),
+                0,
+              );
+            },
+            "Import",
+          );
         } catch (error) {
-          alert("Error importing builds: Invalid file format");
+          openAlert(
+            "Import Error",
+            "Error importing builds: Invalid file format",
+          );
         }
       };
       reader.readAsText(file);
@@ -129,7 +193,7 @@ const BuildManager = () => {
 
   const handleExportAll = () => {
     if (savedBuilds.length === 0) {
-      alert("No builds to export!");
+      openAlert("Export Builds", "No builds to export!");
       return;
     }
     const dataStr = JSON.stringify(savedBuilds, null, 2);
@@ -146,14 +210,15 @@ const BuildManager = () => {
 
   const handleClearAll = () => {
     if (savedBuilds.length === 0) return;
-    if (
-      window.confirm(
-        `Clear ALL ${savedBuilds.length} builds? This action cannot be undone!`,
-      )
-    ) {
-      localStorage.removeItem("savedBuilds");
-      refreshBuilds();
-    }
+    openConfirm(
+      "Clear All Builds",
+      `Clear all ${savedBuilds.length} builds? This action cannot be undone!`,
+      () => {
+        localStorage.removeItem("savedBuilds");
+        refreshBuilds();
+      },
+      "Clear All",
+    );
   };
 
   const filteredBuilds = savedBuilds
@@ -473,7 +538,10 @@ const BuildManager = () => {
                         <div className="agents-build-identity">
                           <div className="agents-build-avatar">
                             <img
-                              src={`/resources/images/agents/icons/${agent.id}.png`}
+                              src={getAgentIconSrc(
+                                agent.id,
+                                build.skinId || "default",
+                              )}
                               alt={agent.displayName}
                             />
                           </div>
@@ -970,6 +1038,19 @@ const BuildManager = () => {
           <Footer theme={dominantTheme} />
         </div>
       </div>
+
+      <CustomPrompt
+        isOpen={promptState.isOpen}
+        type="confirm"
+        title={promptState.title}
+        message={promptState.message}
+        confirmLabel={promptState.confirmLabel}
+        cancelLabel="Cancel"
+        hideCancel={promptState.hideCancel}
+        onConfirm={promptState.onConfirm}
+        onCancel={closePrompt}
+        theme={dominantTheme}
+      />
     </div>
   );
 };

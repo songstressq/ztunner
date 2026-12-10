@@ -9,6 +9,7 @@ interface CustomPromptProps {
   confirmLabel?: string;
   cancelLabel?: string;
   type?: "prompt" | "confirm";
+  hideCancel?: boolean;
   onConfirm: (value?: string) => void;
   onCancel: () => void;
   theme?: string;
@@ -23,6 +24,7 @@ const CustomPrompt: React.FC<CustomPromptProps> = ({
   confirmLabel = "Confirm",
   cancelLabel = "Cancel",
   type = "prompt",
+  hideCancel = false,
   onConfirm,
   onCancel,
   theme = "#7EFFDB",
@@ -93,12 +95,15 @@ const CustomPrompt: React.FC<CustomPromptProps> = ({
         </div>
 
         <div className="custom-prompt-footer">
-          <button
-            onClick={onCancel}
-            className="custom-prompt-btn custom-prompt-btn-cancel"
-          >
-            {cancelLabel}
-          </button>
+          {!hideCancel && (
+            <button
+              onClick={onCancel}
+              className="custom-prompt-btn custom-prompt-btn-cancel"
+            >
+              {" "}
+              {cancelLabel}{" "}
+            </button>
+          )}{" "}
           <button
             onClick={handleConfirm}
             className="custom-prompt-btn custom-prompt-btn-confirm"
