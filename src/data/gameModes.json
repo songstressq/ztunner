@@ -194,29 +194,22 @@
           "effects": [
             {
               "id": "game_mode_sd_room1_effect_a",
-              "label": "Shiyu Defense: Conqueror",
+              "label": "Shiyu Defense: Methamorphed - Tepes",
               "description": "Attack specialty Agents' Wind DMG increases by 30% and CRIT DMG increases by 40%. ...",
-              "shortDescription": "Attack Agents' Wind DMG is increased by 30%, and their CRIT DMG is increased by 40%.",
+              "shortDescription": "Agent DEF increases by 15%, and Sharp DMG increases by 20%.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "critDmg": 0.4 },
-              "damageBonuses": [
-                {
-                  "type": "element",
-                  "element": "wind",
-                  "value": 0.3
-                }
-              ],
-              "condition": { "requiresSpecialty": "Attack" }
+              "perStack": { "defPercentRaw": 0.15, "sharpDmgBonus": 0.2 }
             },
             {
               "id": "game_mode_sd_room1_effect_b",
-              "label": "Shiyu Defense: Conqueror",
-              "description": "... After an Agent uses EX Special Attack, attacks ignore 20% of the enemy's Wind RES on hit for 15s; repeated triggers reset the duration. ...",
-              "shortDescription": "All squad members' DMG ignores 20% of the target's Wind RES.",
+              "label": "Shiyu Defense: Methamorphed - Tepes",
+              "description": "... When an Armorer specialty Agent's attack hits an enemy, it ignores 20% of the enemy's Fire DMG RES. After Defensive Assist hits an enemy, it also builds up 5% Daze on the target. ...",
+              "shortDescription": "Armorer Agents' DMG ignores 20% of the target's Fire RES.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "windResShred": 0.2 }
+              "perStack": { "fireResShred": 0.2 },
+              "condition": { "requiresSpecialty": "Armorer" }
             }
           ]
         },
@@ -226,22 +219,28 @@
           "effects": [
             {
               "id": "game_mode_sd_room2_effect_a",
-              "label": "Shiyu Defense: Miasmic - Terror Raptor",
-              "description": "Armorer specialty Agents' DEF increases by 15%, and Sharp DMG increases by 15%. ...",
-              "shortDescription": "Armorer Agents' DEF is increased by 15%, and their Sharp DMG is increased by 15%.",
+              "label": "Shiyu Defense: Miasma Ravager - Avarus",
+              "description": "Anomaly specialty Agents' Fire Anomaly Buildup Rate increases by 10%, and Fire Anomaly DMG dealt increases by 10%. ...",
+              "shortDescription": "Anomaly Agents' Burn DMG is increased by 10%.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "defPercentRaw": 0.15, "sharpDmgBonus": 0.15 },
+              "damageBonuses": [
+                {
+                  "type": "anomalyTypeDmg",
+                  "anomalyType": "burn",
+                  "value": 0.055
+                }
+              ],
               "condition": { "requiresSpecialty": "Armorer" }
             },
             {
               "id": "game_mode_sd_room2_effect_b",
-              "label": "Shiyu Defense: Miasmic - Terror Raptor",
-              "description": "... When and Agent's attack hits an enemy, it ignores 10% of the enemy's Fire RES and Electric RES. ...",
-              "shortDescription": "All squad members' DMG ignores 10% of the target's Fire RES and Electric RES",
+              "label": "Shiyu Defense: Miasma Ravager - Avarus",
+              "description": "... When an Agent deals Attribute Anomaly DMG and triggers a critical hit, the whole squad recovers 20 Energy and their Anomaly Proficiency increases by 60 for 20s. This effect can trigger once every 20s. ...",
+              "shortDescription": "All squad members' Anomaly Proficiency is increased by 60 for 20s.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "fireResShred": 0.1, "electricResShed": 0.1 }
+              "perStack": { "anomalyProficiency": 60 }
             }
           ]
         },
@@ -251,21 +250,35 @@
           "effects": [
             {
               "id": "game_mode_sd_room3_effect_a",
-              "label": "Shiyu Defense: Miasmic - Thracian",
-              "description": "Agents' Anomaly Proficiency increases by 30%. After Stunning an enemy, their Stun recovery rate decreases by 10% for 15; repeated triggers reset the duration. ...",
-              "shortDescription": "All squad members' Anomaly Proficiency is increased by 30.",
+              "label": "Shiyu Defense: Airspace Sentinel",
+              "description": "Attack specialty Agents' Wind DMG increases by 30%, and their ATK increases by 10%. ...",
+              "shortDescription": "Attack Agents' Wind DMG is increased by 30%, and their ATK is increased by 10%.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "anomalyProficiency": 30 }
+              "perStack": { "atkPercentRaw": 0.1 },
+              "damageBonuses": [
+                {
+                  "type": "element",
+                  "element": "wind",
+                  "value": 0.3
+                }
+              ]
             },
             {
               "id": "game_mode_sd_room3_effect_b",
-              "label": "Shiyu Defense: Miasmic - Thracian",
-              "description": "... While in Ether Veil, Agent ATK increases by 15%, and attacks ignore 20% of the enemy's Ether RES. ...",
-              "shortDescription": "All squad members' ATK is increased by 15%, and their DMG ignores 20% of the target's Ether RES.",
+              "label": "Shiyu Defense: Airspace Sentinel",
+              "description": "... After an Agent uses EX Special Attack, attacks ignore 20% of the enemy's Wind DMG RES on hit, and Basic Attack DMG increases by 40%, lasting 15s. Repeated triggers reset the duration. ...",
+              "shortDescription": "All squad members' DMG ignores 20% of the target's Wind RES, and their Basic Attack DMG is increased by 40% for 15s.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "atkPercentRaw": 0.15, "etherResShred": 0.2 }
+              "perStack": { "windResShred": 0.2 },
+              "damageBonuses": [
+                {
+                  "type": "skillType",
+                  "skillType": "basic",
+                  "value": 0.4
+                }
+              ]
             }
           ]
         }
