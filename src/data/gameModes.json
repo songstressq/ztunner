@@ -228,10 +228,10 @@
                 {
                   "type": "anomalyTypeDmg",
                   "anomalyType": "burn",
-                  "value": 0.055
+                  "value": 0.1
                 }
               ],
-              "condition": { "requiresSpecialty": "Armorer" }
+              "condition": { "requiresSpecialty": "Anomaly" }
             },
             {
               "id": "game_mode_sd_room2_effect_b",
@@ -262,7 +262,8 @@
                   "element": "wind",
                   "value": 0.3
                 }
-              ]
+              ],
+              "condition": { "requiresSpecialty": "Attack" }
             },
             {
               "id": "game_mode_sd_room3_effect_b",
