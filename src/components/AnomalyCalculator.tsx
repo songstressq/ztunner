@@ -9,7 +9,18 @@ import {
   calculatePolarityDisorderDamage,
   calculateVortexDamage,
 } from "@/utils/anomalyCalculator";
-import { collectAnomalyBonuses } from "@/utils/anomalyBonusCollector";
+import {
+  collectAnomalyBonuses,
+  type AnomalyBonuses,
+} from "@/utils/anomalyBonusCollector";
+import {
+  MECHANICS,
+  filterActiveEffectsForMechanic,
+  filterEffectsForMechanic,
+  getAffectedMechanics,
+  type Mechanic,
+  type MechanicStats,
+} from "@/utils/mechanicFilters";
 import { collectDamageBonuses } from "@/utils/damageBonusCollector";
 import { agents } from "@/data/agents";
 import { ingameEffectsRegistry } from "@/data/ingameEffectsRegistry";
@@ -81,6 +92,8 @@ interface Props {
   >;
   damageBonuses?: CollectedBonuses;
   initialStats?: { anomalyMastery?: number; anomalyProficiency?: number };
+  mechanicStats?: MechanicStats;
+  mechanicBonuses?: Record<Mechanic, CollectedBonuses>;
   getDefenseBreakdown?: (
     damageType: string,
     penRatio: number,
@@ -111,6 +124,8 @@ export default function AnomalyCalculator({
   teamEffects,
   damageBonuses,
   initialStats,
+  mechanicStats,
+  mechanicBonuses,
   getDefenseBreakdown,
   onResultChange,
   slotAnomalyResults,
@@ -424,8 +439,34 @@ export default function AnomalyCalculator({
     return statsMap;
   }, [teamSlotsInfo, activeEffects, teamEffects]);
 
-  const anomalyBonuses = useMemo(() => {
-    return collectAnomalyBonuses(
+  const mechStats = (m: Mechanic): UnifiedStats =>
+    mechanicStats?.[m] ?? unifiedStats;
+  const mechBonuses = (m: Mechanic): CollectedBonuses | undefined =>
+    mechanicBonuses?.[m] ?? damageBonuses;
+  const DISORDER_MECH: Mechanic = isWindAgent ? "vortex" : "disorder";
+
+  const mechKey = JSON.stringify(
+    MECHANICS.map((m) => {
+      const s = mechStats(m);
+      return [
+        s.atk,
+        s.hp,
+        s.def,
+        s.impact,
+        s.critRate,
+        s.energyRegen,
+        s.penRatio,
+        s.pen,
+        s.anomalyProficiency,
+        s.anomalyMastery,
+      ];
+    }),
+  );
+
+  const anomalyBonusesByMechanic = useMemo(() => {
+    const affected = getAffectedMechanics(activeEffects, teamEffects);
+
+    const unfiltered = collectAnomalyBonuses(
       allEffects,
       activeEffects,
       unifiedStats,
@@ -436,6 +477,28 @@ export default function AnomalyCalculator({
       selectedPreviousAttribute as AttributeType,
       agent.specialty,
     );
+
+    const out = {} as Record<Mechanic, AnomalyBonuses>;
+    MECHANICS.forEach((m) => {
+      if (!affected.has(m)) {
+        out[m] = unfiltered;
+        return;
+      }
+      const s = mechStats(m);
+      out[m] = collectAnomalyBonuses(
+        filterEffectsForMechanic(allEffects, m),
+        filterActiveEffectsForMechanic(activeEffects, m),
+        s,
+        s,
+        realTimeOwnerStats,
+        {},
+        agent.id,
+        selectedPreviousAttribute as AttributeType,
+        agent.specialty,
+      );
+    });
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     JSON.stringify(allEffects?.map((e) => e.id).sort()),
     JSON.stringify(
@@ -456,12 +519,37 @@ export default function AnomalyCalculator({
     JSON.stringify(realTimeOwnerStats),
     selectedPreviousAttribute,
     agent.specialty,
+    mechKey,
   ]);
+  const anomalyBonuses = anomalyBonusesByMechanic.anomaly;
+
+  const mechCtx = (m: Mechanic) => ({
+    stats: mechStats(m),
+    damageBonuses: mechBonuses(m),
+    anomalyBonuses: anomalyBonusesByMechanic[m],
+    teamSlotsInfo: (teamSlotsInfo ?? []).map((s) => ({
+      ...s,
+      stats: (s as any).mechanicStats?.[m] ?? s.stats,
+    })),
+    collectAnomalyBonuses: (effs: any, active: any, ...rest: any[]) =>
+      (collectAnomalyBonuses as any)(
+        filterEffectsForMechanic(effs, m),
+        filterActiveEffectsForMechanic(active, m),
+        ...rest,
+      ),
+    collectDamageBonuses: (effs: any, active: any, ...rest: any[]) =>
+      (collectDamageBonuses as any)(
+        filterEffectsForMechanic(effs, m),
+        filterActiveEffectsForMechanic(active, m),
+        ...rest,
+      ),
+  });
 
   const computedTotalBonusDamage = useMemo(() => {
+    const anomalyStats = mechStats("anomaly");
     let total =
-      (unifiedStats.attributeDmgBonus[
-        attributeForDmg as keyof typeof unifiedStats.attributeDmgBonus
+      (anomalyStats.attributeDmgBonus[
+        attributeForDmg as keyof typeof anomalyStats.attributeDmgBonus
       ] || 0) + totalBonusDamage;
     return total;
   }, [unifiedStats, attributeForDmg, totalBonusDamage]);
@@ -621,6 +709,14 @@ export default function AnomalyCalculator({
       } | null,
       isYanagi: boolean,
     ) => {
+      const {
+        stats: unifiedStats,
+        damageBonuses,
+        anomalyBonuses,
+        teamSlotsInfo,
+        collectAnomalyBonuses,
+        collectDamageBonuses,
+      } = mechCtx("disorder");
       if (!sourceSlot || !selectedEnemy) return null;
       let sourceStats = unifiedStats;
       let sourceTotalBonusDamage = computedTotalBonusDamage;
@@ -770,6 +866,11 @@ export default function AnomalyCalculator({
   );
 
   useEffect(() => {
+    const {
+      stats: unifiedStats,
+      damageBonuses,
+      anomalyBonuses,
+    } = mechCtx("anomaly");
     if (!selectedEnemy || !unifiedStats) return;
     const result = calculateAnomalyDamage({
       attribute: anomalyEngineAttribute,
@@ -810,6 +911,14 @@ export default function AnomalyCalculator({
   }, [anomalyResult, disorderResult, onResultChange]);
 
   useEffect(() => {
+    const {
+      stats: unifiedStats,
+      damageBonuses,
+      anomalyBonuses,
+      teamSlotsInfo,
+      collectAnomalyBonuses,
+      collectDamageBonuses,
+    } = mechCtx(DISORDER_MECH);
     if (!showDisorderSection || !selectedEnemy || !unifiedStats) {
       setDisorderResult(emptyDisorderResult);
       return;
@@ -1013,6 +1122,14 @@ export default function AnomalyCalculator({
   ]);
 
   useEffect(() => {
+    const {
+      stats: unifiedStats,
+      damageBonuses,
+      anomalyBonuses,
+      teamSlotsInfo,
+      collectAnomalyBonuses,
+      collectDamageBonuses,
+    } = mechCtx("disorder");
     if (aliceDisorderSelectedAttribute === "none") {
       setAliceDisorderResult(null);
       return;
@@ -2232,15 +2349,15 @@ export default function AnomalyCalculator({
       {getDefenseBreakdown && (
         <AbloomCalculator
           agent={agent}
-          unifiedStats={unifiedStats}
+          unifiedStats={mechStats("abloom")}
           selectedEnemy={selectedEnemy}
           stunMultiplier={stunMultiplier}
           getDefenseBreakdown={getDefenseBreakdown}
           initialStats={initialStats}
           teamSlotsInfo={teamSlotsInfo}
           currentSlotIndex={currentSlotIndex}
-          damageBonuses={damageBonuses}
-          anomalyBonuses={anomalyBonuses}
+          damageBonuses={mechBonuses("abloom")}
+          anomalyBonuses={anomalyBonusesByMechanic.abloom}
           teamEffects={teamEffects}
           calculatorState={calculatorState}
           onCalculatorStateChange={onCalculatorStateChange}

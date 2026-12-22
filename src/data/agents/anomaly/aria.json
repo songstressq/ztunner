@@ -537,14 +537,13 @@
       {
         "id": "aria-core-innate_stage_presence",
         "name": "Innate Stage Presence (Core Passive)",
-        "description": "Aria's Anomaly Proficiency increases by 45. If Aria's 3rd hit of Basic Attack: Perfect Pitch lands a heavy attack on an enemy suffering an Ether, Electric, Fire, Physical, Ice, or Wind Anomaly, it will trigger Abloom, which resolves an additional instance of Attribute Anomaly DMG equal to 27.5%/14.3%/35.7%/2.5%/3.6%/1.4% per 10 points of initial Anomaly Mastery of the original Anomaly DMG. If the target is Stunned, the DMG ratio is further increased by 50%..",
+        "description": "If Aria's 3rd hit of Basic Attack: Perfect Pitch lands a heavy attack on an enemy suffering an Ether, Electric, Fire, Physical, Ice, or Wind Anomaly, it will trigger Abloom: deals an additional instance of Attribute Anomaly DMG of the corresponding Attribute at a fixed multiplier of 18% for every 10 initial Anomaly Mastery. If the target is Stunned, the DMG multiplier is further increased by 50%.",
         "skillType": "core",
         "statBase": "atk",
         "abloom": {
-          "mode": "ratio",
+          "mode": "multiplier",
           "scalesWith": "initialAnomalyMastery",
-          "per": 10,
-          "stunnedRatioBonus": 0.5
+          "per": 10
         },
         "hits": [
           { "name": "Ether Abloom Multiplier", "damageType": "ether" },
@@ -554,9 +553,7 @@
           { "name": "Ice Abloom Multiplier", "damageType": "ice" },
           { "name": "Wind Abloom Multiplier", "damageType": "wind" }
         ],
-        "levels": [
-          { "level": 1, "multipliers": [27.5, 14.3, 35.7, 2.5, 3.6, 1.4] }
-        ]
+        "levels": [{ "level": 1, "multipliers": [18, 18, 18, 18, 18, 18] }]
       }
     ]
   }

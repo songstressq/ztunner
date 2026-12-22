@@ -103,7 +103,11 @@
       "shortDescription": "Velina's DMG from Windswept and Vortex is increased by 10%.",
       "target": "self",
       "damageBonuses": [
-        { "type": "anomalyTypeDmg", "anomalyType": "windswept", "value": 0.1 },
+        {
+          "type": "anomalyTypeDmg",
+          "anomalyType": "windswept",
+          "value": 0.2275
+        },
         { "type": "vortexDmg", "value": 0.1 }
       ]
     },

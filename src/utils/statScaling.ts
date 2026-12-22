@@ -5,6 +5,7 @@ import type { CustomBaseStats } from "@/types/SavedBuild";
 import discSets from "@/data/discSets.json";
 import { getActiveSets } from "@/utils/setDetection";
 import { ingameEffectsRegistry } from "@/data/ingameEffectsRegistry";
+import { MECHANIC_FLAGS, type Mechanic } from "@/utils/mechanicFilters";
 
 const ELEMENT_KEYS = {
   "Fire DMG Bonus%": "fire",
@@ -315,6 +316,7 @@ export function calculateUnifiedStats(
     specialty: string;
   }> = [],
   customBaseStats?: CustomBaseStats,
+  excludeMechanic?: Mechanic,
 ): UnifiedStats {
   const teamEffectsData = teamEffects || {};
   const custom = customBaseStats ?? {};
@@ -672,6 +674,11 @@ export function calculateUnifiedStats(
   for (const effect of effectsToProcess) {
     const state = activeEffects[effect.id] || teamEffectsData[effect.id];
     if (!state?.enabled) continue;
+    if (
+      excludeMechanic &&
+      effect.condition?.[MECHANIC_FLAGS[excludeMechanic]] === false
+    )
+      continue;
 
     if (effect.condition?.excludeOwner === true) {
       const isOwner = effect.ownerAgentId === agent.id;
@@ -1577,6 +1584,11 @@ export function calculateUnifiedStats(
   for (const effect of effectsToProcess) {
     const state = activeEffects[effect.id] || teamEffectsData[effect.id];
     if (!state?.enabled) continue;
+    if (
+      excludeMechanic &&
+      effect.condition?.[MECHANIC_FLAGS[excludeMechanic]] === false
+    )
+      continue;
     if (effect.conditional?.type !== "currentStatBased") continue;
     if (effect.condition?.excludeOwner === true) {
       const ownerId =

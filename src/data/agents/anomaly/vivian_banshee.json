@@ -81,7 +81,7 @@
       "source": "potential",
       "sourceId": "vivian_banshe-potential",
       "label": "Ballad of Stars and Moonlight (Potential Vision N°6)",
-      "description": "Potential Awakening: Ballad of Stars and Moonlight\n\nBasic Attack: Featherbloom's Anomaly Buildup Rate increases by 35%. Each time Basic Attack: Featherbloom is used, damage dealt by the whole squad increases by 7%, and Vivians's Anomaly Mastery increases by 6, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.Vivian's Abloom DMG ratio increases by 65%. The whole squad's Disorder DMG increases by 15%.",
+      "description": "Potential Awakening: Ballad of Stars and Moonlight\n\nBasic Attack: Featherbloom's Anomaly Buildup Rate increases by 35%. Each time Basic Attack: Featherbloom is used, damage dealt by the whole squad increases by 7%, and Vivian's Anomaly Mastery increases by 6, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.Vivian's Abloom DMG ratio increases by 65%. The whole squad's Disorder DMG increases by 15%.",
       "shortDescription": "All squad members' DMG is increased by 7% for 30s, stacking up to 3 times.",
       "target": "team",
       "damageBonuses": [{ "type": "global", "value": 0.07 }],
@@ -92,7 +92,7 @@
       "source": "potential",
       "sourceId": "vivian_banshe-potential",
       "label": "Ballad of Stars and Moonlight (Potential Vision N°6)",
-      "description": "Potential Awakening: Ballad of Stars and Moonlight\n\nBasic Attack: Featherbloom's Anomaly Buildup Rate increases by 35%. Each time Basic Attack: Featherbloom is used, damage dealt by the whole squad increases by 7%, and Vivians's Anomaly Mastery increases by 6, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.Vivian's Abloom DMG ratio increases by 65%. The whole squad's Disorder DMG increases by 15%.",
+      "description": "Potential Awakening: Ballad of Stars and Moonlight\n\nBasic Attack: Featherbloom's Anomaly Buildup Rate increases by 35%. Each time Basic Attack: Featherbloom is used, damage dealt by the whole squad increases by 7%, and Vivian's Anomaly Mastery increases by 6, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.Vivian's Abloom DMG ratio increases by 65%. The whole squad's Disorder DMG increases by 15%.",
       "shortDescription": "Vivian's Anomaly Mastery is increased by 6 for 30s, stacking up to 3 times.",
       "target": "self",
       "flat": { "anomalyMasteryRaw": 6 },
@@ -103,7 +103,7 @@
       "source": "potential",
       "sourceId": "vivian_banshe-potential",
       "label": "Ballad of Stars and Moonlight (Potential Vision N°6)",
-      "description": "Potential Awakening: Ballad of Stars and Moonlight\n\nBasic Attack: Featherbloom's Anomaly Buildup Rate increases by 35%. Each time Basic Attack: Featherbloom is used, damage dealt by the whole squad increases by 7%, and Vivians's Anomaly Mastery increases by 6, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.Vivian's Abloom DMG ratio increases by 65%. The whole squad's Disorder DMG increases by 15%.",
+      "description": "Potential Awakening: Ballad of Stars and Moonlight\n\nBasic Attack: Featherbloom's Anomaly Buildup Rate increases by 35%. Each time Basic Attack: Featherbloom is used, damage dealt by the whole squad increases by 7%, and Vivian's Anomaly Mastery increases by 6, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.Vivian's Abloom DMG ratio increases by 65%. The whole squad's Disorder DMG increases by 15%.",
       "shortDescription": "Vivian's Abloom Multiplier is increased by 65%.",
       "target": "self",
       "damageBonuses": [{ "type": "abloomMultiplier", "value": 0.65 }]
@@ -113,7 +113,7 @@
       "source": "potential",
       "sourceId": "vivian_banshe-potential",
       "label": "Ballad of Stars and Moonlight (Potential Vision N°6)",
-      "description": "Potential Awakening: Ballad of Stars and Moonlight\n\nBasic Attack: Featherbloom's Anomaly Buildup Rate increases by 35%. Each time Basic Attack: Featherbloom is used, damage dealt by the whole squad increases by 7%, and Vivians's Anomaly Mastery increases by 6, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.Vivian's Abloom DMG ratio increases by 65%. The whole squad's Disorder DMG increases by 15%.",
+      "description": "Potential Awakening: Ballad of Stars and Moonlight\n\nBasic Attack: Featherbloom's Anomaly Buildup Rate increases by 35%. Each time Basic Attack: Featherbloom is used, damage dealt by the whole squad increases by 7%, and Vivian's Anomaly Mastery increases by 6, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.Vivian's Abloom DMG ratio increases by 65%. The whole squad's Disorder DMG increases by 15%.",
       "shortDescription": "All squad members' Disorder DMG is increased by 15%.",
       "target": "team",
       "flat": { "disorderDmgBonus": 0.15 }
@@ -255,7 +255,7 @@
       {
         "id": "vivian-basic_attack-fluttering_frock_suspension_potential_vision",
         "name": "Fluttering Frock - Suspension (Basic Attack) [Potential Vision]",
-        "description": "Press [BASIC] while in the /bFluttering Frock//b state to activate:\n\nAttack an area ahead, dealing Ether DMG. After activation, this skill consumes all /bFlight Feathers//b to restore /bGuard Feathers//b, until /bGuard Feathers//b reach its maximum, with each one consumed granting 1 /bGuard Feather//b. Character is invulnerable while using this skill.\n\nWhen switching characters during the /Fluttering Frock//b state, Vivian will automatically perform /bBasic Attack: Fluttering Frock - Suspension//b. While in the /bFluttering Frock//b state, press [DODGE] to exit the state.",
+        "description": "Press [BASIC] while in the /bFluttering Frock//b state to activate:\n\nAttack an area ahead, dealing Ether DMG. After activation, this skill consumes all /bFlight Feathers//b to restore /bGuard Feathers//b, until /bGuard Feathers//b reach its maximum, with each one consumed granting 1 /bGuard Feather//b. Character is invulnerable while using this skill.\n\nWhen switching characters during the /bFluttering Frock//b state, Vivian will automatically perform /bBasic Attack: Fluttering Frock - Suspension//b. While in the /bFluttering Frock//b state, press [DODGE] to exit the state.",
         "skillType": "basic",
         "statBase": "atk",
         "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
@@ -586,7 +586,7 @@
       {
         "id": "vivian_banshee-core-vivians_prophecy",
         "name": "Dirge of Destiny - Vivian's Prophecy (Core Passive)",
-        "description": "When /bBasic Attack: Featherbloom//b hits a target that is suffering from an Ether Anomaly, Electric Anomaly, Fire Anomaly, Physical Anomaly, Ice Anomaly or Wind Anomaly it will trigger /bAbloom//b, dealing additional Attribute Anomaly DMG. The additional DMG is 6.15%/3.2%/8%/0.75%/1.08% per 10 points of Anomaly Proficiency of the original Anomaly DMG.\n\nWhen Basic Attack: /bFluttering Frock - Suspension//b or /bBasic Attack: Featherbloom//b hits a target suffering any Attribute Anomaly, it will inflict /bVivian's Prophecy//b, causing the target to take Ether DMG equal to 55% of Vivian's ATK every 0.55s. This DMG can trigger additional DMG from Attribute Anomalies. /bVivian's Prophecy//b ends when the target is no longer suffering an Attribute Anomaly. When entering the battlefield, Vivian gains 2 /bFlight Feathers//b.",
+        "description": "When /bBasic Attack: Featherbloom//b hits a target suffering Ether, Electric, Fire, Physical, Ice, or Wind Anomaly, it triggers /bAbloom//b:\n\nDeals an additional instance of Attribute Anomaly DMG of the corresponding Attribute at a fixed multiplier of 4%/4%/4%/5.4%/5.4%/4% per 10 points of Anomaly Proficiency.\n\nWhen /bBasic Attack: Fluttering Frock - Suspension//b, /bEX Special Attack: Fluttering Frock - Plunge//b, or /bBasic Attack: Featherbloom//b hits a target suffering any Attribute Anomaly, it will inflict /bVivian's Prophecy//b, causing the target to take Ether DMG equal to 55% of Vivian's ATK every 0.55s. This DMG can trigger additional DMG from Attribute Anomalies.\n\n/bVivian's Prophecy//b ends when the target is no longer suffering an Attribute Anomaly. When entering the battlefield, Vivian gains 2 /bFlight Feathers//b.",
         "skillType": "core",
         "statBase": "atk",
         "hits": [{ "name": "DMG Multiplier", "damageType": "ether" }],
@@ -595,11 +595,11 @@
       {
         "id": "vivian-core-dirge_of_destiny",
         "name": "Dirge of Destiny (Core Passive)",
-        "description": "When Basic Attack: Featherbloom hits a target that is suffering from an Ether, Electric, Fire, Physical, Ice, or Wind Anomaly, it will trigger Abloom, dealing additional Attribute Anomaly DMG. The additional DMG is 6.15%/3.2%/8%/0.75%/1.08%/0.32% per 10 points of Anomaly Proficiency of the original Anomaly DMG.",
+        "description": "When Basic Attack: Featherbloom hits a target suffering Ether, Electric, Fire, Physical, Ice, or Wind Anomaly, it triggers Abloom: deals an additional instance of Attribute Anomaly DMG of the corresponding Attribute at a fixed multiplier of 4%/4%/4%/5.4%/5.4%/4% per 10 points of Anomaly Proficiency.",
         "skillType": "core",
         "statBase": "atk",
         "abloom": {
-          "mode": "ratio",
+          "mode": "multiplier",
           "scalesWith": "anomalyProficiency",
           "per": 10,
           "stepped": true
@@ -613,7 +613,7 @@
           { "name": "Wind Abloom Multiplier", "damageType": "wind" }
         ],
         "levels": [
-          { "level": 1, "multipliers": [6.15, 3.2, 8, 0.75, 1.08, 0.32] }
+          { "level": 1, "multipliers": [3.84, 4.0, 4.0, 5.34, 5.4, 4.0] }
         ]
       }
     ]

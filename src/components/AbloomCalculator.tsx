@@ -18,6 +18,7 @@ import { formatAnomalyType } from "@/utils/statFormatters";
 import NeonSelect from "@/components/NeonSelect";
 import AbloomBonusesPanel from "@/components/AbloomBonusesPanel";
 import type { CalculatorUIState } from "@/context/SessionContext";
+import { effectAppliesToMechanic } from "@/utils/mechanicFilters";
 
 const DEFAULT_ABLOOM_LEVEL = 11;
 const GLYPHS = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
@@ -194,14 +195,15 @@ export default function AbloomCalculator({
       const info = teamSlotsInfo.find((s) => s.slotIndex === slotIndex);
       if (!info?.stats || !info.activeEffects || !info.agent) return null;
 
-      stats = info.stats;
+      stats = (info as any).mechanicStats?.abloom ?? info.stats;
       ownerName = info.agentName;
 
       const active = info.activeEffects as Record<string, any>;
       const effs = Object.keys(active)
         .filter((id) => active[id]?.enabled)
         .map((id) => ingameEffectsRegistry[id])
-        .filter(Boolean);
+        .filter(Boolean)
+        .filter((e) => effectAppliesToMechanic(e, "abloom"));
 
       const skillLevels: Record<string, number> = {};
       const overclockLevels: Record<string, number> = {};
@@ -294,23 +296,21 @@ export default function AbloomCalculator({
   const scalesWith = abloomCfg?.scalesWith;
   const scalePer = abloomCfg?.per ?? 10;
 
-  const scaleStat =
-    !isRatio || !scalesWith
-      ? 0
-      : scalesWith === "initialAnomalyMastery"
-        ? (initialStats?.anomalyMastery ?? 0)
-        : scalesWith === "anomalyProficiency"
-          ? unifiedStats.anomalyProficiency
-          : unifiedStats.anomalyMastery;
-  const scaleUnits =
-    isRatio && scalesWith
-      ? abloomCfg?.stepped
-        ? Math.floor(scaleStat / scalePer)
-        : scaleStat / scalePer
-      : 1;
+  const scaleStat = !scalesWith
+    ? 0
+    : scalesWith === "initialAnomalyMastery"
+      ? (initialStats?.anomalyMastery ?? 0)
+      : scalesWith === "anomalyProficiency"
+        ? unifiedStats.anomalyProficiency
+        : unifiedStats.anomalyMastery;
+  const scaleUnits = scalesWith
+    ? abloomCfg?.stepped
+      ? Math.floor(scaleStat / scalePer)
+      : scaleStat / scalePer
+    : 1;
   const scaleLabel =
     scalesWith === "initialAnomalyMastery"
-      ? "iAM"
+      ? "initial AM"
       : scalesWith === "anomalyProficiency"
         ? "AP"
         : "AM";
@@ -318,17 +318,18 @@ export default function AbloomCalculator({
   const multiplierFlat =
     hitValue > 0 ? (damageBonuses?.abloomMultiplier ?? 0) : 0;
 
-  const scalingBonus =
-    isRatio && scalesWith ? (damageBonuses?.abloomScaling ?? 0) : 0;
-  const ratioBase = isRatio ? hitValue * scaleUnits * (1 + scalingBonus) : 0;
+  const scalingBonus = scalesWith ? (damageBonuses?.abloomScaling ?? 0) : 0;
+  const scaledHit = hitValue * scaleUnits * (1 + scalingBonus);
+  const ratioBase = scaledHit;
   const anomalyBaseMult = ownerData?.def.baseMultiplier ?? 0;
 
-  const baseMultiplier = isRatio ? ratioBase : hitValue;
-  const totalMultiplier = isRatio
-    ? hitValue > 0
-      ? (ratioBase + multiplierFlat) * anomalyBaseMult
-      : 0
-    : hitValue + multiplierFlat;
+  const baseMultiplier = scaledHit;
+  const totalMultiplier =
+    hitValue > 0
+      ? isRatio
+        ? (scaledHit + multiplierFlat) * anomalyBaseMult
+        : scaledHit + multiplierFlat
+      : 0;
   const noAbloomForElement = !!ownerData && !!activeSource && hitValue === 0;
 
   const abloomDmgBonus = damageBonuses?.abloomDmgBonus ?? 0;
@@ -544,13 +545,14 @@ export default function AbloomCalculator({
         )}
 
         {/* Multiplier / Ratio */}
+        {/* Multiplier / Ratio */}
         <div className="skill_selector-description">
           <p className="luminize-description-text">
             {isRatio ? (
               <>
                 Ratio: {(hitValue * 100).toFixed(1)}%
                 {scalesWith &&
-                  ` × ${scaleUnits.toFixed(abloomCfg?.stepped ? 1 : 2)} (${scaleLabel}/${scalePer})${scalingBonus > 0 ? ` × ${(1 + scalingBonus).toFixed(1)}` : ""}`}{" "}
+                  ` × ${scaleUnits.toFixed(abloomCfg?.stepped ? 0 : 2)} (${scaleLabel} ${scaleStat.toFixed(1)} / ${scalePer})${scalingBonus > 0 ? ` × ${(1 + scalingBonus).toFixed(2)}` : ""}`}{" "}
                 = {(ratioBase * 100).toFixed(1)}%
                 {multiplierFlat > 0 && (
                   <span style={{ color: theme }}>
@@ -560,12 +562,16 @@ export default function AbloomCalculator({
                   </span>
                 )}
                 {ownerData &&
-                  ` × ${(anomalyBaseMult * 100).toFixed(1)}% → ${(totalMultiplier * 100).toFixed(1)}%`}
+                  ` of the original ${formatAnomalyType(ownerData.def.anomalyType)} instance (${(anomalyBaseMult * 100).toFixed(1)}%) → ATK × ${(totalMultiplier * 100).toFixed(1)}%`}
               </>
             ) : (
               <>
-                Multiplier: {(baseMultiplier * 100).toFixed(1)}%{" "}
-                {selectedSkill ? `(Lv. ${effectiveLevel})` : "(Fixed)"}
+                Multiplier: {(hitValue * 100).toFixed(1)}%
+                {scalesWith
+                  ? ` × ${scaleUnits.toFixed(abloomCfg?.stepped ? 0 : 2)} (${scaleLabel} ${scaleStat.toFixed(1)} / ${scalePer})${scalingBonus > 0 ? ` × ${(1 + scalingBonus).toFixed(2)}` : ""} = ${(baseMultiplier * 100).toFixed(1)}%`
+                  : selectedSkill
+                    ? ` (Lv. ${effectiveLevel})`
+                    : " (fixed)"}
                 {multiplierFlat > 0 && (
                   <span style={{ color: theme }}>
                     {" "}

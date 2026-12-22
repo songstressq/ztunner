@@ -30,6 +30,14 @@ import MaimCalculator from "@/components/MaimCalculator";
 import { InfoTooltip } from "@/components/InfoTooltip";
 import StunBonusesPanel from "@/components/StunBonusesPanel";
 import { isAbloomHitName } from "@/utils/abloomHits";
+import {
+  filterActiveEffectsForMechanic,
+  filterEffectsForMechanic,
+  getAffectedMechanics,
+  type Mechanic,
+  type MechanicStats,
+} from "@/utils/mechanicFilters";
+import type { CollectedBonuses } from "@/utils/damageBonusCollector";
 
 interface SkillCalculatorProps {
   agent: Agent;
@@ -91,6 +99,7 @@ interface SkillCalculatorProps {
   roxyContaminationBoost?: boolean;
   onRoxyContaminationBoostChange?: (active: boolean) => void;
   slotFluxedAttributes?: Record<number, string | null>;
+  mechanicStats?: MechanicStats;
 }
 
 interface DamageResult {
@@ -157,6 +166,7 @@ export default function SkillCalculator({
   roxyContaminationBoost = false,
   onRoxyContaminationBoostChange,
   slotFluxedAttributes,
+  mechanicStats,
 }: SkillCalculatorProps) {
   const {
     selectedEnemyId,
@@ -403,8 +413,9 @@ export default function SkillCalculator({
         `<span style="color: ${ATTRIBUTE_COLORS.physical}; font-weight: lighter;">${phy}</span>${sep4}` +
         `<span style="color: ${ATTRIBUTE_COLORS.ice}; font-weight: lighter;">${ice}</span>${trailingComma}`,
     );
+    //Dirge of Destiny, Vivian Banshee
     result = result.replace(
-      /(480%)(\s*\/\s*)(240%)(\s*\/\s*)(600%)(\s*\/\s*)(40%)(\s*\/\s*)(60%)(\s*\/\s*)(24%)/g,
+      /(4%)(\s*\/\s*)(4%)(\s*\/\s*)(4%)(\s*\/\s*)(5\.4%)(\s*\/\s*)(5\.4%)(\s*\/\s*)(4%)/g,
       (_, a, s1, b, s2, c, s3, d, s4, e, s5, f) =>
         `<span style="color: ${ATTRIBUTE_COLORS.ether}; font-weight: lighter;">${a}</span>${s1}` +
         `<span style="color: ${ATTRIBUTE_COLORS.electric}; font-weight: lighter;">${b}</span>${s2}` +
@@ -811,6 +822,30 @@ export default function SkillCalculator({
     agent.specialty,
   );
 
+  const affectedMechanics = getAffectedMechanics(allActiveEffects);
+  const mechStats = (m: Mechanic): UnifiedStats =>
+    mechanicStats?.[m] ?? unifiedStats;
+  const bonusesFor = (m: Mechanic): CollectedBonuses =>
+    !affectedMechanics.has(m)
+      ? bonuses
+      : collectDamageBonuses(
+          filterEffectsForMechanic(allEffects, m),
+          filterActiveEffectsForMechanic(allActiveEffects, m),
+          skillLevelsMap,
+          overclockLevelsMap,
+          mechStats(m),
+          initialStats,
+          teamEffects,
+          agent.id,
+          agent.specialty,
+        );
+  const mechanicBonuses: Record<Mechanic, CollectedBonuses> = {
+    anomaly: bonusesFor("anomaly"),
+    disorder: bonusesFor("disorder"),
+    vortex: bonusesFor("vortex"),
+    abloom: bonusesFor("abloom"),
+  };
+
   const effectDefShred = calculateTotalDefShred(allActiveEffects, false);
   const wEngineDefShredOld = (unifiedStats as any)._defShred || 0;
   const wEngineDefShredNew = (unifiedStats as any)._defShredBonus || 0;
@@ -846,9 +881,10 @@ export default function SkillCalculator({
   const getWEngineResShred = (
     damageType: string,
     skillType?: string,
+    stats: UnifiedStats = unifiedStats,
   ): number => {
-    if (!unifiedStats._resShred) return 0;
-    return unifiedStats._resShred
+    if (!stats._resShred) return 0;
+    return stats._resShred
       .filter((entry) => {
         if (entry.element !== damageType.toLowerCase()) return false;
         const c = entry.condition;
@@ -871,19 +907,24 @@ export default function SkillCalculator({
     isAnomaly: boolean = false,
     isVortex: boolean = false,
     isLuminize: boolean = false,
+    effects: typeof allActiveEffects = allActiveEffects,
+    stats: UnifiedStats = unifiedStats,
   ): number => {
     if (!selectedEnemy) return 0;
+
     const effectResShred = calculateElementalResistance(
       selectedEnemy,
       damageType,
-      allActiveEffects,
+      effects,
       skillId,
       skillType,
       isAnomaly,
       isVortex,
       isLuminize,
     ).resShred;
-    const wEngineResShred = getWEngineResShred(damageType, skillType);
+
+    const wEngineResShred = getWEngineResShred(damageType, skillType, stats);
+
     return effectResShred + wEngineResShred;
   };
 
@@ -1043,9 +1084,29 @@ export default function SkillCalculator({
     if (!selectedEnemy) return Math.round(baseDamage);
     const enemyDef = selectedEnemy.stats.def;
 
+    const mechanic: Mechanic | null = isLuminize
+      ? null
+      : isVortex
+        ? "vortex"
+        : skillId === "disorder"
+          ? "disorder"
+          : isAnomaly
+            ? "anomaly"
+            : null;
+    const effectsForCalc = mechanic
+      ? filterActiveEffectsForMechanic(allActiveEffects, mechanic)
+      : allActiveEffects;
+    const statsForCalc = mechanic ? mechStats(mechanic) : unifiedStats;
+    const wEngineDefShredForCalc = mechanic
+      ? (statsForCalc as any)._defShredBonus ||
+        (statsForCalc as any)._defShred ||
+        0
+      : wEngineDefShred;
+
     let effectDefShredEffective = effectDefShred;
+
     if (isAnomalyDefShredOnly) {
-      effectDefShredEffective = calculateTotalDefShred(allActiveEffects, true);
+      effectDefShredEffective = calculateTotalDefShred(effectsForCalc, true);
     }
 
     const aftershockContribution =
@@ -1053,7 +1114,7 @@ export default function SkillCalculator({
 
     const totalDefShredWithBonus = Math.min(
       effectDefShredEffective +
-        wEngineDefShred +
+        wEngineDefShredForCalc +
         skillTypeDefShred +
         additionalDefShred +
         aftershockContribution,
@@ -1111,6 +1172,8 @@ export default function SkillCalculator({
       isAnomaly,
       isVortex,
       isLuminize,
+      effectsForCalc,
+      statsForCalc,
     );
     const finalResistance = baseResistance - totalResShred;
     const resMultiplier = 1 - finalResistance;
@@ -1133,9 +1196,19 @@ export default function SkillCalculator({
       return { effectiveDef: 0, defMultiplier: 1, resMultiplier: 1 };
     }
 
+    const abloomEffects = filterActiveEffectsForMechanic(
+      allActiveEffects,
+      "abloom",
+    );
+    const abloomStats = mechStats("abloom");
+    const abloomWEngineDefShred =
+      (abloomStats as any)._defShredBonus ||
+      (abloomStats as any)._defShred ||
+      0;
+
     const defShred = Math.min(
-      calculateTotalDefShred(allActiveEffects, true) +
-        wEngineDefShred +
+      calculateTotalDefShred(abloomEffects, true) +
+        abloomWEngineDefShred +
         skillTypeDefShred +
         additionalDefShred,
       1,
@@ -1181,6 +1254,8 @@ export default function SkillCalculator({
       true,
       false,
       false,
+      abloomEffects,
+      abloomStats,
     );
     const resMultiplier = 1 - (baseResistance - totalResShred);
 
@@ -3362,7 +3437,8 @@ export default function SkillCalculator({
               unifiedStats={unifiedStats}
               selectedEnemy={selectedEnemy}
               totalBonusDamage={
-                bonuses.global + bonuses.elements[agent.attribute.toLowerCase()]
+                mechanicBonuses.anomaly.global +
+                mechanicBonuses.anomaly.elements[agent.attribute.toLowerCase()]
               }
               stunMultiplier={effectiveStunMultiplier}
               calculateRealDamage={calculateRealDamage}
@@ -3374,7 +3450,9 @@ export default function SkillCalculator({
               allEffects={allEffects}
               activeEffects={activeEffects}
               teamEffects={teamEffects}
-              damageBonuses={bonuses}
+              damageBonuses={mechanicBonuses.anomaly}
+              mechanicBonuses={mechanicBonuses}
+              mechanicStats={mechanicStats}
               onResultChange={onAnomalyResultChange}
               slotAnomalyResults={slotAnomalyResults}
               calculatorState={calculatorState}

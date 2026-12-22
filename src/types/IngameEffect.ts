@@ -194,6 +194,10 @@ export interface Condition {
   appliesToVortexOnly?: boolean;
   appliesToLuminize?: boolean;
   appliesToAbloomOnly?: boolean;
+  doesApplyToAnomaly?: boolean;
+  doesApplyToDisorder?: boolean;
+  doesApplyToVortex?: boolean;
+  doesApplyToAbloom?: boolean;
   requiresDisorderAttribute?: AttributeType;
 }
 

@@ -10,28 +10,35 @@
           "effects": [
             {
               "id": "game_mode_da_room1_effect_a",
-              "label": "Newborn Chain - Stun DMG Sharp DMG",
-              "description": "Using a Defensive Assist to break the Boss's enhanced part of stunning its split clones grants 1 stack of Fractured Core. Each stack increases the Boss's Stun DMG Multiplier by 10% and grants the whole squad 15% bonus Sharp DMG. 2 stacks max. The Boss takes 40% less Anomaly DMG. ...",
-              "shortDescription": "The target's Stun DMG Multiplier is increased by 10%, stacking up to 2 times.",
+              "label": "Newborn Chain - Stun DMG Multiplier",
+              "description": "After triggering Shutdown against a Boss's Control Skill, the Boss's Stun DMG Multiplier increases by 35% and the whole squad deals 30% more Laceration DMG. While the Boss is Stunned, the whole squad deals 15% more Laceration DMG. ...",
+              "shortDescription": "The target's Stun DMG Multiplier is increased by 35%.",
               "source": "gameMode",
               "target": "team",
-              "stunDmgMultiplier": 0.1,
-              "maxStacks": 2
+              "stunDmgMultiplier": 0.35
             },
             {
               "id": "game_mode_da_room1_effect_b",
-              "label": "Newborn Chain - Sharp DMG",
-              "description": "Using a Defensive Assist to break the Boss's enhanced part of stunning its split clones grants 1 stack of Fractured Core. Each stack increases the Boss's Stun DMG Multiplier by 10% and grants the whole squad 15% bonus Sharp DMG. 2 stacks max. The Boss takes 40% less Anomaly DMG. ...",
-              "shortDescription": "All squad members' Sharp DMG is increased by 15%, stacking up to 2 times.",
+              "label": "Newborn Chain - Laceration DMG",
+              "description": "After triggering Shutdown against a Boss's Control Skill, the Boss's Stun DMG Multiplier increases by 25% and the whole squad deals 30% more Laceration DMG. While the Boss is Stunned, the whole squad deals 15% more Laceration DMG. ...",
+              "shortDescription": "All squad members' Laceration DMG is increased by 30%.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "sharpDmgBonus": 0.15 },
-              "maxStacks": 2
+              "perStack": { "lacerationDmg": 0.3 }
             },
             {
               "id": "game_mode_da_room1_effect_c",
+              "label": "Newborn Chain - Laceration DMG",
+              "description": "After triggering Shutdown against a Boss's Control Skill, the Boss's Stun DMG Multiplier increases by 25% and the whole squad deals 30% more Laceration DMG. While the Boss is Stunned, the whole squad deals 15% more Laceration DMG. ...",
+              "shortDescription": "All squad members' Laceration DMG is further increased by 15%.",
+              "source": "gameMode",
+              "target": "team",
+              "perStack": { "lacerationDmg": 0.15 }
+            },
+            {
+              "id": "game_mode_da_room1_effect_d",
               "label": "Newborn Chain - Anomaly DMG",
-              "description": "Using a Defensive Assist to break the Boss's enhanced part of stunning its split clones grants 1 stack of Fractured Core. Each stack increases the Boss's Stun DMG Multiplier by 10% and grants the whole squad 15% bonus Sharp DMG. 2 stacks max. The Boss takes 40% less Anomaly DMG. ...",
+              "description": "... The Boss takes 40% less Anomaly DMG.",
               "shortDescription": "All squad members' Anomaly DMG is decreased by 40%.",
               "source": "gameMode",
               "target": "team",
@@ -41,42 +48,62 @@
         },
         {
           "id": "room_2",
-          "label": "Room 2: Phaeton of the Scorched Horizon",
+          "label": "Room 2: Ye Shiyuan the Thrall",
           "effects": [
             {
               "id": "game_mode_da_room2_effect_a",
-              "label": "Phaeton of the Scorched Horizon - CRIT DMG",
-              "description": "After Scorched Horizon activates Gale Scorcher, they gain 5 stacks of Into Flames. Each stack of Into Flames increases DMG dealt by 10% and reduces CRIT DMG taken by 25%. ...",
-              "shortDescription": "All squad members' CRIT DMG is decreased by 25%, stacking up to 5 times.",
+              "label": "Ye Shiyuan the Thrall - DEF Shred",
+              "description": "When Sobek and The Thrall alternate turns, The Thrall gains 1 stack of Contract and Self-Sacrifice. Contract and Self-Sacrifice can stack up to 3 times. Each stack of Contract increases All-Attribute Anomaly Buildup RES by 15%, each stack of Self-Sacrifice reduces The Thrall's DEF by 8%. When The Thrall is Stunned, CRIT DMG taken increases by 50%. ...",
+              "shortDescription": "All squad members' DMG ignores 8% of the target's DEF, stacking up to 3 times.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "critDmg": -0.25 },
-              "maxStacks": 5
+              "perStack": { "defShred": 0.08 },
+              "maxStacks": 3
             },
             {
               "id": "game_mode_da_room2_effect_b",
-              "label": "Phaeton of the Scorched Horizon - Abloom DMG",
-              "description": "... With Into Flames stacks, every time Scorched Horizon is inflicted with an Anomaly, one stack of Into Flames is lost, and subsequent Abloom DMG taken increases by 10% for 15s (max 3 stacks). Repeated triggers reset the duration. ...",
-              "shortDescription": "All squad members' Abloom DMG is increased by 10%, stacking up to 3 times.",
+              "label": "Ye Shiyuan the Thrall - CRIT DMG",
+              "description": "When Sobek and The Thrall alternate turns, The Thrall gains 1 stack of Contract and Self-Sacrifice. Contract and Self-Sacrifice can stack up to 3 times. Each stack of Contract increases All-Attribute Anomaly Buildup RES by 15%, each stack of Self-Sacrifice reduces The Thrall's DEF by 8%. When The Thrall is Stunned, CRIT DMG taken increases by 50%. ...",
+              "shortDescription": "All squad members' CRIT DMG is increased by 50%.",
               "source": "gameMode",
               "target": "team",
-              "damageBonuses": [{ "type": "abloomDmgBonus", "value": 0.1 }],
-              "maxStacks": 3
+              "perStack": { "critDmg": 0.5 }
             }
           ]
         },
         {
           "id": "room_3",
-          "label": "Room 3: Etheric Other - Truvia",
+          "label": "Room 3: Gritablullu",
           "effects": [
             {
               "id": "game_mode_da_room3_effect_a",
-              "label": "Etheric Other - Truvia - Anomaly DMG",
-              "description": "... While in the Wax Wing state, the Boss takes 30% increased Attribute Anomaly DMG and accumulates an additional 5% Daze when entering an Attribute Anomaly state, but no longer gains Afterglow marks. ...",
-              "shortDescription": "All squad members' Anomaly DMG is increased by 30%.",
+              "label": "Gritablullu - Anomaly DMG",
+              "description": "Whenever an Agent inflicts an Anomaly on the Boss, they apply 1 stack of Shadow to it. Each stack of Shadow increases the Boss's Anomaly DMG taken by 7.5% and additionaly increases its Vortex DMG taken by 5% for 10s. Shadow can stack up to 3 times. The duration of each stack is calculated separately. ...",
+              "shortDescription": "All squad members' Anomaly DMG is increased by 7.5% for 10s, stacking up to 3 times.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "anomalyDmgBonus": 0.3 }
+              "perStack": { "anomalyDmgBonus": 0.3 },
+              "maxStacks": 3
+            },
+            {
+              "id": "game_mode_da_room3_effect_b",
+              "label": "Gritablullu - Vortex DMG",
+              "description": "Whenever an Agent inflicts an Anomaly on the Boss, they apply 1 stack of Shadow to it. Each stack of Shadow increases the Boss's Anomaly DMG taken by 7.5% and additionaly increases its Vortex DMG taken by 5% for 10s. Shadow can stack up to 3 times. The duration of each stack is calculated separately. ...",
+              "shortDescription": "All squad members' Vortex DMG is increased by 5% for 10s, stacking up to 3 times.",
+              "source": "gameMode",
+              "target": "team",
+              "damageBonuses": [{ "type": "vortexDmg", "value": 0.1 }],
+              "maxStacks": 3
+            },
+            {
+              "id": "game_mode_da_room3_effect_c",
+              "label": "Gritablullu - Stun DMG Multiplier",
+              "description": "... When the Boss is Stunned, all Shadow stacks are removed and an equal number of Laceration stacks are applied. Each stack of Laceration reduces the Boss's Anomaly Buildup RES by 5% and increases its Stun DMG Multiplier by 10%. When the Boss's Stunned state ends, all Laceration stacks are removed.",
+              "shortDescription": "The target's Stun DMG Multiplier is increased by 10%, stacking up to 3 times.",
+              "source": "gameMode",
+              "target": "team",
+              "stunDmgMultiplier": 0.1,
+              "maxStacks": 3
             }
           ]
         }
@@ -88,29 +115,29 @@
           "effects": [
             {
               "id": "game_mode_da_buff1_effect_a",
-              "label": "Deadly Assault: Temper",
-              "description": "Armorer specialty Agents' DEF increases by 7.5%, and their Fire Sharp DMG increases by 35%. ...",
-              "shortDescription": "Armorer Agents' DEF is increased by 7.5%, and their Fire Sharp DMG is increased by 35%.",
+              "label": "Deadly Assault: Pierce",
+              "description": "Armorer specialty gain 25% Fire DMG and 25% Sharp DMG. After an attack hits an enemy, it increases their Stun DMG Multiplier by 15% for 10s. Repeated triggers reset the duration, and this effect cannot stack. ...",
+              "shortDescription": "Armorer Agents' Fire DMG is increased by 25%, and their Sharp DMG is increased by 25%.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "defPercentRaw": 0.075 },
               "damageBonuses": [
                 {
-                  "type": "elementSharpDmg",
+                  "type": "element",
                   "element": "fire",
-                  "value": 0.15
+                  "value": 0.25
                 }
               ],
+              "perStack": { "sharpDmgBonus": 0.25 },
               "condition": { "requiresSpecialty": "Armorer" }
             },
             {
               "id": "game_mode_da_buff1_effect_b",
-              "label": "Deadly Assault: Temper",
-              "description": "... When an Agent triggers a critical hit, Laceration DMG increases by 10% for 5s. Repeated triggers reset the duration.",
-              "shortDescription": "All squad members' Laceration DMG is increased by 10% for 5s.",
+              "label": "Deadly Assault: Pierce",
+              "description": "Armorer specialty gain 25% Fire DMG and 25% Sharp DMG. After an attack hits an enemy, it increases their Stun DMG Multiplier by 15% for 10s. Repeated triggers reset the duration, and this effect cannot stack. ...",
+              "shortDescription": "The target's Stun DMG Multiplier is increased by 15% for 10s.",
               "source": "gameMode",
               "target": "team",
-              "flat": { "lacerationDmg": 0.1 }
+              "stunDmgMultiplier": 0.15
             }
           ]
         },
@@ -120,35 +147,18 @@
           "effects": [
             {
               "id": "game_mode_da_buff2_effect_a",
-              "label": "Deadly Assault: Encircle",
-              "description": "Anomaly specialty Agents' ATK increases by 15%, and their Ice as well as Ether DMG increases by 30%. ...",
-              "shortDescription": "Anomaly Agents' ATK is increased by 15%, and their Ice DMG and Ether DMG is increased by 30%.",
+              "label": "Deadly Assault: Ruinveil",
+              "description": "... After an Agent uses Ultimate, their DMG dealt increases by 30% and their CRIT DMG increases by 40% for 30s. Repeated triggers reset the duration. ...",
+              "shortDescription": "All squad members' DMG is increased by 30% for 30s, and their CRIT DMG is increased by 40% for 30s.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "atkPercentRaw": 0.15 },
+              "perStack": { "critDmg": 0.4 },
               "damageBonuses": [
                 {
-                  "type": "element",
-                  "element": "ice",
-                  "value": 0.3
-                },
-                {
-                  "type": "element",
-                  "element": "ether",
+                  "type": "global",
                   "value": 0.3
                 }
-              ],
-              "condition": { "requiresSpecialty": "Anomaly" }
-            },
-            {
-              "id": "game_mode_da_buff2_effect_b",
-              "label": "Deadly Assault: Encircle",
-              "description": "... Anomaly specialty Agents' Disorder DMG increases by 35%, and their Abloom DMG increases by 20%.",
-              "shortDescription": "... All squad members' Disorder DMG is increased by 35%, and their Abloom DMG is increased by 20%.",
-              "source": "gameMode",
-              "target": "team",
-              "flat": { "disorderDmgBonus": 0.35 },
-              "damageBonuses": [{ "type": "abloomDmgBonus", "value": 0.2 }]
+              ]
             }
           ]
         },
@@ -158,27 +168,21 @@
           "effects": [
             {
               "id": "game_mode_da_buff3_effect_a",
-              "label": "Deadly Assault: Blazing Oblivion",
-              "description": "Agent Fire DMG increases by 20%, and Fire Anomaly Buildup Rate increases by 10%. ...",
-              "shortDescription": "All squad members' Fire DMG is increased by 20%.",
+              "label": "Deadly Assault: Reverse Surge",
+              "description": "When 2/3 Anomaly specialty Agents are in the squad, the whole squad's ATK increases by 10%/20% respectively. ...",
+              "shortDescription": "With 2 Anomaly Agents in the squad, all squad members' ATK is increased by 10%.",
               "source": "gameMode",
               "target": "team",
-              "damageBonuses": [
-                {
-                  "type": "element",
-                  "element": "fire",
-                  "value": 0.2
-                }
-              ]
+              "perStack": { "atkPercentRaw": 0.1 }
             },
             {
               "id": "game_mode_da_buff3_effect_b",
-              "label": "Deadly Assault: Blazing Oblivion",
-              "description": "... When an Agent deals Attribute Anomaly DMG and triggers a critical hit, the whole squad's Attribute Anomaly DMG increases by 20% for 15s. Repeated triggers reset the duration. ",
-              "shortDescription": "All squad members' Anomaly DMG is increased by 20% for 15s.",
+              "label": "Deadly Assault: Reverse Surge",
+              "description": "When 2/3 Anomaly specialty Agents are in the squad, the whole squad's ATK increases by 10%/20% respectively. ...",
+              "shortDescription": "With 3 Anomaly Agents in the squad, all squad members' ATK is increased by 20%.",
               "source": "gameMode",
               "target": "team",
-              "perStack": { "anomalyDmgBonus": 0.2 }
+              "perStack": { "atkPercentRaw": 0.2 }
             }
           ]
         }

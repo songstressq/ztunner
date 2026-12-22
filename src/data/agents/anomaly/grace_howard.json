@@ -384,29 +384,60 @@
           {
             "name": "DMG Multiplier",
             "damageType": "electric"
-          },
+          }
+        ],
+        "levels": [
+          { "level": 1, "multipliers": [19.4] },
+          { "level": 2, "multipliers": [21.2] },
+          { "level": 3, "multipliers": [23.0] },
+          { "level": 4, "multipliers": [24.7] },
+          { "level": 5, "multipliers": [26.5] },
+          { "level": 6, "multipliers": [28.3] },
+          { "level": 7, "multipliers": [30.0] },
+          { "level": 8, "multipliers": [31.8] },
+          { "level": 9, "multipliers": [33.6] },
+          { "level": 10, "multipliers": [35.3] },
+          { "level": 11, "multipliers": [37.1] },
+          { "level": 12, "multipliers": [38.9] },
+          { "level": 13, "multipliers": [40.7] },
+          { "level": 14, "multipliers": [42.4] },
+          { "level": 15, "multipliers": [44.2] },
+          { "level": 16, "multipliers": [46.0] }
+        ]
+      },
+      {
+        "id": "grace-special_attack-pulse_potential_vision",
+        "name": "Pulse (Special Attack) [Potential Vision]",
+        "description": "Activating an Ultimate grants 25 stacks of /bPulse//b (max 25 stacks). When gaining /bZap//b, consumes 1 stack of /bPulse//b.\n\nAfter consuming /bPulse//b to obtain 8 stacks of /bZap//b, the next grenade throw includes an additional /bPulse//b Grenade. If it hits an enemy suffering Ether, Electric, Fire, Physical, Ice, or Wind Anomaly, it triggers /bAbloom//b:\n\nDeals an additional instance of Attribute Anomaly DMG of the corresponding Attribute at a fixed 357% multiplier. While in the /bPulse//b state, /bSpecial Attack: Obstruction Removal - Cycle//b is unlocked.",
+        "skillType": "special",
+        "statBase": "atk",
+        "hits": [
           {
             "name": "Pulse Grenade Multiplier",
+            "damageType": "electric"
+          },
+          {
+            "name": "Vortex Cluster Grenade Base Multiplier",
             "damageType": "electric"
           }
         ],
         "levels": [
-          { "level": 1, "multipliers": [19.4, 42.0] },
-          { "level": 2, "multipliers": [21.2, 45.9] },
-          { "level": 3, "multipliers": [23.0, 49.8] },
-          { "level": 4, "multipliers": [24.7, 53.7] },
-          { "level": 5, "multipliers": [26.5, 57.6] },
-          { "level": 6, "multipliers": [28.3, 61.5] },
-          { "level": 7, "multipliers": [30.0, 65.4] },
-          { "level": 8, "multipliers": [31.8, 69.3] },
-          { "level": 9, "multipliers": [33.6, 73.2] },
-          { "level": 10, "multipliers": [35.3, 77.1] },
-          { "level": 11, "multipliers": [37.1, 81.0] },
-          { "level": 12, "multipliers": [38.9, 84.9] },
-          { "level": 13, "multipliers": [40.7, 88.8] },
-          { "level": 14, "multipliers": [42.4, 92.7] },
-          { "level": 15, "multipliers": [44.2, 96.6] },
-          { "level": 16, "multipliers": [46.0, 100.5] }
+          { "level": 1, "multipliers": [42.0, 87.5] },
+          { "level": 2, "multipliers": [45.9, 95.5] },
+          { "level": 3, "multipliers": [49.8, 103.5] },
+          { "level": 4, "multipliers": [53.7, 111.5] },
+          { "level": 5, "multipliers": [57.6, 119.5] },
+          { "level": 6, "multipliers": [61.5, 127.5] },
+          { "level": 7, "multipliers": [65.4, 135.5] },
+          { "level": 8, "multipliers": [69.3, 143.5] },
+          { "level": 9, "multipliers": [73.2, 151.5] },
+          { "level": 10, "multipliers": [77.1, 159.5] },
+          { "level": 11, "multipliers": [81.0, 167.5] },
+          { "level": 12, "multipliers": [84.9, 175.5] },
+          { "level": 13, "multipliers": [88.8, 183.5] },
+          { "level": 14, "multipliers": [92.7, 191.5] },
+          { "level": 15, "multipliers": [96.6, 199.5] },
+          { "level": 16, "multipliers": [100.5, 207.5] }
         ]
       }
     ],
@@ -550,20 +581,11 @@
       {
         "id": "grace_howard-special_attack-pulse",
         "name": "Pulse (Special Attack) [Potential Vision]",
-        "description": "Activating an Ultimate grants 25 stacks of Pulse (max 25 stacks). When gaining Zap, consumes 1 stack of Pulse. After consuming Pulse to obtain 8 stacks of Zap, the next grenade throw includes an additional Pulse Grenade. If it hits an enemy suffering Ether, Electric, Fire, Physical, Ice, or Wind Anomaly, it triggers Abloom: deals an additional instance of DMG equal to 560%/280%/700%/50%/70%/28% of the original Anomaly's DMG. While in the Pulse state, Special Attack: Obstruction Removal - Cycle is unlocked.",
+        "description": "Activating an Ultimate grants 25 stacks of Pulse (max 25 stacks). When gaining Zap, consumes 1 stack of Pulse. After consuming Pulse to obtain 8 stacks of Zap, the next grenade throw includes an additional Pulse Grenade. If it hits an enemy suffering Ether, Electric, Fire, Physical, Ice, or Wind Anomaly, it triggers Abloom: deals an additional instance of Attribute Anomaly DMG of the corresponding Attribute at a fixed 357% multiplier. While in the Pulse state, Special Attack: Obstruction Removal - Cycle is unlocked.",
         "skillType": "core",
         "statBase": "atk",
-        "hits": [
-          { "name": "Ether Abloom Multiplier", "damageType": "ether" },
-          { "name": "Electric Abloom Multiplier", "damageType": "electric" },
-          { "name": "Fire Abloom Multiplier", "damageType": "fire" },
-          { "name": "Physical Abloom Multiplier", "damageType": "physical" },
-          { "name": "Ice Abloom Multiplier", "damageType": "ice" },
-          { "name": "Wind Abloom Multiplier", "damageType": "wind" }
-        ],
-        "levels": [
-          { "level": 1, "multipliers": [560.0, 280.0, 700.0, 50.0, 70.0, 28.0] }
-        ]
+        "hits": [{ "name": "Abloom Multiplier", "damageType": "electric" }],
+        "levels": [{ "level": 1, "multipliers": [357.0] }]
       }
     ]
   }

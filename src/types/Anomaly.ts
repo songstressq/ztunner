@@ -182,11 +182,11 @@ export const ANOMALY_DEFINITIONS: Record<string, AnomalyDefinition> = {
   genesisFlare: {
     attribute: "genesisFlare",
     anomalyType: "burn",
-    baseMultiplier: 4.55,
+    baseMultiplier: 5,
     duration: 10,
     parentAttribute: "fire",
     disorderFormula: {
-      baseMultiplier: 4.5,
+      baseMultiplier: 5,
       perSecondFormula: (timePassed) => {
         const secondsRemaining = 10 - timePassed;
         const stacks = Math.floor(secondsRemaining * 2);

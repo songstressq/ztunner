@@ -31,6 +31,10 @@ import CustomPrompt from "@/components/CustomPrompt";
 import gameModesData from "@/data/gameModes.json";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { syncAgentSkins } from "@/utils/agentIcons";
+import {
+  buildMechanicStats,
+  getAffectedMechanics,
+} from "@/utils/mechanicFilters";
 
 const DamageSimulator = () => {
   const [builds, setBuilds] = useState<SavedBuild[]>([]);
@@ -610,12 +614,34 @@ const DamageSimulator = () => {
         slotBuild.customBaseStats,
       );
       statsMap[idx] = slotStats;
+
+      const slotMechanicStats = buildMechanicStats(
+        slotStats,
+        getAffectedMechanics(slotEffects, teamEffects),
+        (m) =>
+          calculateUnifiedStats(
+            slotAgent,
+            slotEngine,
+            slotBuild.coreLevel,
+            slotBuild.discs,
+            slotEffects,
+            teamEffects,
+            undefined,
+            targetedEffects,
+            idx,
+            getStatsBySlot,
+            slotsInfo,
+            slotBuild.customBaseStats,
+            m,
+          ),
+      );
       slotsInfo.push({
         slotIndex: idx,
         agentName: slotAgent.displayName || slotAgent.name,
         specialty: slotAgent.specialty,
         attribute: slotAgent.attribute,
         stats: slotStats,
+        mechanicStats: slotMechanicStats,
         activeEffects: getAllEffectsForSlot(idx, slotBuild),
         agent: slotAgent,
       });
@@ -1116,6 +1142,37 @@ const DamageSimulator = () => {
       build.customBaseStats,
     );
 
+    const mechanicStats = buildMechanicStats(
+      stats,
+      getAffectedMechanics(allEffectsForCalculation, teamEffects),
+      (m) =>
+        calculateUnifiedStats(
+          agent,
+          engine,
+          build.coreLevel,
+          build.discs,
+          allEffectsForCalculation,
+          teamEffects,
+          {
+            hp: initialStats.hp,
+            atk: initialStats.atk,
+            def: initialStats.def,
+            critRate: initialStats.critRate,
+            anomalyMastery: initialStats.anomalyMastery,
+            anomalyProficiency: initialStats.anomalyProficiency,
+            energyRegen: initialStats.energyRegen,
+            penRatio: initialStats.penRatio,
+            impact: initialStats.impact,
+          },
+          targetedEffects,
+          slotIndex,
+          getTeamStatsBySlot,
+          teamSlotsInfo,
+          build.customBaseStats,
+          m,
+        ),
+    );
+
     const skinId = build.skinId || "default";
     const skin = agent.skins?.find((s) => s.id === skinId);
     const theme = agent.themeColor || "#ffffff";
@@ -1480,6 +1537,7 @@ const DamageSimulator = () => {
                   }
                   skillProfiles={homeSession.skillProfiles}
                   contaminationElement={homeSession.contaminationElement}
+                  mechanicStats={mechanicStats}
                   onContaminationElementChange={setContaminationElement}
                   roxyContaminationBoost={homeSession.roxyContaminationBoost}
                   onRoxyContaminationBoostChange={setRoxyContaminationBoost}

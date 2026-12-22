@@ -170,7 +170,6 @@ const BuildManager = () => {
                 JSON.stringify(updatedBuilds),
               );
               refreshBuilds();
-              // CustomPrompt cierra el modal después de onConfirm, por eso se difiere.
               setTimeout(
                 () =>
                   openAlert("Import Complete", "Builds imported successfully!"),

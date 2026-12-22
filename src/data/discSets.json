@@ -542,6 +542,7 @@
         "flat": {
           "defShred": 0.2
         },
+        "condition": { "doesApplyToAnomaly": false },
         "infoOnly": false
       }
     ]
